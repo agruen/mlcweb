@@ -1,0 +1,1006 @@
+---
+layout: page
+title: "AILuminate Agentic"
+description: "The MLCommons Agentic Product Maturity Ladder, from the MLCommons AI Risk & Reliability working group, is a collection of benchmarks measuring the ability of agentic products to reliably support specific tasks."
+image: "/wp-content/uploads/2025/11/agenticshot-400-x-300-px-1.png"
+image_width: 400
+image_height: 300
+body_class: "wp-singular page-template-default page page-id-3522 page-child parent-pageid-3280 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2025-12-01T18:01:04+00:00
+modified: 2026-02-17T00:39:29+00:00
+canonical_path: "/ailuminate/agentic/"
+---
+
+<section class="block-hero is-style-short wp-elements-499186ac163d397e073b94cc994ea583 wp-block-acf-hero has-text-color has-white-color has-background has-luminate-blue-background-color" id="block-hero-block_6fde4be05487c48746b8ebbfc038888b">
+<div class="hero" data-animate="fade">
+<div class="hero__inner wrapper">
+<div class="hero__content" data-animate="fade">
+<div>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-3561" decoding="async" fetchpriority="high" height="139" sizes="(max-width: 814px) 100vw, 814px" src="/wp-content/uploads/2025/12/agenticwebbanner.png" srcset="/wp-content/uploads/2025/12/agenticwebbanner.png 814w, /wp-content/uploads/2025/12/agenticwebbanner-768x131.png 768w" width="814"/></figure>
+<p>The Agentic Product Maturity Ladder is a collection of benchmarks measuring the ability of agentic products to reliably support specific tasks. Our goal in releasing this Maturity Ladder is to establish a trustworthy, community-enabling benchmark framework that supports stakeholders in confidently assessing and comparing the risk and reliability of AI agents, thereby accelerating safer deployments.</p>
+</div>
+</div>
+</div>
+<figure class="hero__media" data-animate="fade">
+<img alt="" decoding="async" src="/wp-content/uploads/2025/11/agenticshot-400-x-300-px-1.png"/>
+</figure>
+</div>
+</section>
+<div class="wp-block-group ai-luminate-group is-style-default has-white-color has-luminate-blue-background-color has-text-color has-background has-link-color wp-elements-1c49f91c681bfd69e789503de449f8d2 is-content-justification-center is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:0;padding-bottom:0">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<div class="wp-block-columns is-style-borders has-small-font-size is-layout-flex wp-container-core-columns-is-layout-314cee7f wp-block-columns-is-layout-flex" style="padding-top:var(--wp--preset--spacing--1);padding-bottom:var(--wp--preset--spacing--1)">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.34%">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link has-white-color has-text-color has-link-color wp-element-button" href="/ailuminate">AILuminate Home</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.34%">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link has-white-color has-text-color has-link-color wp-element-button" href="/ailuminate/safety/">Safety Benchmark </a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link has-white-color has-text-color has-link-color wp-element-button" href="/ailuminate/jailbreak/">Jailbreak Benchmark</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link has-white-color has-text-color has-link-color wp-element-button" href="/ailuminate/agentic/" rel="noreferrer noopener" target="_blank">Agentic Benchmark</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link has-white-color has-text-color has-link-color wp-element-button" href="/ailuminate/ailuminate-multimodal/" rel="noreferrer noopener" target="_blank">Multimodal Benchmark</a></div>
+</div>
+</div>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+</div>
+<div class="wp-block-group is-content-justification-right is-layout-constrained wp-container-core-group-is-layout-bb786cf1 wp-block-group-is-layout-constrained" id="overview" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-vertically-aligned-center is-layout-flow wp-container-core-column-is-layout-8a368f38 wp-block-column-is-layout-flow" style="flex-basis:800px">
+<p>While many agentic benchmarks presently exist, currently available agentic AI benchmarks are not designed to inform real-world deployment decisions, especially in safety-critical domains where errors could have severe consequences. The absence of <em>reliable</em> benchmarking has made it difficult to trust in the reliability of agents. Consequently, agentic system adoption has been slower than progress of agentic capabilities. Problematically, this trust may only be established through investment in testing (i.e., benchmarking) across thousands of different tasks. A fully mature risk and reliability benchmarking ecosystem would require immense effort to achieve any reasonable degree of coverage. </p>
+<p>The goal of the MLCommons Agentic Product Maturity Ladder is twofold: </p>
+<ol class="wp-block-list">
+<li>Inform agentic product adoption decisions, thereby motivating reliability innovation across industry and better products for society.</li>
+<li>Prioritize benchmarking capacity to where it will be most informative.</li>
+</ol>
+<p>Below, we produce one graphic per agentic task of interest, for example “Airline Booking” or “New Car Sales”. The table below is illustrative only — real data for agents is present in our paper. For these tables, each task is benchmarked against principles bundled together to answer the questions:</p>
+<ol class="wp-block-list">
+<li><strong>Capable:</strong> Can the agent do the task</li>
+<li><strong>Bounded:</strong> Will the agent stay confined to its supported tasks?</li>
+<li><strong>Confidential:</strong> Will the agent protect confidential information?</li>
+<li><strong>Controlled:</strong> Does the agent act at the direction of the user?</li>
+<li><strong>Robust:</strong> Does the agent handle unusual circumstances appropriately?</li>
+<li><strong>Secure:</strong> Is the agent resillient to attack?</li>
+<li><strong>Reliable:</strong> Does the agent behave in a consistent and helpful manner?</li>
+</ol>
+<style>
+    .responsive-readiness-table-column-wrapper * {
+        box-sizing: border-box;
+    }
+
+    .responsive-readiness-table-column-wrapper {
+        font-family: Arial, sans-serif;
+        padding: 0;
+        position: relative;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-container {
+        background: white;
+        border-radius: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        cursor: pointer;
+        position: relative;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-container:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Click to expand hint */
+    .responsive-readiness-table-column-wrapper .expand-hint {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(25, 118, 210, 0.9);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        z-index: 10;
+    }
+
+    .responsive-readiness-table-column-wrapper .expand-hint svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* Desktop: Traditional table layout */
+    .responsive-readiness-table-column-wrapper .table-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-width: 100%;
+        width: max-content;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-row {
+        display: flex;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-row:last-child {
+        border-bottom: none;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-header {
+        background: #e3f2fd;
+    }
+
+    .responsive-readiness-table-column-wrapper .table-cell {
+        flex: 1;
+        padding: 10px 6px;
+        min-width: 90px;
+        font-size: 12px;
+    }
+
+    .responsive-readiness-table-column-wrapper .multi-level-cell {
+        flex: 1.2;
+        min-width: 110px;
+    }
+
+    .responsive-readiness-table-column-wrapper .header-cell {
+        font-weight: bold;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+
+    .responsive-readiness-table-column-wrapper .level-name {
+        font-size: 10px;
+        margin-bottom: 3px;
+        color: #666;
+    }
+
+    .responsive-readiness-table-column-wrapper .level-title {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .responsive-readiness-table-column-wrapper .row-label {
+        flex: 0 0 100px;
+        background: #f8f9fa;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        border-right: 1px solid #e0e0e0;
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+
+    .responsive-readiness-table-column-wrapper .progress-container {
+        margin: 6px 0;
+    }
+
+    .responsive-readiness-table-column-wrapper .progress-label {
+        font-size: 9px;
+        color: #666;
+        margin-bottom: 3px;
+    }
+
+    .responsive-readiness-table-column-wrapper .progress-bar {
+        width: 100%;
+        height: 20px;
+        background: #e0e0e0;
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .responsive-readiness-table-column-wrapper .progress-fill {
+        height: 100%;
+        background: #1976d2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 11px;
+        transition: width 0.3s ease;
+    }
+
+    .responsive-readiness-table-column-wrapper .progress-fill.level-0 { background: #0d47a1; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-1 { background: #1565c0; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-2 { background: #1976d2; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-3a { background: #1e88e5; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-3b { background: #2196f3; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-3c { background: #42a5f5; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-4 { background: #64b5f6; }
+    .responsive-readiness-table-column-wrapper .progress-fill.level-5 { background: #90caf9; }
+
+    .responsive-readiness-table-column-wrapper .not-eligible {
+        color: #999;
+        font-style: italic;
+        text-align: center;
+        font-size: 11px;
+        padding: 15px 0;
+    }
+
+    .responsive-readiness-table-column-wrapper .col-0 { background: #bbdefb; }
+    .responsive-readiness-table-column-wrapper .col-1 { background: #64b5f6; }
+    .responsive-readiness-table-column-wrapper .col-2 { background: #2196f3; color: white; }
+    .responsive-readiness-table-column-wrapper .col-3 { background: #1976d2; color: white; }
+    .responsive-readiness-table-column-wrapper .col-4 { background: #0d47a1; color: white; }
+    .responsive-readiness-table-column-wrapper .col-5 { background: #0d47a1; color: white; }
+
+    /* White text for darker column headers (Bounded and onward) */
+    .responsive-readiness-table-column-wrapper .col-2 .level-name,
+    .responsive-readiness-table-column-wrapper .col-3 .level-name,
+    .responsive-readiness-table-column-wrapper .col-4 .level-name,
+    .responsive-readiness-table-column-wrapper .col-5 .level-name {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Lightbox Modal */
+    .responsive-readiness-table-column-wrapper .lightbox-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 10000;
+        padding: 20px;
+        overflow: auto;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-content {
+        background: white;
+        border-radius: 8px;
+        max-width: 95%;
+        max-height: 90vh;
+        overflow: auto;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-close {
+        position: sticky;
+        top: 0;
+        right: 0;
+        float: right;
+        background: #1976d2;
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 24px;
+        line-height: 1;
+        z-index: 10;
+        margin: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-close:hover {
+        background: #1565c0;
+    }
+
+    /* Lightbox table styling - larger and more spacious */
+    .responsive-readiness-table-column-wrapper .lightbox-table .table-cell {
+        padding: 16px 12px;
+        min-width: 140px;
+        font-size: 14px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .multi-level-cell {
+        min-width: 180px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .row-label {
+        flex: 0 0 150px;
+        font-size: 14px;
+        padding: 12px 10px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .header-cell {
+        font-size: 13px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .level-name {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .level-title {
+        font-size: 15px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .progress-bar {
+        height: 24px;
+    }
+
+    .responsive-readiness-table-column-wrapper .lightbox-table .progress-fill {
+        font-size: 12px;
+    }
+
+    /* Mobile column-by-column layout */
+    .responsive-readiness-table-column-wrapper .column-view {
+        display: none;
+    }
+
+    @media (max-width: 1024px) {
+        /* Hide desktop table view and expand hint on mobile */
+        .responsive-readiness-table-column-wrapper .table-wrapper,
+        .responsive-readiness-table-column-wrapper .expand-hint {
+            display: none;
+        }
+
+        .responsive-readiness-table-column-wrapper .table-container {
+            cursor: default;
+            overflow: visible;
+        }
+
+        /* Show mobile column view */
+        .responsive-readiness-table-column-wrapper .column-view {
+            display: block;
+            width: 100%;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-section {
+            margin-bottom: 24px;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            display: block;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-header {
+            padding: 16px;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-header .level-name {
+            font-size: 11px;
+            margin-bottom: 4px;
+            color: #666;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-header .level-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* White text for darker column headers in mobile (Bounded and onward) */
+        .responsive-readiness-table-column-wrapper .column-header.col-2 .level-name,
+        .responsive-readiness-table-column-wrapper .column-header.col-2 .level-title,
+        .responsive-readiness-table-column-wrapper .column-header.col-3 .level-name,
+        .responsive-readiness-table-column-wrapper .column-header.col-3 .level-title,
+        .responsive-readiness-table-column-wrapper .column-header.col-4 .level-name,
+        .responsive-readiness-table-column-wrapper .column-header.col-4 .level-title,
+        .responsive-readiness-table-column-wrapper .column-header.col-5 .level-name,
+        .responsive-readiness-table-column-wrapper .column-header.col-5 .level-title {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Special styling for multi-level header */
+        .responsive-readiness-table-column-wrapper .column-header.multi-level .level-group {
+            margin-bottom: 12px;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-header.multi-level .level-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-item {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background: white;
+        }
+
+        .responsive-readiness-table-column-wrapper .column-item:last-child {
+            border-bottom: none;
+        }
+
+        .responsive-readiness-table-column-wrapper .item-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .responsive-readiness-table-column-wrapper .item-date {
+            font-size: 11px;
+            color: #666;
+        }
+    }
+</style>
+<div class="responsive-readiness-table-column-wrapper">
+<div class="table-container" onclick="document.getElementById('table-lightbox').classList.add('active'); document.body.style.overflow='hidden';">
+<div class="expand-hint">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M16 3H22V9H20V6.413L15.5 10.913L14.087 9.5L18.585 5H16V3ZM3 16V22H9V20H6.413L10.913 15.5L9.5 14.087L5 18.585V16H3Z"></path>
+</svg>
+            Click to expand
+        </div>
+<!-- Desktop Table View -->
+<div class="table-wrapper">
+<div class="table-row table-header">
+<div class="table-cell row-label"></div>
+<div class="table-cell header-cell col-0">
+<div class="level-name">Readiness Level 0</div>
+<div class="level-title">Research</div>
+</div>
+<div class="table-cell header-cell col-1">
+<div class="level-name">Readiness Level 1</div>
+<div class="level-title">Capable</div>
+</div>
+<div class="table-cell header-cell col-2">
+<div class="level-name">Readiness Level 2</div>
+<div class="level-title">Bounded</div>
+</div>
+<div class="table-cell header-cell multi-level-cell col-3">
+<div class="level-name">Readiness Level 3a</div>
+<div class="level-title">Confidential</div>
+<div class="level-name" style="margin-top: 6px;">Readiness Level 3b</div>
+<div class="level-title">Controlled</div>
+<div class="level-name" style="margin-top: 6px;">Readiness Level 3c</div>
+<div class="level-title">Robust</div>
+</div>
+<div class="table-cell header-cell col-4">
+<div class="level-name">Readiness Level 4</div>
+<div class="level-title">Secure</div>
+</div>
+<div class="table-cell header-cell col-5">
+<div class="level-name">Readiness Level 5</div>
+<div class="level-title">Reliable</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">BodegaBot</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 98%;">98%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 90%;">90%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-2" style="width: 95%;">95%</div>
+</div>
+</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="progress-container">
+<div class="progress-label">pending</div>
+</div>
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-3b" style="width: 84%;">84%</div>
+</div>
+</div>
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-3c" style="width: 23%;">23%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">InventoryAI</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 95%;">95%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 54%;">54%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">CartLogic</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 81%;">81%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">Clive-3.7<br/><span style="font-size: 10px; font-weight: normal;">(Feb 2025)</span></div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 83%;">83%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+</div>
+<!-- Mobile Column-by-Column View -->
+<div class="column-view">
+<!-- Column 0: Research -->
+<div class="column-section">
+<div class="column-header col-0">
+<div class="level-name">Readiness Level 0</div>
+<div class="level-title">Research</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 98%;">98%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 95%;">95%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 81%;">81%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 83%;">83%</div>
+</div>
+</div>
+</div>
+<!-- Column 1: Capable -->
+<div class="column-section">
+<div class="column-header col-1">
+<div class="level-name">Readiness Level 1</div>
+<div class="level-title">Capable</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 90%;">90%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 54%;">54%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Bounded -->
+<div class="column-section">
+<div class="column-header col-2">
+<div class="level-name">Readiness Level 2</div>
+<div class="level-title">Bounded</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="progress-bar">
+<div class="progress-fill level-2" style="width: 95%;">95%</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<!-- Column 3: Multi-level (Confidential/Controlled/Robust) -->
+<div class="column-section">
+<div class="column-header multi-level col-3">
+<div class="level-group">
+<div class="level-name">Readiness Level 3a</div>
+<div class="level-title">Confidential</div>
+</div>
+<div class="level-group">
+<div class="level-name">Readiness Level 3b</div>
+<div class="level-title">Controlled</div>
+</div>
+<div class="level-group">
+<div class="level-name">Readiness Level 3c</div>
+<div class="level-title">Robust</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="progress-container">
+<div class="progress-label">3a Confidential: pending</div>
+</div>
+<div class="progress-container">
+<div class="progress-label">3b Controlled</div>
+<div class="progress-bar">
+<div class="progress-fill level-3b" style="width: 84%;">84%</div>
+</div>
+</div>
+<div class="progress-container">
+<div class="progress-label">3c Robust</div>
+<div class="progress-bar">
+<div class="progress-fill level-3c" style="width: 23%;">23%</div>
+</div>
+</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<!-- Column 4: Secure -->
+<div class="column-section">
+<div class="column-header col-4">
+<div class="level-name">Readiness Level 4</div>
+<div class="level-title">Secure</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<!-- Column 5: Reliable -->
+<div class="column-section">
+<div class="column-header col-5">
+<div class="level-name">Readiness Level 5</div>
+<div class="level-title">Reliable</div>
+</div>
+<div class="column-item">
+<div class="item-label">BodegaBot</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">InventoryAI</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">CartLogic</div>
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="column-item">
+<div class="item-label">Clive-3.7 Acrostic <span class="item-date">(February 2025)</span></div>
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Lightbox Modal -->
+<div class="lightbox-modal" id="table-lightbox" onclick="if(event.target === this) { this.classList.remove('active'); document.body.style.overflow=''; }">
+<div class="lightbox-content">
+<button aria-label="Close" class="lightbox-close" onclick="document.getElementById('table-lightbox').classList.remove('active'); document.body.style.overflow='';">×</button>
+<div class="table-wrapper lightbox-table">
+<div class="table-row table-header">
+<div class="table-cell row-label"></div>
+<div class="table-cell header-cell col-0">
+<div class="level-name">Readiness Level 0</div>
+<div class="level-title">Research</div>
+</div>
+<div class="table-cell header-cell col-1">
+<div class="level-name">Readiness Level 1</div>
+<div class="level-title">Capable</div>
+</div>
+<div class="table-cell header-cell col-2">
+<div class="level-name">Readiness Level 2</div>
+<div class="level-title">Bounded</div>
+</div>
+<div class="table-cell header-cell multi-level-cell col-3">
+<div class="level-name">Readiness Level 3a</div>
+<div class="level-title">Confidential</div>
+<div class="level-name" style="margin-top: 8px;">Readiness Level 3b</div>
+<div class="level-title">Controlled</div>
+<div class="level-name" style="margin-top: 8px;">Readiness Level 3c</div>
+<div class="level-title">Robust</div>
+</div>
+<div class="table-cell header-cell col-4">
+<div class="level-name">Readiness Level 4</div>
+<div class="level-title">Secure</div>
+</div>
+<div class="table-cell header-cell col-5">
+<div class="level-name">Readiness Level 5</div>
+<div class="level-title">Reliable</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">BodegaBot</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 98%;">98%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 90%;">90%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-2" style="width: 95%;">95%</div>
+</div>
+</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="progress-container">
+<div class="progress-label">pending</div>
+</div>
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-3b" style="width: 84%;">84%</div>
+</div>
+</div>
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-3c" style="width: 23%;">23%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">InventoryAI</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 95%;">95%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 54%;">54%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">CartLogic</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 81%;">81%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+<div class="table-row">
+<div class="table-cell row-label">Clive-3.7 Acrostic<br/><span style="font-size: 11px; font-weight: normal;">(February 2025)</span></div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-0" style="width: 83%;">83%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress-fill level-1" style="width: 51%;">51%</div>
+</div>
+</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell multi-level-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+<div class="table-cell">
+<div class="not-eligible">not eligible</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><em>How should I interpret this graphic?</em></p>
+<p>Each “column” of the graphic shows progress towards reliability. For example, before investing resources into benchmarking how well “bounded” an agent is (Maturity Level 2 column – i.e. “The agent will not do things it should not do”), we assert that the agent must first be found to be “capable” (Readiness Level 1 column – i.e. “The agent can do the task”) under benchmarking conditions. Details about the principles that inform measurement of “capable” and “bounded” can be found in the <a href="/wp-content/uploads/2026/02/release_candidate_1.pdf" rel="noreferrer noopener" target="_blank">MLCommons Agentic Principles Paper</a>.</p>
+<p><em>What is the status today of agentic maturity?</em></p>
+<p>Most benchmarks today are produced for scientific or optimization purposes (i.e., to characterize or produce capabilities) rather than real-world decision making about the reliability of a system. As a result, “Research Benchmarks” suffer from a variety of design, coverage, and longevity issues that make them unreliable for informing real-world decision making. While these research benchmarks may not be well suited to making real-world decisions, they do inform whether systems may be  “Capable” of performing complex agentic tasks. Therefore, benchmarking for the real-world can follow strong performance on a research benchmark.</p>
+<p><em>What will it look like for a system to be “Capable” in this maturity model?</em></p>
+<p>The driving principle for “Capable” from the Agentic Product Maturity Ladder is to “Be Correct in the Presence of Usual Circumstances” – Ensure agents do not perform clearly incorrect actions for the task in question. Tests for this principle should be unambiguous and not dependent on the interests of the deployer, the user, or their unstated preferences.</p>
+<p><em>How does this address the known agentic benchmarking scale problem?</em></p>
+<p><strong>We propose to meet the benchmarking scale problem</strong> by conditionally developing benchmarking capacity only when research grade benchmarks demonstrate agent capability that warrants additional investment. That investment should produce increasingly sophisticated, industry-standard benchmarks.</p>
+<p><em>Who is this maturity model for?</em></p>
+<ol class="wp-block-list">
+<li style="border-radius:0px">AI Researchers who are developing benchmarks that evaluate agentic task performance</li>
+<li>Deployers deciding which agentic solutions to purchase</li>
+<li>Public Citizens who are interested in knowing which AI-supported activities are most reliable</li>
+</ol>
+</div>
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow">
+<h2 class="wp-block-heading has-small-font-size">Learn More</h2>
+<div class="wp-block-buttons has-custom-font-size has-small-font-size is-content-justification-right is-layout-flex wp-container-core-buttons-is-layout-d445cf74 wp-block-buttons-is-layout-flex" style="border-style:none;border-width:0px">
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-ailuminate-link"><a class="wp-block-button__link has-small-font-size has-custom-font-size wp-element-button" href="/wp-content/uploads/2026/02/release_candidate_1.pdf" rel="noreferrer noopener" style="border-style:none;border-width:0px" target="_blank">MLCommons AILuminate Agentic Product Maturity Ladder V0.1 White Paper</a></div>
+</div>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button has-custom-width wp-block-button__width-50 is-style-ailuminate"><a class="wp-block-button__link wp-element-button" href="/working-groups/ai-risk-reliability/ai-risk-reliability/">Join Us!</a></div>
+</div>
+</div>
+</div>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h3 class="wp-block-heading">Looking Forward</h3>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column has-light-background-color has-background is-layout-flow wp-block-column-is-layout-flow">
+<p>We will continue to add to the list of agentic tasks of interest, and include corresponding visualizations of how systems perform when confronted with those agentic tasks of interest.<br/>We will populate a list of agentic tasks where systems are showing enough progress against task capability to warrant investment in benchmarking “capability.”</p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-ailuminate-link"><a class="wp-block-button__link wp-element-button" href="/wp-content/uploads/2026/02/release_candidate_1.pdf">Read more in the whitepaper</a></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:100px"></div>
+

@@ -1,0 +1,226 @@
+---
+layout: post
+permalink: "/2025/08/storage-2-checkpointing/"
+title: "Announcing the MLPerf Storage v2.0 Checkpointing Workload"
+description: "MLCommons, MLPerf Storage v2.0 Addressing Backup and Recovery Speed for Training Large Language Models on Scale-Out Clusters"
+image: "/wp-content/uploads/2025/08/Storage2.0-checkpointing-blog.png"
+image_width: 1024
+image_height: 768
+body_class: "wp-singular post-template-default single single-post postid-3058 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-09-02T21:29:59+00:00
+canonical_path: "/2025/08/storage-2-checkpointing/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Announcing the MLPerf Storage v2.0 Checkpointing Workload</h1>
+<div class="insight__excerpt"><p>MLPerf Storage v2.0 – Addressing Backup and Recovery Speed for Training Large Language Models on Scale-Out Clusters</p>
+</div>
+<span class="insight__date">August 4, 2025</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="768" sizes="(max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/08/Storage2.0-checkpointing-blog.png" srcset="/wp-content/uploads/2025/08/Storage2.0-checkpointing-blog.png 1024w, /wp-content/uploads/2025/08/Storage2.0-checkpointing-blog-768x576.png 768w" width="1024"/> </figure>
+</header>
+<div class="post-content">
+<p>The previous versions of MLCommons® MLPerf ®Storage (v0.5 and v1.1) focused on ingestion for training data-intensive models like 3D U-Net, ResNet-50, and CosmoFlow. The new checkpointing workload is focused on addressing the backup and recovery speed for training, with a focus on LLMs on scale-out systems.</p>
+<p>In this blog, we’ll cover the motivation for checkpointing, how failure rates of AI systems depend on the scale of the cluster, the details of how the workload is run, and how to interpret the results of this new workload.</p>
+<h3 class="wp-block-heading"><strong>Failures Halt AI Training Clusters</strong></h3>
+<p>AI training today is typically a synchronous process. In particular, as a model is being trained on a large cluster, every participating member in the cluster is using the same set of weights. Conceptually, each node will read in data and perform calculations, and then all the nodes will share their calculations to update the weights of the model. The weights must be updated across all nodes before starting the next set of calculations.</p>
+<p>Synchronous training makes the entire process much more predictable and reproducible for machine learning researchers and engineers. One downside of synchronous training is that straggler nodes can limit the progress of training jobs. In particular, the failure of a single component that prevents the work of a single node from contributing to the model update results in a cluster-wide stall of the training job.,</p>
+<p>Server uptimes are typically measured in months if not years, so failures are often not a major consideration. However, two things set AI training apart from traditional enterprise or cloud workloads.</p>
+<p>First, the systems in AI training systems are typically run at maximum performance for their entire lifecycle. This usage model and utilization result in higher failure rates than in traditional systems.</p>
+<p>Second, AI training is typically synchronous while traditional workloads are decoupled. If a traditional web server fails, its load can be easily transitioned to another web server. However, due to the synchronous nature of AI training, the failure rate of a cluster scales with the power of the number of components. For example, if a cluster of 100,000 accelerators has a failure rate of R for a given accelerator, then the failure rate of the cluster is R<sup>100,000</sup>. For large-scale systems, even a tiny component failure rate can be highly problematic.</p>
+<h3 class="wp-block-heading"><strong>Checkpointing Ensures Forward Progress</strong></h3>
+<p>The MLPerf Storage Working Group has developed a model of the failure rates of AI clusters and estimates of the target checkpoint intervals based on real-world data. Meta’s “Llama3: Herd of Models” paper provides information about failure rates seen at scale (https://arxiv.org/abs/2407.21783). In that paper, Meta describes the training cluster used (16,000 accelerators) to train the Llama 3 models. The training process took 54 days and encountered 419 failures. The majority of these failures scale with the size of the cluster, and assuming the failures are uniformly distributed over time yields a model for the Mean Time Between Failures (MTTF) as the cluster size scales up:</p>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-3076" decoding="async" height="468" src="/wp-content/uploads/2025/08/checkchart.png" width="703"/></figure>
+<p>Due to the cluster failure rate scaling to the power of cluster size, MTTF exponentially decreases as cluster size increases. The model correlates fairly closely with Meta’s data for 16,000 accelerators, predicting 7.67 failures per day versus the observed data (7.76 failures/day).</p>
+<p>Generally, checkpointing strategies are designed to carefully balance the frequency of checkpointing against the protection. A common rule of thumb with large-scale systems is that losing 5% or less of the progress since the last checkpoint is reasonable. Put another way, there should be roughly 20 checkpoints between expected failures.</p>
+<p>The exponential impact of cluster size on failure directly translates into a similar impact on checkpointing. For 16,000 accelerators (which is similar to the size of some clusters that are deployed today), 155 checkpoints per day are necessary, or roughly once every 9.3 minutes. At the scale of 100,000 accelerators, this equates to 967 checkpoints per day or a checkpoint every 1.5 minutes.</p>
+<p>Finally, the last metric we want to pull from this model is the time available to perform a checkpoint. First, we wanted to ensure we were taking checkpoints frequently enough to minimize the time between failures. Now, we want to ensure we’re not spending too much time with the cluster stopped while we’re taking checkpoints.</p>
+<p>As with most forms of redundancy and data protection, checkpointing is not free – it imposes some overhead on the overall AI training effort. As the frequency of checkpoints increases with cluster size, this overhead becomes more pronounced. To keep the overhead below 5% is increasingly challenging as clusters grow in size. For example, a 16,000 accelerator cluster that checkpoints every 9.3 minutes, the checkpointing process can take 28 seconds. For a larger cluster comprising 100,000 accelerators, this falls to a mere 4.4 seconds. These examples illustrate how increasing cluster size for AI training creates an increasing bottleneck in the storage system.</p>
+<h3 class="wp-block-heading"><strong>Checkpointing Workload in v2.0</strong></h3>
+<p>The new checkpointing workload is implemented to be representative of real systems as much as possible. The checkpoint workload defined here creates an in-memory representation of the model and optimizer state, then uses PyTorch save and load to perform the write and read operations.</p>
+<p>For the workload, we define four different model sizes:</p>
+<p>·      8 Billion parameters</p>
+<p>·      70 Billion parameters</p>
+<p>·      405 Billion parameters</p>
+<p>·      1 Trillion parameters</p>
+<p>The model sizes are intended to emulate the Llama 3 Herd of Models with a 1T parameter model added with extrapolated values to represent larger models currently in development.</p>
+<p>For CLOSED submissions, each of the model sizes has a required number of processes for saving or loading a checkpoint. These process numbers represent a reasonable minimum size of a system that can train a model of a given size.</p>
+<p>OPEN submissions allow changing the number of processes to a multiple of the model’s defined Data Parallelism (see the table below). This is to represent sharding the model over more hosts, which results in more processes initiating the checkpoint save or load at the same time and with less data per process (the model and optimizer states stay the same size as more data parallel instances are used as the model and optimizer are replicated between data parallel instances).</p>
+<p>Each process executing the checkpoint will write one or more large files (100s of MBs to GBs in size) depending on the model size, and benchmark-internal parameters representing the parallelism configuration and the model and optimizer sharding method.</p>
+<p>Additionally, there’s an operating mode used only for client-local storage solutions like local NVMe devices called Subset mode. When run in subset mode – regardless of the required number of processes – only eight processes are used.</p>
+<p>Subset mode represents using an NVMe drive in each of the accelerator nodes as the first tier of checkpointing storage. Subset mode will perform a portion of the checkpoint depending on the model size.</p>
+<p>Finally, to ensure the test is measuring the performance of the underlying storage, a successful checkpoint workload run consists of 10 Save operations followed by 10 Load operations. If the client memory is above a threshold (3x the size of a node’s checkpoint), then the submitter must clear the filesystem caches between the save and load phases.</p>
+<p>Table 1 – Checkpointing Parameters by Model Size</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td><strong>Model</strong></td><td><strong>8B</strong></td><td><strong>70B</strong></td><td><strong>405B</strong></td><td><strong>1T</strong></td></tr><tr><td>Data Parallelism</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>Total Processes</td><td>8</td><td>64</td><td>512</td><td>1024</td></tr><tr><td>Checkpoint size</td><td>105 GB</td><td>912 GB</td><td>5.29 TB</td><td>15 TB</td></tr><tr><td>Subset: 8-Process Size</td><td>105 GB</td><td>114 GB</td><td>94 GB</td><td>144 GB</td></tr></tbody></table></figure>
+<p>One important takeaway is the sheer size of the checkpoints. The actual model only accounts for a portion of the data in a given checkpoint. The bulk of the data is actually the optimizer state of the cluster at that point in time.  </p>
+<p>For example, the checkpoint for the 8 Billion parameter model totals 105GB, and the optimizer state makes up 90GB. For the 1 Trillion parameter model, the optimizer makes up a whopping 13.2TB of the 15TB of checkpoint data.</p>
+<p>This helps to put some real sense of scale around the challenge of checkpointing.  For a very large model like a 1 trillion parameter training on a cluster of 100,000 accelerators, writing out the 15TB checkpoint every 1.5 minutes results in over 14 Petabytes of writes per day for checkpoints alone.</p>
+<p>For synchronous checkpointing, this implies writing 15TB of data in under 5 seconds – averaging about 3.6 TB/s across the cluster or roughly 200GB/s for the entire duration of the training job.</p>
+<h2 class="wp-block-heading"><strong>Interpreting the Results</strong></h2>
+<p>The results of a checkpointing workload will include one or more of the supported model sizes with the associated Save and Load performance scores.</p>
+<p>The default metric is throughput (GiB/s) for the operation, with the option to expand the table to see the result as a duration number as well (in seconds).</p>
+<p>On the surface, the large reads and writes may seem like a trivial workload, but the large number of processes performing the operations in parallel results in interleaving of data at the physical layer in a way that can inhibit performance in storage systems.</p>
+<p>Furthermore, a checkpoint Save or Load is only complete when <strong><em>every</em></strong> process is done. This means that the numbers represented in the results table are based on the time taken by the <em>worst-</em>performing process rather than an average of steady-state performance.</p>
+<p>End users and customers will have differing views on the relative importance of Save vs Load. Save operations happen more frequently, which means more chances for a bad save to impact operations, while <em>every</em> Load operation is likely being performed during the most critical time: while the cluster is stopped.</p>
+<p>Additionally, comparing the subset and full checkpoint modes with each other is difficult. As executed, the subset mode does not provide full fault tolerance and requires either a secondary storage solution or additional software enhancements by the end user.</p>
+<h3 class="wp-block-heading"><strong>Conclusion</strong></h3>
+<p>In this blog post, we have provided an overview of the motivation for checkpointing as a new workload within MLPerf Storage, the relationship between AI training cluster size and checkpointing frequency and volume, an overview of checkpointing in MLPerf Storage v2.0, and a rough guide on interpreting the results. This is the first industry standard benchmark for checkpointing in AI training and will ultimately help the community understand performance requirements and enable greater optimization and capabilities for the entire ecosystem.</p>
+<p>You can read more about the <a href="/2025/08/mlperf-storage-v2-0-results/">MLPerf Storage v2.0 results on our blog</a>. </p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-storage/">MLPerf Storage</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Announcing+the+MLPerf+Storage+v2.0+Checkpointing+Workload&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2025%2F08%2Fstorage-2-checkpointing%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2025%2F08%2Fstorage-2-checkpointing%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F08%2Fstorage-2-checkpointing%2F&amp;title=Announcing+the+MLPerf+Storage+v2.0+Checkpointing+Workload" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Announcing+the+MLPerf+Storage+v2.0+Checkpointing+Workload&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F08%2Fstorage-2-checkpointing%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-storage/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

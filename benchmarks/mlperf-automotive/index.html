@@ -1,0 +1,202 @@
+---
+layout: benchmark
+title: "Benchmark MLPerf Autotmotive MLCommons V0.5"
+description: "The MLPerf Automotive benchmark suite measures the performance of computers intended for automotive, both for Advanced Driving Assistance System/Autonomous Driving (ADAS/AD) and In-Vehicle Infotainment (IVI) embedded systems."
+image: "/wp-content/uploads/2025/08/automotive.jpg.webp"
+image_width: 2000
+image_height: 1334
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-3099 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2025-08-27T14:30:40+00:00
+modified: 2025-09-04T21:55:29+00:00
+canonical_path: "/benchmarks/mlperf-automotive/"
+---
+
+<section class="block-hero-benchmark wp-elements-454ea3cd0b78487b87a8f95f0ab9bf8a wp-block-acf-benchmarkhero has-text-color has-light-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_2edcfb15ae4248443cf0198da911e313">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>MLPerf Automotive</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>The MLPerf Automotive benchmark suite measures the performance of computers intended for automotive, both for Advanced Driving Assistance System/Autonomous Driving (ADAS/AD) and In-Vehicle Infotainment (IVI) embedded systems. The main KPI is latency as automotive is a real-time, and often, functional safe system.</p>
+<p>The MLPerf Automotive benchmark suite is a collaboration between MLCommons and Autonomous Vehicle Compute Consortium (<a href="https://avcc.org/tr007/">AVCC</a>). The benchmark suite is based on Technical Reports (<a href="https://avcc.org/tr003/">TR003</a>, <a href="https://avcc.org/tr004/">TR004</a>, <a href="https://avcc.org/tr007/">TR007</a>) published by AVCC and developed by MLCommons.</p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/benchmarks/automotive/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Results</h2>
+<p class="is-style-medium-width">MLCommons results are shown in an interactive table to enable you to explore the results. You can apply filters to see just the information you want and click across the top tabs to view the results visually. To see all result details, expand the columns by clicking on the “+” icon, which appears when you hover over “System Name” and subsequent columns.</p>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_f90e9b75335bee650777d0a88dc2d173">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/MLCommons-Automotive/MLCommons-Automotive?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=0" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_d1b4c19e86e0ee45da61460810cff74d">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>Published results are sometimes modified or invalidated for various reasons. The change log contains information about changes made to any results after their initial publication. </em></p>
+</div>
+<a class="link" href="/results-change-log/" target="">
+<span>View Change Log</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="metrics" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Scenarios &amp; Metrics</h2>
+<p class="is-style-medium-width">To enable representative testing of a wide variety of automotive platforms and use cases, MLPerf has defined two different scenarios as described below. A given scenario is evaluated by…</p>
+<figure class="wp-block-table" style="margin-top:var(--wp--preset--spacing--2)"><table class="has-fixed-layout"><thead><tr><th>Scenario</th><th>Query Generation</th><th>Duration</th><th>Samples/query</th><th>Latency Constraint</th><th>Tail Latency</th><th>Performance Metric</th></tr></thead><tbody><tr><td>Single stream</td><td>LoadGen sends next query as soon as SUT completes the previous query</td><td>6636 queries</td><td>1</td><td>None</td><td>99.9%</td><td>99.9%-ile measured latency</td></tr><tr><td>Constant Stream</td><td>LoadGen sends a new query at a constant rate</td><td>100,000 queries </td><td>1</td><td>Benchmark specific</td><td>99.9%</td><td>99.9%-ile measured latency</td></tr></tbody></table></figure>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="benchmarks" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Benchmarks</h2>
+<p class="is-style-medium-width">Each benchmark is defined by a Dataset and Quality Target. The following table summarizes the benchmarks in this version of the suite (the rules remain the official source of truth): </p>
+<figure class="wp-block-flexible-table-block-table is-scroll-on-mobile"><table class="has-fixed-layout"><thead><tr><th>Area</th><th>Task</th><th>Model</th><th>Dataset</th><th>QSL Size</th><th>Quality</th><th>Latest Version Available</th></tr></thead><tbody><tr><td>Perception</td><td>2D object detection</td><td>SSD</td><td>Cognata</td><td>128</td><td>99.9% of FP32</td><td>v0.5</td></tr><tr><td>Perception</td><td>2D semantic segmentation</td><td>DeepLabv 3+</td><td>Cognata</td><td>128</td><td>99.9% of FP32</td><td>v0.5</td></tr><tr><td>Perception</td><td>3D object detection</td><td>Bevformertiny</td><td>nuScenes</td><td>256</td><td>99% of FP32 </td><td>v0.5</td></tr></tbody></table></figure>
+<p>Each benchmark <em>requires</em>  the following scenarios: </p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Area</th><th>Task</th><th>Required Scenarios</th></tr></thead><tbody><tr><td>Perception</td><td>2D object detection</td><td>Single Stream, Constant Stream</td></tr><tr><td>Perception</td><td>2D semantic segmentation</td><td>Single Stream, Constant Stream</td></tr><tr><td>Perception</td><td>3D object detection</td><td>Single Stream, Constant Stream</td></tr></tbody></table></figure>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Divisions</h4>
+<p>MLPerf aims to encourage innovation in software as well as hardware by allowing submitters to reimplement the reference implementations. There are two Divisions that allow different levels of flexibility during reimplementation:</p>
+<ul class="wp-block-list">
+<li><strong>The Closed division</strong> is intended to compare hardware platforms or software frameworks “apples-to-apples” and requires using the same model as the reference implementation.</li>
+<li><strong>The Open division</strong> is intended to foster innovation and allows using a different model or retraining. </li>
+</ul>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Category</h4>
+<p>MLPerf divides benchmark results into Categories based on availability. </p>
+<ul class="wp-block-list">
+<li>Available systems contain only components that are available for purchase or for rent in the cloud. </li>
+<li>Preview systems must be submittable as Available in the next submission round.</li>
+<li>Research, Development, or Internal (RDI) contain experimental, in development, or internal-use hardware or software.<br/></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<p>The focus for the categories in automotive are on the level of maturity of the automotive system running the benchmark suite.</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Category</th><th>Explanation</th><th>Auditable</th></tr></thead><tbody><tr><td>Hardened System</td><td>Known as ECU; a general term for a computer inside a production vehicle</td><td>Yes</td></tr><tr><td>Development System</td><td>Known as EVM (EValuation Model) and is generally what SiPs provide</td><td>Yes</td></tr><tr><td>Engineering Sample</td><td>3D object detectionVery early silicon, internal SoC R&amp;D</td><td>No</td></tr></tbody></table></figure>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="submission-information">
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--5);margin-bottom:var(--wp--preset--spacing--5)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Submission Information</h2>
+<p class="is-style-medium is-style-medium-width">Each row in the results table is a set of results produced by a single submitter using the same software stack and hardware platform. Each Closed and Open division row contains the following information:</p>
+<div class="block-icon-list alignnone wp-block-acf-iconlist" id="block-icon-list-block_382018c3c8bb36b32d4dacae290a3960" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<ul class="icon-list">
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/submitter.svg"/>
+</figure>
+<div>
+<h5>Submitter</h5>
+<p>The organization that submitted the results.</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/software.svg"/>
+</figure>
+<div>
+<h5>Software</h5>
+<p>The ML framework and primary ML hardware library used.
+</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/system.svg"/>
+</figure>
+<div>
+<h5>System</h5>
+<p>General system description.</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/benchmark.svg"/>
+</figure>
+<div>
+<h5>Benchmark Results</h5>
+<p>Results for each benchmark as described above.</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/processor.svg"/>
+</figure>
+<div>
+<h5>Processor </h5>
+<p>The type and number of CPUs used, if CPUs perform the majority of ML compute.</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/details.svg"/>
+</figure>
+<div>
+<h5>Accelerator and Count</h5>
+<p>Link to metadata for submission.</p>
+</div>
+</li>
+<li>
+<figure>
+<img alt="" decoding="async" src="/wp-content/uploads/2024/10/code.svg"/>
+</figure>
+<div>
+<h5>Code</h5>
+<p>Link to code for submission.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--5);margin-bottom:var(--wp--preset--spacing--5)">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc" rel="noreferrer noopener" target="_blank">Rules</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/mlperf_automotive/tree/v0.5" rel="noreferrer noopener" target="_blank">Reference Implementations</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">Results Usage Guidelines*</a></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:48px"></div>
+</div>
+</div>
+

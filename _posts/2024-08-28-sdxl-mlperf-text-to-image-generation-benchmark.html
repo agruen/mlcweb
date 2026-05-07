@@ -1,0 +1,227 @@
+---
+layout: post
+permalink: "/2024/08/sdxl-mlperf-text-to-image-generation-benchmark/"
+title: "SDXL: An MLPerf Inference benchmark for text-to-image generation"
+description: "The widespread adoption of AI image generation motivated us to add a new benchmark to the v4.0 round of MLCommons MLPerf Inference using the Stable Diffusion XL model. We share the complexities involved in benchmark construction such as model and dataset selection, with a particular focus on accuracy metrics."
+image: "/wp-content/uploads/2024/10/sdxl-hero-graphic.png"
+image_width: 1565
+image_height: 1571
+body_class: "wp-singular post-template-default single single-post postid-405 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-01-09T23:18:49+00:00
+canonical_path: "/2024/08/sdxl-mlperf-text-to-image-generation-benchmark/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">SDXL: An MLPerf Inference benchmark for text-to-image generation</h1>
+<div class="insight__excerpt"><p>MLPerf task force shares insights on the design of its text-to-image benchmark</p>
+</div>
+<span class="insight__date">August 28, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1571" sizes="(max-width: 1565px) 100vw, 1565px" src="/wp-content/uploads/2024/10/sdxl-hero-graphic.png" srcset="/wp-content/uploads/2024/10/sdxl-hero-graphic.png 1565w, /wp-content/uploads/2024/10/sdxl-hero-graphic-300x300.png 300w, /wp-content/uploads/2024/10/sdxl-hero-graphic-1020x1024.png 1020w, /wp-content/uploads/2024/10/sdxl-hero-graphic-150x150.png 150w, /wp-content/uploads/2024/10/sdxl-hero-graphic-768x771.png 768w, /wp-content/uploads/2024/10/sdxl-hero-graphic-1530x1536.png 1530w" width="1565"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">Introduction</h2>
+<p>Generative AI models have been getting a lot of attention in recent years, and image generation models in particular have piqued interest among researchers, developers, and the public. The widespread adoption of image generation motivated us to add a new benchmark to the v4.0 round of MLPerf Inference using the Stable Diffusion XL model. This blog describes the complexities involved in benchmark construction such as model and dataset selection, with a particular focus on accuracy metrics. We believe these design choices address most of the critical deployment decisions faced by practitioners while delivering important performance insights to customers.</p>
+<p>The evolution of image generation models can be grouped into three architectural eras: autoencoders, generative adversarial networks (GANs), and diffusion models. </p>
+<p><strong>Autoencoders </strong>are characterized by an encoder-decoder architecture where the encoder compresses a high-dimensional image into a low-dimensional representation in a latent space. When the latent space is mapped into a probability distribution, this network turns into a generative model where we sample latent representations and project them to image space using a decoder. This class of models is called <strong>variational autoencoders (VAEs.)</strong> VAEs set a benchmark in terms of image quality and ease of training, and this type of model is still being used as a key component in diffusion models.</p>
+<p><strong>GANs</strong>, first published in 2014, employ the novel idea of dueling networks: a generator and a discriminator. The <strong>generator </strong>is trained to take in Gaussian noise and produce realistic images, and the discriminator is trained to identify whether the generated image is real or fake. Once trained, the generator can be used as a stand-alone network to produce realistic images. One key drawback of GANs is that they tend to be challenging to train; it can be difficult to get them to converge, and sometimes they experience mode collapse where the GAN converges on a very limited set of outputs, limiting their expressiveness. </p>
+<p><strong>Diffusion models</strong>, the latest development in generative image models, offer the potential to generate a broader range of images with higher fidelity than GANs. Inspired by physics, the idea behind diffusion models is to learn the structure of the dataset by modeling the way data diffuses through the latent space. Diffusion models are trained to add and remove small amounts of Gaussian noise in repeated steps. During inference or generation, the model undergoes a reverse diffusion process where it considers a text prompt, starts with a randomly generated noisy image, and gradually works to denoise it until a predefined number of steps is reached.</p>
+<p>Many diffusion models with varying approaches, such as Dall-E, Midjourney, and Imagen, have shown great potential in generating realistic images in recent years. One of the most important breakthroughs for diffusion models was the introduction of <strong>latent diffusion models (LDMs)</strong> in December 2021. The key differentiator in this family of models is that the entire diffusion process happens in latent space instead of pixel space. This is done using a VAE encoder which compresses the images into a low dimensional latent vector, performs the diffusion process with a U-Net backbone, and then finally uses a VAE decoder to project the latent back to the pixel spaces. This arrangement reduces the cost of training and inference substantially because the expensive denoising process in the latent space and therefore involves fewer parameters.</p>
+<p>With increasing interest and adoption of LDMs and text-to-image models in general, MLCommons believed that a fair and robust benchmark in this domain for the deep learning community was needed. With this goal in mind, the MLPerf Inference working group formed a special task force in September 2023 to explore, define, and create a text-to-image-diffusion benchmark.</p>
+<h2 class="wp-block-heading">Choosing the model and its scheduler</h2>
+<p>The task force looked for candidate models that were openly available with compatible licenses, were popular in use, and produced state-of-the-art results. The candidates considered included Stable Diffusion (SD) 1.5 and 2.1 and Stable Diffusion XL (SDXL) 1.0. After deliberation, the task force chose SDXL 1.0 for the benchmark, and was subsequently introduced in the MLPerf Inference v4.0 benchmark round.</p>
+<p><strong>Stable Diffusion XL 1.0</strong> is a diffusion model developed by Stability AI. By September 2023, it was the latest and largest open source text-to-image model that generated high-resolution (1024×1024) images with default settings. In comparison, SD 2.1 generated 768×768 images, and SD 1.5 generated 512×512 images. Higher resolution matters because it allows for greater detail and clarity in the generated images, making them more visually appealing and useful for various applications.</p>
+<p>SDXL has two variants: SDXL-base (roughly 3.5 billion parameters) and SDXL-refiner (about 6.6 billion parameters). Both are significantly larger and more challenging than SD v2.1 (860 million parameters) and SD v1.5 (983 million parameters), adding a quantitative novelty to MLPerf Inference benchmark. The refiner model improves the fine-grained details in the generated images, as illustrated in Figure 1. However, this modest qualitative improvement comes at the cost of nearly double the parameters and compute requirements. Overall, we believe SDXL-base is a good compromise between practicality and pushing the limits of our machine-learning capabilities.</p>
+<figure class="wp-block-image"><img alt="" decoding="async" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXenUlj-Pxd7jpgvbTrH2mqjVfldgnD3Gi9J8DTUa7gOOxhT49NUU-_uAOxxy1wEriSLo2IXRU0L81NvVSvAxn52XfseQXQfsiBRqysdGsU9c6X917aTLHfsZIWjLxdDJZa9IxJ83_bXi9t1-FZIbc47xjk?key=GZYawrAZrqi4WYPy3IthuA"/></figure>
+<p class="has-small-font-size">Figure 1: Left is output from SDXL-base, right is output from SDXL-refiner. Note the slight improvement in the shadowed skin texture on the neck in the right image compared to the left. Image courtesy: https://www.reddit.com/r/StableDiffusion/comments/15amidh/do_we_really_need_the_refiner_for_sdxl/</p>
+<p>As depicted in Figure 2, SDXL has two dedicated networks, CLIP1 and CLIP2, that encode text prompt tokens into an embedding space. Using two networks better captures semantic information compared to the use of a single CLIP network in other diffusion models. SDXL also leverages a larger U-Net backbone than SD. The scheduler and the U-Net together denoise the image in latent space iteratively. The VAE decoder then recovers the image latent to a 1024×1024 RGB image output at the final stage.<br/></p>
+<figure class="wp-block-image"><img alt="" decoding="async" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfzUtr6QIdsTwLHELXvBrs_lCVTkgKpEWxHNhKI-JrRgDF6Q0jEm22GkJ4QwLd54mRSrFJWGqiG8o2i-4Wmo_rYKGDdNn661wz0Qhz8Y85ND2HdMm5ePTvvP1itQmnnHBf-yXs3GZt-Pd2g9eAFPJ_WDg?key=GZYawrAZrqi4WYPy3IthuA"/></figure>
+<p class="has-small-font-size">Figure 2: Components of the text-to-image SDXL base pipeline</p>
+<p>Schedulers are the algorithms that run multiple times iteratively to create a clean image from a completely random noisy image. The choice of scheduler determines the exact algorithm used to obtain a less-noisy latent. Some of the popular schedulers used for Stable Diffusion are <a href="https://huggingface.co/docs/diffusers/v0.11.0/en/api/schedulers/ddim">DDIM,</a> <a href="https://huggingface.co/docs/diffusers/v0.11.0/en/api/schedulers/ddpm">DDPM</a>, and <a href="https://huggingface.co/docs/diffusers/v0.11.0/en/api/schedulers/euler">EulerDiscrete</a>. Many scheduler algorithms involve a trade-off between denoising speed and quality, and each one works best with a particular number of steps. The speed of denoising mostly depends on the number of steps needed to reach a high-quality image.<br/><br/>The task force chose EulerDiscrete because it is one of the fastest schedulers available and has been widely adopted by users. From a qualitative standpoint, EulerDiscrete typically can produce clear images with almost no color artifacts in 20-30 steps, while DDIM requires around 50 steps. Quantitatively, the task force experimented with Hugging Face diffusers and showed that EulerDiscrete with 20-30 steps produced FID scores (a common quality metric that we discuss later) similar to those of DDIM scheduler with 50 steps.</p>
+<h2 class="wp-block-heading">Choosing the dataset</h2>
+<p>The choice of dataset is pivotal for the evaluation of an image-generation model. Each image in the dataset should be paired with a descriptive prompt that effectively communicates the visual content and context. This pairing enables the model to be assessed on its ability to generate images that are not only visually appealing but also contextually appropriate. The dataset should be diverse enough to cover various scenarios and object types in order to ensure the model’s performance is tested across different contexts.</p>
+<p>The task force determined that the <a href="https://cocodataset.org/"><strong>Common Objects in Context (COCO)</strong></a> dataset was an excellent match for this task. This dataset is recognized in the ML community for its diversity and for the richness of context in its image-caption pairs. A random subset of 5,000 prompt-image pairs were selected for the benchmark. This subset size is sufficient to ensure broad coverage and variety while being manageable for computational cost. Cross-validation tests verified that this random selection does not significantly alter the quality metrics. Additionally, COCO’s widespread use for similar tasks in the research community ensures relevance and comparability with the overall field.<br/><br/>Downloading the COCO images is not necessary for the benchmark evaluation. Instead, the FID score can be computed using pre-calculated statistics from the COCO dataset. Similarly, when using the CLIP score, the focus is on how well the output images correlate with the input prompts rather than with the ground-truth images.</p>
+<p><strong>Negative prompts</strong> are an extremely common guiding mechanism for image generation. Users can specify what they want to exclude from generation and also guide the output image away from undesired stylistic elements (e.g., avoiding cartoonish styles or unwanted elements like cars or buildings). Unfortunately, the task force could not find a suitable dataset with negative prompts. Since this is a crucial feature to the end user that also impacts performance, several prompts were analyzed, and a single common negative prompt was selected for all samples. Prompt “<em>normal quality, low quality, worst quality, low res, blurry, nsfw, nude</em>” generated the best results while adding additional content moderation safeguards beyond what a filtered training dataset provides and was therefore used in the benchmark.</p>
+<h2 class="wp-block-heading">Challenges of measuring accuracy</h2>
+<p>Evaluating generative AI models designed for image generation presents several unique challenges that we had to resolve to construct a representative and effective benchmark. A primary issue is the absence of a definitive “ground truth,” since the success of these models often depends on how well the generated images meet varying user expectations rather than adhering to an objective standard. Furthermore, the stochastic nature of these models means that output depends on the initial noise that seeds the model. Although the initial noise input can be controlled, as seen in Figures 3 and 4, the model pipeline remains sensitive to changes in hardware and software configurations. Minor adjustments to the pipeline (such as the use of quantization) can lead to wildly varying outputs. This variability rules out the use of error-based metrics such as mean squared error (MSE), root mean squared error (RMSE), or peak signal-to-noise ratio (PSNR), while also challenging the applicability of structural similarity index measure (SSIM)-based methods.</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-2125" decoding="async" height="521" sizes="(max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2024/08/SDXfig3-1024x521.png" srcset="/wp-content/uploads/2024/08/SDXfig3-1024x521.png 1024w, /wp-content/uploads/2024/08/SDXfig3-300x153.png 300w, /wp-content/uploads/2024/08/SDXfig3-768x390.png 768w, /wp-content/uploads/2024/08/SDXfig3.png 1186w" width="1024"/></figure>
+<p class="has-small-font-size" style="line-height:1.5">Figure 3: Two images created from the same prompt showcasing different optimization techniques. The image on the left was generated by an FP16 model, while the image on the right comes from an FP16+INT8 model featuring <a href="https://arxiv.org/abs/2312.00858">deep cache</a>.<em><br/></em></p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-2126" decoding="async" height="568" sizes="(max-width: 600px) 100vw, 600px" src="/wp-content/uploads/2024/08/sdxfig4.png" srcset="/wp-content/uploads/2024/08/sdxfig4.png 600w, /wp-content/uploads/2024/08/sdxfig4-300x284.png 300w" style="width:475px;height:auto" width="600"/></figure>
+<p class="has-small-font-size">Figure 4: Visualization of the absolute error on each pixel when FP8 output from Intel Gaudi is compared to FP32 reference. The prompt was “some meat and vegetables are arranged on a white plate.”</p>
+<p>In response to these challenges, the community has developed metrics to assess image-generating models quantitatively. The <strong>Fréchet inception distance (FID)</strong> measures the similarity between two sets of images (generated and real) by computing the Fréchet distance between two Gaussians fitted to feature vectors in an embedded space, typically derived from a pretrained inception network. However, the FID score alone is insufficient since it does not assess whether images accurately respond to the given prompts. So, the <strong>contrastive language-image pre-training (CLIP)</strong> score was chosen as an additional accuracy metric to evaluate the semantic relevance of the generated images to their textual descriptions. Since it is possible to optimize for one of these two metrics at the expense of the other, we explicitly require that both FID and CLIP scores be used in conjunction to ensure balanced optimization.</p>
+<p>While these metrics can gauge certain aspects of the accuracy or quality of an image generation model, they have some shortcomings. Both metrics rely on pre-trained neural networks and can be sensitive to the choice of feature space and vulnerable to adversarial attacks. Also, they may not always correlate with human judgment of image quality. Moreover, FID requires a large sample of images to measure the distribution of a generated image dataset representatively, which can increase the cost and complexity of evaluation cycles. We acknowledge these limitations and are open to updating the benchmark in response to advances in this field.</p>
+<h2 class="wp-block-heading">Determining the accuracy threshold</h2>
+<p>Even though the U-Net latent noise input is fixed and the randomness is suppressed in our benchmark pipeline, different hardware and software can still produce varied outputs. To determine a reasonable accuracy threshold, the task force obtained the mean FP32 precision FID and CLIP scores on accelerators from multiple vendors for the 5,000-sample evaluation dataset. A ±2% variation limit for FID and ±0.2% variation limit for CLIP was set around this mean. FID was found to be more sensitive to hardware variation, hence the larger range. In this benchmark, a valid submission needs to achieve an FID score within the range of [23.01085758, 23.95007626] and CLIP scores within [31.68631873, 31.81331801].</p>
+<h2 class="wp-block-heading">Measuring performance</h2>
+<figure class="wp-block-image"><img alt="" decoding="async" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeurJIrqx06fAKw-8KBMZ2TgCWWiG1RqCAnB7xI5mo6tpWi-klZ0UelhWYpgPbA6HzO_7tkamPSX-pH2QowLQ_PQ7k_tEs_F1fXuuPrg5H-q0aNmXzv2TDhjLXKsvjdyPDEaCVb212aljug2qKk4JE1LsY?key=GZYawrAZrqi4WYPy3IthuA"/></figure>
+<p class="has-small-font-size">Figure 5: Generated images using SDXL with EulerDiscrete scheduler with 50 denoising steps (left) and 20 steps (right). There is a slight difference observed between 50 and 20 steps but no significant noise.</p>
+<p>The run time of this particular benchmark depends on the number of denoising steps and the size of the validation set. An example can be seen in Figure 5. The task force conducted experiments to determine the optimum parameters that minimize the run time for performance and accuracy runs while maintaining the quality of generated images. As a result, 20 denoising steps and 5000 validation samples were chosen.</p>
+<h2 class="wp-block-heading">Robustness of the benchmark</h2>
+<h3 class="wp-block-heading">Output reproducibility</h3>
+<p>SDXL starts the image generation with a latent space filled with random numbers from the standard normal distribution. In every following denoising step, a new image with less noise in the latent space is generated. In most applications, the initial latent state is defined by user-specified seed value for the random number generator. This arrangement allows for regenerating the same image later with more denoising steps and/or with different sampler settings.</p>
+<p>The StableDiffusionXLPipeline used in our reference implementation relies on <a href="https://github.com/huggingface/diffusers/blob/v0.21.2/src/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl.py#L498">torch.randn</a> which does not guarantee determinism across PyTorch releases and between different accelerators. MLPerf Inference rules <a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#24-non-determinism-is-restricted">restrict</a> non-determinism, but submitters are free to use any framework for their submission. To ensure determinism, the task force decided to generate latent representations and provide them along with the reference implementation. Images from different accelerators with such a constant latent can be seen in Figure 6. Such a configuration helps to verify whether a submission maintains the <a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#82-model-equivalence">model equivalence</a> rule. This setup also enables the tightening of the FID and CLIP accuracy thresholds.</p>
+<figure class="wp-block-table"><table><tbody><tr><td><img decoding="async" height="299" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfb5wPMJdJUS3dWh0SrhOsUaGUiwvgultfG0Pe9FsMsAZ8UUKBLLP813Tx_R9son2n_5n1St4GRlsqrl1PpH8Vo37TOoUECgWST6XiIs9lYuVjnmgZZG2ebF2IirbO1CpQlLJCBj-k-H37jjsS6MaucDSw?key=GZYawrAZrqi4WYPy3IthuA" width="298"/><br/>Qualcomm Cloud AI 100 submission</td><td><img decoding="async" height="299" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeZEXhouJ1eFgctpzPicwmiggCOWMfoJYe4uvvhOUZAOTq7o6M-WJf-PlOf1iYGTNf9XMUY96S_CCODpJyMh3R294L7STzEoBjgZAsZTKHossWaM95NtFCCL05PxQquSuiNjgdlXiAuzk-Ap64aYBpAfG8?key=GZYawrAZrqi4WYPy3IthuA" width="298"/><br/>NVIDIA H100 submission</td></tr><tr><td><img decoding="async" height="299" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfzSrqECyu19BV294d-jW72YyEbou1fx2myWwbOu8TJlJ7yisBnN9qGoMHW_kMY4iqBMUdaN8gnAMGl6ImmE8sFccC7fjwKfzv2sY5D4Xvo3eUQ_4VAwwO6YoAieVqIrq1IMUHTw-tUVhkzEo5ogqF-_Q?key=GZYawrAZrqi4WYPy3IthuA" width="298"/><br/>Intel Gaudi 2 submission</td><td><img decoding="async" height="299" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfsn83rfgbJZc_8rV3PfAk30Yiyf07qaAm2gNB3Ptezn2dfiA17_9gXWfGDqnAwESU7iNxzIQOpHlwK3iyyqC9lhdGg_ZtYwaRsf9OljAgFsKj-sUB8ZcOXY8jdJn3C2AIt8CT6YMyM5UTrGVzjlc97RfI?key=GZYawrAZrqi4WYPy3IthuA" width="298"/><br/>HuggingFace fp32 reference</td></tr></tbody></table></figure>
+<p class="has-small-font-size">Figure 6: Similar images are generated from four different accelerators thanks to setting a constant latent in the benchmark.</p>
+<h3 class="wp-block-heading">Compliance check</h3>
+<p>As noted earlier, FID and CLIP have limited capability in capturing the aesthetic assessment of generated images. Furthermore, the <a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#24-non-determinism-is-restricted">restricted</a> non-determinism ensures the generated images from each submission are expected to be visually similar to the reference images generated from pytorch fp32 reference implementation. The task force therefore chose to add a human compliance check to the submission and review process for SDXL.</p>
+<p>The task force decided to include a check that targets 10 image indices chosen using a random seed generator. Submitters are required to include the 10 images generated for these prompts along with their submissions. These images are inspected by submitters during the review stage of the results submission process. Any image determined to be a pure-noise image, such as a white noise image, or an image that presents a completely different semantic information than its text prompt will disqualify the corresponding submission. After successfully passing this human inspection, these images are removed from each submission before its publication. </p>
+<h2 class="wp-block-heading">Conclusion</h2>
+<p>In this blog post, we described the new SDXL benchmark introduced in the v4.0 round of MLPerf Inference, including the complexities involved in the choices of model and dataset. In particular, the current accuracy metrics for image comparisons have notable limitations, so we undertook several measures to ensure a robust benchmark. We believe these design choices capture the real challenges faced by practitioners and accurately and fairly represent performance for customers looking at adopting image generation.</p>
+<p>Additional details about the MLPerf Inference Stable Diffusion benchmark and reference implementation can be found <a href="https://github.com/mlcommons/inference/tree/master/text_to_image">here</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Badhri Narayanan Suresh(chair), Ahmad Kiswani, Ashwin Nanjappa, Itay Hubara, Michal Szutenberg, Rachitha Prem Seelin, Vijaya Singh, Yiheng Zhang</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+SDXL%3A+An+MLPerf+Inference+benchmark+for+text-to-image+generation&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fsdxl-mlperf-text-to-image-generation-benchmark%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fsdxl-mlperf-text-to-image-generation-benchmark%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fsdxl-mlperf-text-to-image-generation-benchmark%2F&amp;title=SDXL%3A+An+MLPerf+Inference+benchmark+for+text-to-image+generation" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=SDXL%3A+An+MLPerf+Inference+benchmark+for+text-to-image+generation&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fsdxl-mlperf-text-to-image-generation-benchmark%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/INF6BLOGHERO.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+        MLCommons Releases New MLPerf Inference v6.0 Benchmark Results      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 1, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+        A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 24, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/Endpoints-Blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+        Standardizing Generative AI Service Evaluation: An API-Centric Benchmarking Approach      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 19, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/yolo-inference/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/MLC-Social-Light-Headline-3.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/yolo-inference/">
+        YOLO for the MLPerf Inference v6.0 Edge Suite      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 12, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

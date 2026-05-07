@@ -1,0 +1,201 @@
+---
+layout: post
+permalink: "/2024/09/mlperf-storage-v1-0-benchmark-results/"
+title: "New MLPerf Storage v1.0 Benchmark Results Show Storage Systems Play a Critical Role in AI Model Training Performance"
+description: "New MLPerf Storage v1.0 Benchmark Results Show Storage Systems Play a Critical Role in AI Model Training Performance. MLPerf Storage measures the performance of storage systems for ML workloads in an architecture-neutral, representative, and reproducible manner."
+image: "/wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC.png"
+image_width: 1200
+image_height: 1200
+body_class: "wp-singular post-template-default single single-post postid-424 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-03-13T00:42:32+00:00
+canonical_path: "/2024/09/mlperf-storage-v1-0-benchmark-results/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">New MLPerf Storage v1.0 Benchmark Results Show Storage Systems Play a Critical Role in AI Model Training Performance</h1>
+<div class="insight__excerpt"><p>Storage system providers invent new, creative solutions to keep pace with faster accelerators, but the challenge continues to escalate</p>
+</div>
+<span class="insight__date">September 25, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1200" sizes="(max-width: 1200px) 100vw, 1200px" src="/wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC.png" srcset="/wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC.png 1200w, /wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC-300x300.png 300w, /wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC-1024x1024.png 1024w, /wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC-150x150.png 150w, /wp-content/uploads/2024/10/BLOG-IMG-Storage-MLC-768x768.png 768w" width="1200"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">Storage system providers showcase innovative solutions to keep pace with faster accelerators.</h2>
+<p>Today, MLCommons® announced results for its industry-standard MLPerf® Storage v1.0 benchmark suite, which is designed to measure the performance of storage systems for machine learning (ML) workloads in an architecture-neutral, representative, and reproducible manner. The results show that as accelerator technology has advanced and datasets continue to increase in size, ML system providers must ensure that their storage solutions keep up with the compute needs. This is a time of rapid change in ML systems, where progress in one technology area drives new demands in other areas. High-performance AI training now requires storage systems that are both large-scale and high-speed, lest access to stored data becomes the bottleneck in the entire system. With the v1.0 release of MLPerf Storage benchmark results, it is clear that storage system providers are innovating to meet that challenge.</p>
+<h2 class="wp-block-heading">Version 1.0 storage benchmark breaks new ground</h2>
+<p>The MLPerf Storage benchmark is the first and only open, transparent benchmark to measure storage performance in a diverse set of ML training scenarios. It emulates the storage demands across several scenarios and system configurations covering a range of accelerators, models, and workloads. By simulating the accelerators’ “think time” the benchmark can generate accurate storage patterns without the need to run the actual training, making it more accessible to all. The benchmark focuses the test on a given storage system’s ability to keep pace, as it requires the simulated accelerators to maintain a required level of utilization.</p>
+<p>Three models are included in the benchmark to ensure diverse patterns of AI training are tested: 3D-UNet, Resnet50, and CosmoFlow. These workloads offer a variety of sample sizes, ranging from hundreds of megabytes to hundreds of kilobytes, as well as wide-ranging simulated “think times” from a few milliseconds to a few hundred milliseconds. </p>
+<p>The benchmark emulates NVIDIA A100 and H100 models as representatives of the currently available accelerator technologies. The H100 accelerator reduces the per-batch computation time for the 3D-UNet workload by 76% compared to the earlier V100 accelerator in the v0.5 round, turning what was typically a bandwidth-sensitive workload into much more of a latency-sensitive workload. </p>
+<p>In addition, MLPerf Storage v1.0 includes support for distributed training. Distributed training is an important scenario for the benchmark because it represents a common real-world practice for faster training of models with large datasets, and it presents specific challenges for a storage system not only in delivering higher throughput but also in serving multiple training nodes simultaneously.</p>
+<h2 class="wp-block-heading">V1.0 benchmark results show performance improvement in storage technology for ML systems</h2>
+<p>The broad scope of workloads submitted to the benchmark reflect the wide range and diversity of different storage systems and architectures. This is testament to how important ML workloads are to all types of storage solutions, and demonstrates the active innovation happening in this space.</p>
+<p>“The MLPerf Storage v1.0 results demonstrate a renewal in storage technology design,” said Oana Balmau, MLPerf Storage working group co-chair. “At the moment, there doesn’t appear to be a consensus ‘best of breed’ technical architecture for storage in ML systems: the submissions we received for the v1.0 benchmark took a wide range of unique and creative approaches to providing high-speed, high-scale storage.”<br/><br/>The results in the distributed training scenario show the delicate balance needed between the number of hosts, the number of simulated accelerators per host, and the storage system in order to serve all accelerators at the required utilization. Adding more nodes and accelerators to serve ever-larger training datasets increases the throughput demands. Distributed training adds another twist, because historically different technologies – with different throughputs and latencies – have been used for moving data within a node and between nodes. The maximum number of accelerators a single node can support may not be limited by the node’s own hardware but instead by the ability to move enough data quickly to that node in a distributed environment (up to 2.7 GiB/s per emulated accelerator). Storage system architects now have few design tradeoffs available to them: the systems must be high-throughput and low-latency, to keep a large-scale AI training system running at peak load.</p>
+<p>“As we anticipated, the new, faster accelerator hardware significantly raised the bar for storage, making it clear that storage access performance has become a gating factor for overall training speed,” said Curtis Anderson, MLPerf Storage working group co-chair. “To prevent expensive accelerators from sitting idle, system architects are moving to the fastest storage they can procure – and storage providers are innovating in response.” </p>
+<h2 class="wp-block-heading">MLPerf Storage v1.0</h2>
+<p>The MLPerf Storage benchmark was created through a collaborative engineering process across more than a dozen leading storage solution providers and academic research groups. The open-source and peer-reviewed benchmark suite offers a level playing field for competition that drives innovation, performance, and energy efficiency for the entire industry. It also provides critical technical information for customers who are procuring and tuning AI training systems.</p>
+<p>The v1.0 benchmark results, from a broad set of technology providers, demonstrate the industry’s recognition of the importance of high-performance storage solutions. MLPerf Storage v1.0 includes over 100 performance results from 13 submitting organizations: DDN, Hammerspace, Hewlett Packard Enterprise, Huawei, IEIT SYSTEMS, Juicedata, Lightbits Labs, MangoBoost, Micron, Nutanix, Simplyblock, Volumez, WEKA, and YanRong Tech.</p>
+<p>“We’re excited to see so many storage providers, both large and small, participate in the first-of-its-kind v1.0 Storage benchmark,” said David Kanter, Head of MLPerf at MLCommons. “It shows both that the industry is recognizing the need to keep innovating in storage technologies to keep pace with the rest of the AI technology stack, and also that the ability to measure the performance of those technologies is critical to the successful deployment of ML training systems. As a trusted provider of open, fair, and transparent benchmarks, MLCommons ensures that technology providers know the performance target they need to meet, and consumers can procure and tune ML systems to maximize their utilization – and ultimately their return on investment.”</p>
+<p>We invite stakeholders to join the <a href="/working-groups/benchmarks/storage/">MLPerf Storage working group</a> and help us continue to evolve the benchmark. Future work includes improving and increasing accelerator emulations and AI training scenarios.</p>
+<h2 class="wp-block-heading">View the Results</h2>
+<p>To view the results for MLPerf Storage v1.0, please visit the <a href="/benchmarks/storage/">Storage benchmark results</a>.</p>
+<h2 class="wp-block-heading">About MLCommons</h2>
+<p>MLCommons is the world leader in building benchmarks for AI. It is an open engineering consortium with a mission to make AI better for everyone through benchmarks and data. The foundation for MLCommons began with the MLPerf benchmarks in 2018, which rapidly scaled as a set of industry metrics to measure machine learning performance and promote transparency of machine learning techniques. In collaboration with its 125+ members, global technology providers, academics, and researchers, MLCommons is focused on collaborative engineering work that builds tools for the entire AI industry through benchmarks and metrics, public datasets, and measurements for AI Safety.</p>
+<p>For additional information on MLCommons and details on becoming a member, please visit <a href="http://mlcommons.org">MLCommons.org</a> or contact <a href="mailto:participation@mlcommons.org">participation@mlcommons.org</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-storage/">MLPerf Storage</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+New+MLPerf+Storage+v1.0+Benchmark+Results+Show+Storage+Systems+Play+a+Critical+Role+in+AI+Model+Training+Performance&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlperf-storage-v1-0-benchmark-results%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlperf-storage-v1-0-benchmark-results%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlperf-storage-v1-0-benchmark-results%2F&amp;title=New+MLPerf+Storage+v1.0+Benchmark+Results+Show+Storage+Systems+Play+a+Critical+Role+in+AI+Model+Training+Performance" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=New+MLPerf+Storage+v1.0+Benchmark+Results+Show+Storage+Systems+Play+a+Critical+Role+in+AI+Model+Training+Performance&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlperf-storage-v1-0-benchmark-results%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-storage/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

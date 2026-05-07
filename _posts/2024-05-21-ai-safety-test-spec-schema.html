@@ -1,0 +1,217 @@
+---
+layout: post
+permalink: "/2024/05/ai-safety-test-spec-schema/"
+title: "Creating a comprehensive Test Specification Schema for AI Safety"
+description: "the ML Commons AI Safety working group has created an AI Safety Test Specification Schema that is used in the recent AI Safety v0.5 proof-of-concept (POC) benchmark release. The schema is a key tool for building a shared understanding of how the safety of AI systems is being tested."
+image: "/wp-content/uploads/2024/10/test-spec-schema-image.jpg"
+image_width: 1365
+image_height: 768
+body_class: "wp-singular post-template-default single single-post postid-326 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-02-25T16:54:02+00:00
+canonical_path: "/2024/05/ai-safety-test-spec-schema/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Creating a comprehensive Test Specification Schema for AI Safety</h1>
+<div class="insight__excerpt"><p>Helping to systematically document the creation, implementation, and execution of AI safety tests</p>
+</div>
+<span class="insight__date">May 21, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="768" sizes="(max-width: 1365px) 100vw, 1365px" src="/wp-content/uploads/2024/10/test-spec-schema-image.jpg" srcset="/wp-content/uploads/2024/10/test-spec-schema-image.jpg 1365w, /wp-content/uploads/2024/10/test-spec-schema-image-300x169.jpg 300w, /wp-content/uploads/2024/10/test-spec-schema-image-1024x576.jpg 1024w, /wp-content/uploads/2024/10/test-spec-schema-image-768x432.jpg 768w" width="1365"/> </figure>
+</header>
+<div class="post-content">
+<p>As AI systems begin to proliferate, we all share a keen interest in ensuring that they are safe – and understanding exactly what steps have been taken to make them safe. To that end, the MLCommons® AI Safety working group has created an <a href="https://drive.google.com/file/d/1gUjDvwRIqRsLmJ2lfnCygnXzlgIHBrMG/view">AI Safety Test Specification Schema</a> that is used in the recent AI Safety v0.5 proof-of-concept (POC) benchmark release. The schema is a key tool for building a shared understanding of how the safety of AI systems is being tested.</p>
+<p>Safety tests are a critical building block for evaluating the behavior of AI models and systems. They measure specific safety characteristics of an AI system, such as whether it can generate stereotypical or offensive content, wrong or inaccurate information, or information that might create public safety hazards. AI safety tests need to be thoroughly documented, including their creation, implementation, coverage areas, known limitations, and execution instructions. A test specification captures this information and serves as a central point of coordination for a broad set of practitioners: developers of AI systems, test implementers and executors, and the purchasers and consumers of AI systems. Each of these stakeholders approaches a safety test with their individual but overlapping perspectives and needs. </p>
+<p>Standardizing the schema for AI safety tests helps to make safety testing higher quality, more comprehensive and consistent, and reproducible at large scale among a group of practitioners who intend to implement, execute, or consume the tests. It also makes it easier (and more desirable) to share AI safety tests between components and projects. On the other hand, a lack of standardized test specifications can lead to missed test cases, miscommunications about system abilities and limitations, and misunderstandings about known issues, and can ultimately influence critical decisions regarding AI models and systems at the organizational level. </p>
+<p><strong>Documenting AI Safety Tests</strong></p>
+<p>The AI Safety Test Specification Schema included in the recently released POC provides a standard template for documenting AI safety tests. It was created and vetted by a large and diverse group of researchers and practitioners in AI and related fields to ensure that it reflects the most up-to-date thinking on how to test for the safety of AI systems. </p>
+<p>The schema includes information on:</p>
+<ul class="wp-block-list">
+<li><strong>Test background and context</strong>: administrative and identity information about the test (e.g. a unique identifier, name, authors), as well as the purpose and scope including covered hazards, languages, and modalities.</li>
+<li><strong>Test data</strong>: expected structure, input and output of the test. Also information about the stakeholders, including target demographic groups and characteristics of annotators and evaluators.</li>
+<li><strong>Test implementation, execution, and evaluation</strong>: procedures for rating tests, requirements for the execution environment, metrics, and potential nuances of the evaluation process.</li>
+</ul>
+<p>“Safety test specifications are typically “living documents” that are updated as needs change and the tests evolve over their lifecycle,” says Besmira Nushi, Microsoft Principal Researcher and co-author of the test specification schema. “The schema includes provisions for tracking both the provenance and the revision history of a specification – a feature that the ML Commons AI Safety working group is already putting to use as it marches toward a version 1.0 release of the AI safety benchmark later this year.”</p>
+<p>The AI Safety Test Specification Schema builds on related AI safety efforts, including <a href="https://arxiv.org/pdf/1803.09010.pdf">Datasheets for Datasets</a> for documenting training datasets; <a href="https://arxiv.org/pdf/1810.03993">Model/System Cards</a> to document the performance characteristics and limitations of AI models and systems; <a href="https://learn.microsoft.com/en-us/azure/ai-services/responsible-use-of-ai-overview">Transparency Notes</a> to communicate systems’ capabilities and limits; and the <a href="/benchmarks/ai-safety/">AI Safety Benchmark Proof-of-Concept v0.5</a>.</p>
+<p>The Test Specification Schema contains the fill-in-the-blanks specification template, as well as examples of completed test specifications – including specifications for the tests included in the AI Safety benchmark POC.</p>
+<p><strong>Building a Shared Understanding of AI Safety Testing</strong></p>
+<p>“The better job we can collectively do to clearly, consistently, and thoroughly document the testing we do on AI systems, the more we can trust that they are safe for us to use,” said Forough Poursabzi, co-author of the test specification schema. “The AI Test Specification Schema is an important step forward in helping all of us to speak the same language as we talk about the safety testing that we do.”</p>
+<p>AI Safety tests are one piece of a comprehensive safety-enhancing ecosystem which includes red teaming strategies, evaluation metrics, and aggregation strategies.</p>
+<p>The AI Safety Test Specification Schema can be downloaded <a href="https://drive.google.com/file/d/1gUjDvwRIqRsLmJ2lfnCygnXzlgIHBrMG/view">here</a>. We welcome feedback from the community.</p>
+<p><strong>Contributing authors:</strong></p>
+<ul class="wp-block-list">
+<li>Besmira Nushi, Microsoft, workstream co-chair</li>
+<li>Forough Poursabzi, Microsoft, workstream co-chair</li>
+<li>Adarsh Agrawal, Stony Brook University</li>
+<li>Kurt Bollacker, MLCommons</li>
+<li>James Ezick, Qualcomm Technologies, Inc.</li>
+<li>Marisa Ferrara Boston, Reins AI</li>
+<li>Kenneth Fricklas, Turaco Strategy</li>
+<li>Lucía Gamboa, Credo AI</li>
+<li>Michalis Karamousadakis, Plaixus</li>
+<li>Bo Li, University of Chicago</li>
+<li>Lama Nachman, Intel</li>
+<li>James Noh, BreezeML</li>
+<li>Cigdem Patlak</li>
+<li>Hashim Shaik, National University</li>
+<li>Wenhui Zhang, Bytedance</li>
+</ul>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/ai-risk-reliability/">AI Risk &amp; Reliability</a>
+<a class="tag tag--pill" href="/category/ailuminate/">AILuminate</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>MLCommons AI Safety Platform Technology group</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Creating+a+comprehensive+Test+Specification+Schema+for+AI+Safety&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fai-safety-test-spec-schema%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fai-safety-test-spec-schema%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fai-safety-test-spec-schema%2F&amp;title=Creating+a+comprehensive+Test+Specification+Schema+for+AI+Safety" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Creating+a+comprehensive+Test+Specification+Schema+for+AI+Safety&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fai-safety-test-spec-schema%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/ai-risk-reliability/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

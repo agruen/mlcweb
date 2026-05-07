@@ -1,0 +1,401 @@
+---
+layout: post
+permalink: "/2026/02/vlm-inference-shopify/"
+title: "Call for Submission: Qwen3 VL MoE for MLPerf Inference v6.0"
+description: "MLCommons and Shopify debut MLPerf Inference v6.0 with Qwen3-VL and Product Catalog dataset for real-world e-commerce AI. Submit by February 13, 2026."
+image: "/wp-content/uploads/2026/02/MLC-Social-Dark-Headline-9.png"
+image_width: 1080
+image_height: 1080
+body_class: "wp-singular post-template-default single single-post postid-3630 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-02-04T01:18:21+00:00
+canonical_path: "/2026/02/vlm-inference-shopify/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Call for Submission: Qwen3 VL MoE for MLPerf Inference v6.0</h1>
+<div class="insight__excerpt"><p>Pushing the VLM Performance Frontier for E-Commerce Workloads</p>
+</div>
+<span class="insight__date">February 2, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2026/02/MLC-Social-Dark-Headline-9.png" srcset="/wp-content/uploads/2026/02/MLC-Social-Dark-Headline-9.png 1080w, /wp-content/uploads/2026/02/MLC-Social-Dark-Headline-9-768x768.png 768w" width="1080"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">Introduction</h2>
+<p>The MLCommons Inference Working Group is excited to introduce a new Vision-Language Model (VLM) benchmark for the MLPerf Inference v6.0 round. As multimodal AI continues to reshape industries from retail to robotics, measuring the performance of these complex models in realistic production scenarios is more critical than ever.</p>
+<p>For this round, we are debuting the <strong>Qwen3-VL-235B-A22B-Instruct</strong> model (released on Sept 23, 2025), paired with the <strong>Shopify Product Catalog</strong> dataset (released on Dec 12, 2025) to perform product classification and understanding, a common task in retail and commerce applications. This benchmark represents a significant leap forward in evaluating how AI systems handle the messy, high-stakes reality of hyperscale e-commerce where the infrastructure behind the scenes processes tens of millions of products daily.</p>
+<p><strong>The submission deadline is February 13, 2026.</strong> We invite all hardware vendors, cloud providers, and AI system experts to submit their results and help raise the bar for multimodal inference performance.</p>
+<h2 class="wp-block-heading">The Rise of Multimodal AI</h2>
+<p>The shift from unimodal (text-only) to multimodal AI is one of the most transformative trends in the industry. By integrating visual and textual data, businesses can automate complex workflows that were previously impossible, such as visual search, automated product tagging, and complex document understanding.</p>
+<p>Market research underscores this urgency. The global multimodal AI market was valued at approximately USD 1.73 billion in 2024 and is projected to reach USD 10.89 billion by 2030, growing at a compound annual growth rate (CAGR) of 36.8% [1]. In the retail and e-commerce sectors specifically, adoption is accelerating even faster, with a projected CAGR of 34.6% through 2030 as merchants deploy personalized styling tools and augmented reality features [2]. This benchmark directly addresses this market demand by simulating a core “product understanding” workload that drives these commercial applications.</p>
+<h2 class="wp-block-heading">Model Selection: The Era of Qwen</h2>
+<p>This benchmark marks a milestone for the MLPerf Inference Benchmark Suite: it is the <strong>first time a model from the Qwen family is being introduced into the suite</strong>.</p>
+<p>The open-weights landscape has evolved rapidly over the last 18 months, with the Qwen family emerging as a dominant force in the ecosystem. Recent data highlights this ascent:</p>
+<ul class="wp-block-list">
+<li><strong>Adoption &amp; downloads:</strong> Data from Hugging Face confirms that Qwen has cemented its status as a tier-one open-weights model family globally. By late 2025, it achieved record-breaking cumulative download numbers, driven by widespread adoption among developers and researchers [3, 4, 5].</li>
+<li><strong>Performance:</strong> Independent benchmarks consistently rank Qwen models at the forefront of the industry. Qwen3-VL 235B A22B, in particular, delivers state-of-the-art results across a wide range of tasks, demonstrating high efficiency by achieving top-tier response quality with a significantly optimized parameter footprint [6, 7].</li>
+</ul>
+<p>By selecting Qwen3-VL 235B A22B [8], we ensure MLPerf Inference remains at the bleeding edge, reflecting the models that developers and enterprises are actually deploying in 2026.</p>
+<p>Qwen3-VL 235B A22B is a massive-scale mixture-of-experts (MoE) vision-language model designed to unify high-performance reasoning with efficient inference. It features 235 billion total parameters with 22 billion activated parameters per token, allowing it to deliver dense-model quality at a fraction of the computational cost. Built on the Qwen3 backbone [9], it natively supports a 256K token context window for interleaved text, image, and video inputs, and it introduces key architectural innovations like DeepStack (which fuses multi-level vision features) [10] and interleaved-MRoPE (for enhanced spatial-temporal modeling) [11]. This architecture enables state-of-the-art performance in complex tasks ranging from visual agentic workflows to long-context video understanding.</p>
+<h2 class="wp-block-heading">Case Study: Shopify Catalog</h2>
+<p>To ensure this benchmark reflects real-world production needs, we partnered with <strong>Shopify</strong> to curate the dataset and define the task. This workload mimics the “hierarchical taxonomy classification” task found in the “Shopify Catalog”<strong> product understanding layer</strong>, which processes 40 million products daily [12].</p>
+<p>In production, the product understanding layer utilizes VLMs to perform a series of tasks that transform the unstructured data (e.g., non-canonical photos or descriptions provided by the merchants) of products into standardized metadata, including hierarchical taxonomy classification, attribute extraction, image understanding, title standardization, description analysis, and review summarization [12].</p>
+<p>For the MLPerf Inference v6.0 round, we focus specifically on the <strong>hierarchical taxonomy classification</strong> task. The system must ingest a product’s title, description, and photo and select the correct category from a dynamic set of potential categories. This task perfectly captures the challenge of modern AI: maintaining high accuracy and throughput on noisy, real-world data at a massive scale.</p>
+<h3 class="wp-block-heading">Example Request and Response</h3>
+<p>An example request to a VLM inference endpoint might look like the following:</p>
+<pre class="wp-block-code"><code>Python
+[
+  {
+    'content': """Please analyze the product from the user prompt
+and provide the following fields in a valid JSON object:
+- category
+- brand
+- is_secondhand
+
+You must choose only one, which is the most appropriate, correct, and specifc
+category out of the list of possible product categories.
+
+The description of the product sometimes contains various types of source code
+(e.g., JavaScript, CSS, HTML, etc.), where useful product information is embedded
+somewhere inside the source code. For this task, you should extract the useful
+product information from the source code and leverage it, and discard the
+programmatic parts of the source code.
+
+Your response should only contain a valid JSON object and nothing more, e.g.,
+you should not fence the JSON object inside a ```json code block.
+The JSON object should match the followng JSON schema:
+```json
+{
+  "additionalProperties": false,
+  "description": "Json format for the expected responses from the VLM.",
+  "properties": {
+    "category": {
+      "description": "The complete category of the product, e.g.,\n\"Clothing &amp; Accessories &gt; Clothing &gt; Shirts &gt; Polo Shirts\".\nEach categorical level is separated by \" &gt; \".",
+      "title": "Category",
+      "type": "string"
+    },
+    "brand": {
+      "description": "The brand of the product, e.g., \\"giorgio armani\\".",
+      "title": "Brand",
+      "type": "string"
+    },
+    "is_secondhand": {
+      "description": "True if the product is second-hand, False otherwise.",
+      "title": "Is Secondhand",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "category",
+    "brand",
+    "is_secondhand"
+  ],
+  "title": "ProductMetadata",
+  "type": "object"
+}
+```
+""",
+    'role': 'system'
+  },
+  {
+    'content': [
+      {
+        'text': """The title of the product is the following:
+```text
+Frendorf | Fahrradindikator-Signalweste
+```
+
+The description of the product is the following:
+```text
+Die RADFAHR-INDIKATOR-SIGNALWESTE IST EIN NEUES PRODUKT DERZEIT NICHT IM HANDEL ERHÄLTLICH UND NICHT VERFÜGBARE . VERMEIDEN SIE UNNÖTIGE UND GEFÄHRLICHE RISIKEN FÜR IHR LEBEN! DIE SICHERHEITSWESTE IST DER Einfachste UND SICHERSTE WEG, UM DIE SICHTBARKEIT FÜR FAHRER ZU VERBESSERN. Geeignet für alle Radfahrer Für Kinder, die Fahrrad fahren Für Kinder auf dem Roller Für Jogger, die nachts laufen Für Kinder, die neben einer Straße gehen (die Weste passt ideal über einen Schulranzen) Diese Weste lässt sich hervorragend über einem Rucksack tragen. Eigenschaften: EINFACH FÜR AUTOFARER ZU ERKENNEN FÜR ERWACHSENE UND KINDER Die beiden verstellbaren Riemen machen sie für Kinder und Erwachsene geeignet, was bedeutet, dass eine Weste von mehreren Familienmitgliedern genutzt werden kann. FÜR VERSCHIEDENE KLEIDUNGEN Über einer Jacke oder einem dicken Mantel Über einem Rucksack oder Schulranzen SICHTBARKEIT = SICHERHEIT FERNBEDIENUNG Die Fernbedienung ist äußerst benutzerfreundlich und somit auch für kleine Kinder leicht zu bedienen: rechter Knopf zum Abbiegen nach rechts, linker Knopf zum Abbiegen nach links usw. Das Licht der Fernbedienung und das Blinken der Weste sind synchronisiert, sodass der Nutzer immer informiert ist, was hinter ihm geschieht. IN WENIGEN MINUTEN BEREIT ZUM EINSATZ Die Fernbedienung lässt sich dank der kleinen Kunststoffhalterungen ganz einfach am Lenker anbringen. Lieferumfang: 1 x RADFAHR-INDIKATOR-SIGNALWESTE 1 x Fernbedienung
+```
+
+The following are the possible product categories:
+```json
+['Sporting Goods &gt; Fitness &amp; General Exercise Equipment &gt; Sport Safety Lights &amp; Reflectors &gt; Sport Safety Lights', 'Animals &amp; Pet Supplies &gt; Pet Supplies &gt; Pet Collars &amp; Harnesses &gt; LED Collars', 'Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Accessories &gt; Bicycle Computer Accessories &gt; Bicycle Computer Cadence Sensors', 'Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories &gt; Motor Vehicle Parts &gt; Motor Vehicle Lighting &gt; Tail Lights', 'Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories &gt; Motor Vehicle Parts &gt; Motor Vehicle Lighting &gt; Light Bars', 'Business &amp; Industrial &gt; Work Safety Protective Gear &gt; Work Safety Harnesses &gt; Vest-Style Work Safety Harnesses', 'Sporting Goods &gt; Fitness &amp; General Exercise Equipment &gt; Cardio &gt; Cardio Machine Accessories &amp; Parts &gt; Exercise Bike Accessories &amp; Parts &gt; Exercise Bike Heart Rate Monitors', 'Vehicles &amp; Parts &gt; Vehicle Parts &amp; Accessories &gt; Motor Vehicle Parts &gt; Motor Vehicle Lighting &gt; Turn Signals']
+```
+""",
+        'type': 'text'
+      },
+      {
+        'image_url': {
+          'url': 'data:image/JPEG;base64,&lt;ommited base64 encoding of the following image&gt;'
+        },
+        'type': 'image_url'
+      }
+    ],
+    'role': 'user'
+  }
+]
+</code></pre>
+<figure class="wp-block-image size-full is-resized" style="margin-top:var(--wp--preset--spacing--5);margin-right:var(--wp--preset--spacing--5);margin-bottom:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)"><img alt="" class="wp-image-3636" decoding="async" height="673" src="/wp-content/uploads/2026/02/shopifyproductimageex.png" style="width:478px;height:auto" width="642"/></figure>
+<p>Then, the response from the VLM inference endpoint would look like the following:</p>
+<pre class="wp-block-code"><code>JSON
+{
+"category": "Sporting Goods &gt; Fitness &amp; General Exercise Equipment &gt; Sport Safety Lights &amp; Reflectors &gt; Sport Safety Lights",
+"brand": "Frendorf",
+"is_secondhand": false
+}
+</code></pre>
+<h3 class="wp-block-heading">Performance Metrics</h3>
+<p>For the “offline” scenario, we measure and compare the overall request throughput (i.e., the number of completed requests per second) when sending all samples from (both the train and test splits of) the dataset to the VLM inference endpoint at least once. This arrangement closely mirrors Shopify’s major production requirements for batch processing: being able to process as many product samples as possible with as few GPU/accelerator resources as possible, beyond the current capacity of tens of millions of product samples daily.</p>
+<p>For the “server” scenario, we set the 99th-percentile request latency constraint to be 12 seconds, and then we compare the maximum number of requests per second that we could send to the VLM inference endpoint before the 99th-percentile request latency constraint is violated. This scenario reflects Shopify’s online processing use case of handling demand surges before and during events or holidays (e.g., Black Friday).</p>
+<h3 class="wp-block-heading">Accuracy Metric</h3>
+<p>The response will be parsed by the following schema:</p>
+<pre class="wp-block-code"><code>Python
+class ProductMetadata(pydantic.BaseModel):
+    """Json format for the expected responses from the VLM."""
+
+    category: str
+    """The complete category of the product, e.g.,
+    "Clothing &amp; Accessories &gt; Clothing &gt; Shirts &gt; Polo Shirts".
+    Each categorical level is separated by " &gt; ".
+    """
+
+    brand: str
+    """The brand of the product, e.g., "giorgio armani"."""
+
+    is_secondhand: bool
+    """True if the product is second-hand, False otherwise."""</code></pre>
+<p>We compute the hierarchical F1 score [13, 14] between the predicted categories and the ground-truth categories of all product samples in the dataset. Compared to exact matching, the hierarchical F1 score proportionally accounts for a partial, but not complete, match between a predicted category and the ground-truth product category, such as </p>
+<pre class="wp-block-code"><code>Cameras &amp; Optics &gt; Cameras &gt; Video Cameras &gt; Drone Video Cameras</code></pre>
+<p>vs.</p>
+<pre class="wp-block-code"><code>Cameras &amp; Optics &gt; Cameras &gt; Video Cameras &gt; Cinema Video Cameras</code></pre>
+<p>In the event where a response cannot be parsed by the given JSON schema, it will be treated as a complete mismatch between the predicted product category and the ground-truth product category. In this case, the number of category levels, which affects the hierarchical F1 calculation of the (mis-)prediction, will be taken as the same as that of the ground truth. For example, when encountering a JSON parsing error, if the ground truth is </p>
+<pre class="wp-block-code"><code>Cameras &amp; Optics &gt; Cameras &gt; Video Cameras &gt; Drone Video Cameras</code></pre>
+<p>then the (mis-)prediction will be treated as </p>
+<pre class="wp-block-code"><code>|NA| &gt; |NA| &gt; |NA| &gt; |NA|</code></pre>
+<p>We set the accuracy target of the category hierarchical F1 score to be <strong>0.7824</strong>. This is 99% of the mean category hierarchical F1 score across 10 runs on the original Qwen3-VL-235B-A22B-Instruct, which achieves 0.7903037.</p>
+<h2 class="wp-block-heading">Join the Benchmark</h2>
+<p>This is your opportunity to demonstrate the capabilities of your hardware and software stacks on one of the most relevant and rapidly growing AI workloads in the industry.</p>
+<ul class="wp-block-list">
+<li><strong>Model:</strong><a href="https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct"> Qwen/Qwen3-VL-235B-A22B-Instruct</a>
+<ul class="wp-block-list">
+<li>Commit SHA: 710c13861be6c466e66de3f484069440b8f31389</li>
+</ul>
+</li>
+<li><strong>Dataset:</strong><a href="https://huggingface.co/datasets/Shopify/product-catalogue"> Shopify/product-catalogue</a>
+<ul class="wp-block-list">
+<li>Commit SHA: d5c517c509f5aca99053897ef1de797d6d7e5aa5</li>
+</ul>
+</li>
+<li><strong>Submission Deadline:</strong> Feb 13, 2026</li>
+</ul>
+<p>You can find the reference implementation along with the performance benchmarking code <a href="https://github.com/mlcommons/inference/tree/master/multimodal/qwen3-vl">here</a>. The reference implementation is based on <a href="https://github.com/vllm-project/vllm">vLLM</a>, but its <a href="https://github.com/mlcommons/inference/tree/master/multimodal/qwen3-vl#run-the-benchmark-for-the-offline-scenario">command-line interface</a> and <a href="https://github.com/mlcommons/inference/tree/master/multimodal/qwen3-vl#plugin-system-for-mlperf-inf-mm-q3vl-benchmark">plugin registration</a> enable you to benchmark arbitrary inference systems that expose endpoints via the <a href="https://platform.openai.com/docs/api-reference/chat">Chat Completions OpenAI API</a>. We look forward to seeing your submissions!</p>
+<h2 class="wp-block-heading">Acknowledge</h2>
+<p>We would like to thank the following individuals (sorted alphabetically) for their feedback and help that guided us in the journey of developing this benchmark:</p>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<ul class="wp-block-list">
+<li>Ashwin Nanjappa (NVIDIA)</li>
+<li>Diego Castañeda (Wealthsimple; ex-Shopify)</li>
+<li>Frank Han (Dell)</li>
+<li>Gennady Pekhimenko (NVIDIA)</li>
+<li>Harika Pothina (Red Hat)</li>
+<li>Javier Moreno (Shopify)</li>
+<li>Junhao Li (Ubicloud)</li>
+</ul>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<ul class="wp-block-list">
+<li>Lei Pan (Pinterest)</li>
+<li>Mert Unsal (Mistral)</li>
+<li>Michael Goin (Red Hat)</li>
+<li>Mikhail Parakhin (Shopify)</li>
+<li>Mingyuan Ma (NVIDIA)</li>
+<li>Miro Hodak (AMD)</li>
+<li>Naveen Miriyalu (Red Hat)</li>
+<li>Qidong Su (NVIDIA)</li>
+</ul>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<ul class="wp-block-list">
+<li>Rachata Ausavarungnirun (MangoBoost)</li>
+<li>Roger Wang (Inferact)</li>
+<li>Shobhit Verma (NVIDIA)</li>
+<li>Thomas Atta-Fosu (Intel)</li>
+<li>Viraat Chandra (NVIDIA)</li>
+<li>Yubo Gao (NVIDIA)</li>
+<li>Zhanda Zhu (NVIDIA)</li>
+<li>Zhihan Jiang (NVIDIA)</li>
+</ul>
+</div>
+</div>
+<h2 class="wp-block-heading">References</h2>
+<ol class="wp-block-list">
+<li>Grand View Research. (2024). <em>Multimodal AI Market Size And Share | Industry Report, 2030</em>. <a href="https://www.grandviewresearch.com/industry-analysis/multimodal-artificial-intelligence-ai-market-report">https://www.grandviewresearch.com/industry-analysis/multimodal-artificial-intelligence-ai-market-report</a> </li>
+<li>Mordor Intelligence. (2025). <em>Multimodal AI Market Size &amp; Share Analysis – Industry Reports</em>. <a href="https://www.mordorintelligence.com/industry-reports/multimodal-ai-market">https://www.mordorintelligence.com/industry-reports/multimodal-ai-market</a> </li>
+<li>Xinhua / China Daily. (Jan 12, 2026). <em>Alibaba’s Qwen leads global open-source AI community with 700 million downloads</em>. <a href="https://www.chinadailyhk.com/hk/article/626974">https://www.chinadailyhk.com/hk/article/626974</a> </li>
+<li>AI World. (2025). Chinese developers account for over 45% of top open-model public downloads. <a href="https://www.aiworld.eu/story/chinese-developers-account-for-over-45-of-top-open-model-public-downloads">https://www.aiworld.eu/story/chinese-developers-account-for-over-45-of-top-open-model-public-downloads</a> </li>
+<li>Malika Aubakirova, Alex Atallah, Chris Clark, Justin Summerville, Anjney Midha. (2025). State of AI: An Empirical 100 Trillion Token Study with OpenRouter. <a href="https://openrouter.ai/state-of-ai">https://openrouter.ai/state-of-ai</a> </li>
+<li>LLM-Stats. (2026). <em>Qwen3 VL 235B A22B Instruct</em>. <a href="https://llm-stats.com/models/qwen3-vl-235b-a22b-instruct">https://llm-stats.com/models/qwen3-vl-235b-a22b-instruct</a> </li>
+<li>Artificial Analysis. (2026).<em> Qwen3 VL 235B A22B (Reasoning) Intelligence, Performance &amp; Price Analysis.</em> <a href="https://artificialanalysis.ai/models/qwen3-vl-235b-a22b-reasoning">https://artificialanalysis.ai/models/qwen3-vl-235b-a22b-reasoning</a>  </li>
+<li>Qwen Team. (2025). Qwen3-VL Technical Report. <a href="https://arxiv.org/pdf/2511.21631">https://arxiv.org/pdf/2511.21631</a> </li>
+<li>Qwen Team. (2025). Qwen3 Technical Report. <a href="https://arxiv.org/pdf/2505.09388">https://arxiv.org/pdf/2505.09388</a> </li>
+<li>Lingchen Meng, Jianwei Yang, Rui Tian, Xiyang Dai, Zuxuan Wu, Jianfeng Gao, and Yu-Gang Jiang. Deepstack: Deeply stacking visual tokens is surprisingly simple and effective for lmms. In Advances in Neural Information Processing Systems, volume 37, pp. 23464–23487, 2024.</li>
+<li>Jie Huang, Xuejing Liu, Sibo Song, Ruibing Hou, Hong Chang, Junyang Lin, and Shuai Bai. Revisiting multimodal positional encoding in vision-language models, 2025.</li>
+<li>Audrey-Anne Guindon. (2025). Leveraging multimodal LLMs for Shopify’s global catalogue: Recap of expo talk at ICLR 2025. <a href="https://shopify.engineering/leveraging-multimodal-llms">https://shopify.engineering/leveraging-multimodal-llms</a> </li>
+<li>Silla, C. N., &amp; Freitas, A. A. (2011). A survey of hierarchical classification across different application domains. Data Mining and Knowledge Discovery, 22(1), 31-72.</li>
+<li>Kiritchenko, S., Matwin, S., Nock, R., &amp; Famili, A. F. (2006, June). Learning and evaluation in the presence of class hierarchies: Application to text categorization. In Conference of the Canadian Society for Computational Studies of Intelligence (pp. 395-406). Springer, Berlin, Heidelberg.</li>
+</ol>
+<p></p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Shang Wang (Taskforce Chair, NVIDIA),
+Kshetrajna Raghavan (Shopify),
+John Calderon (NVIDIA)
+</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Call+for+Submission%3A+Qwen3+VL+MoE+for+MLPerf+Inference+v6.0&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fvlm-inference-shopify%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fvlm-inference-shopify%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fvlm-inference-shopify%2F&amp;title=Call+for+Submission%3A+Qwen3+VL+MoE+for+MLPerf+Inference+v6.0" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Call+for+Submission%3A+Qwen3+VL+MoE+for+MLPerf+Inference+v6.0&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fvlm-inference-shopify%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

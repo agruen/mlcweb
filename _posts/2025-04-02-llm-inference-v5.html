@@ -1,0 +1,214 @@
+---
+layout: post
+permalink: "/2025/04/llm-inference-v5/"
+title: "MLPerf Inference v5.0 Advances Language Model Capabilities for GenAI"
+description: "MLCommons adds New Llama 3.1 405B Instruct and Llama 3.1 405B models to the MLPerf Inference v5.0 benchmark. Learn more about their selection."
+image: "/wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3.png"
+image_width: 1080
+image_height: 1080
+body_class: "wp-singular post-template-default single single-post postid-2670 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-09-02T21:27:17+00:00
+canonical_path: "/2025/04/llm-inference-v5/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">MLPerf Inference v5.0 Advances Language Model Capabilities for GenAI</h1>
+<div class="insight__excerpt"><p>MLCommons debuts larger Llama 3.1 405B Instruct and faster Llama 2 Chat 70B interactive LLM benchmarks</p>
+</div>
+<span class="insight__date">April 2, 2025</span>
+<figure class="insight__media">
+<img alt="MLPerf Inference v5.0 introduces new llm benchmarks" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3.png" srcset="/wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3.png 1080w, /wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3-300x300.png 300w, /wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3-1024x1024.png 1024w, /wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3-150x150.png 150w, /wp-content/uploads/2025/04/MLC-Social-Light-Image-Style-2-3-768x768.png 768w" width="1080"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading">Introduction</h3>
+<p>The Large Language Model (LLM) task force was convened to ensure that the <a href="/2025/03/mlperf-inference-v5-0-results/">MLPerf<sup>®</sup> Inference v5.0</a> benchmarks address the evolving demands of LLMs and low-latency serving in real-world applications. We focus on three key aspects: first, benchmarking the performance of inferencing platforms on emerging open large LLMs; second, ensuring support for increased context and output sequence lengths required by Retrieval-Augmented Generation (RAG), agentic AI, and advanced reasoning tasks; and third, achieving reasonable response latency to enable efficient and practical deployment in diverse scenarios. These new benchmarks provide a robust framework for evaluating and advancing large-scale LLM inference performance. In MLPerf Inference v5.0, we added two new benchmarks to the suite: Llama 3.1 405B Instruct and Llama 2 Chat 70B.</p>
+<h3 class="wp-block-heading">Llama 3.1 405B Instruct</h3>
+<p>The selection of Meta’s Llama 3.1 405B Instruct model reflects its popularity and alignment with industry requirements. Several features of Llama 3.1 405B are particularly notable in this context:</p>
+<ul class="wp-block-list">
+<li>Long Context Processing: Its benchmark-proven ability to process 128K-token contexts with minimal accuracy degradation addresses the growing need for models to summarize, analyze, and synthesize information from expansive documents while retaining critical details.</li>
+<li>Structured Data Extraction: Llama 3.1 405B exhibits superior performance on needle-in-a-haystack (NIAH) tasks that extract structured data (e.g., key-value pairs) from noisy or unstructured corpora.</li>
+<li>Multi-Source Synthesis: Llama 3.1 405B has demonstrated an exceptional capacity for reconciling ambiguous information across sources, notably in literature analysis where it matches GPT-4’s accuracy.</li>
+<li>Cross-Contextual Reasoning: The model’s design emphasizes linking distant concepts, making it ideal for tasks requiring multi-document synthesis and cross-referencing.</li>
+</ul>
+<p>Collectively, these attributes positioned Llama 3.1 405B Instruct as the best candidate, aligning with MLPerf’s mission to benchmark models that power real-world AI systems amid escalating computational and contextual complexity.</p>
+<h3 class="wp-block-heading">Dataset and task selection</h3>
+<p>Llama 3.1 405B Instruct has a context window of 128,000 tokens, compared to Llama 2 70B’s 4,096 tokens. This expanded context window enables Llama 3.1 405B to handle longer conversations, process larger documents or code samples, and perform tasks requiring extended context, such as long-form text summarization.</p>
+<p>The dataset for Llama 3.1 405B Instruct was curated to evaluate its capabilities in long-context comprehension, retrieval-augmented reasoning, and task-specific optimization. The MLCommons<sup>®</sup> task force integrated samples from a diverse mix of open datasets:</p>
+<ul class="wp-block-list">
+<li><a href="https://github.com/THUDM/LongBench/blob/main/task.md">LongBench</a> (multi-domain long-context tasks)</li>
+<li><a href="https://huggingface.co/datasets/togethercomputer/Long-Data-Collections">LongDataCollections</a> (comprehension and inference from large text inputs)</li>
+<li><a href="https://github.com/hsiehjackson/RULER">Ruler</a> (retrieval and reasoning under noise)</li>
+<li><a href="https://huggingface.co/datasets/ccdv/govreport-summarization">GovReport-Summary</a> (domain-specific summarization)</li>
+</ul>
+<p>This mix reflects real-world challenges such as synthesizing government reports, pinpointing critical data in cluttered contexts (needle-in-a-haystack), and executing precise document-based QA. With mean input/output context lengths of 9,400 and 680 tokens respectively, our dataset stresses the model’s ability to retain coherence and accuracy across extended sequences. By leveraging Llama 3.1 405B Instruct’s strengths, we achieved alignment between generated outputs and ground-truth references, validating its proficiency in parsing, contextual linking, and synthesizing insights from complex, lengthy inputs.</p>
+<p>The Llama 3.1 405B Instruct benchmark employs task-specific accuracy metrics to evaluate performance across the dataset. For summarization tasks (e.g., GovReport-Summary), we adopted <strong>ROUGE-L</strong>, a widely recognized NLP metric that measures lexical overlap between generated summaries and ground-truth references. For precision-critical applications like needle-in-a-haystack retrieval and document-based QA, we utilized <strong>exact match (EM)</strong> scoring to ensure alignment with target answers, minimizing tolerance for errors in key-value extraction or factual responses. The accuracy threshold for closed division submissions is set to 99% of the FP16 reference.<br/><br/><img decoding="async" height="598" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfBKj9Hl-CPSswwcisoTHZ2moZdC9cYcZCR_3SSGdAxfPbdYppg5mlA_nmch812acXsfUXzVt7oiwQ1Ez3H3jVKIWfaEI3TQQhpY1WXd0Q7tMftRji6Wv7qhflRcAvEN5J1a1KwlQ?key=R2y1dKGlmWY5qFX00UjVPjFF" width="664"/></p>
+<p>Figure 1. Histogram of input and output (both ground truth and reference) token length distribution of the dataset for Llama 3.1 405B Instruct.</p>
+<h3 class="wp-block-heading">Performance metrics</h3>
+<p>The performance metrics chosen for the Llama 3.1 405B Instruct benchmark are the same as those used for the Llama 2 70B benchmark in MLPerf Inference v4.0: token throughput for the offline scenario and Time To First Token (TTFT) + Time Per Output Token (TPOT) for the server scenario. For more information, please refer to the “Measuring performance of the LLM” section of <a href="/2024/03/mlperf-llama2-70b/">Llama 2 70B: An MLPerf Inference Benchmark for Large Language Models – MLCommons</a>. To balance the demands of long-context processing with real-world usability, we set a 99th percentile TTFT of <strong>6 seconds</strong> and a 99th percentile TPOT of <strong>175ms</strong>. These thresholds reflect the computational challenges of deploying large models with long context, while maintaining reasonable responsiveness.</p>
+<h3 class="wp-block-heading">Reference implementation</h3>
+<p>The reference implementation for Llama 3.1 405B Instruct leverages vLLM, a fast and versatile library for LLM inference and serving. This choice was driven by vLLM’s robust support for large language models and its wide-ranging compatibility with a diverse range of hardware, including NVIDIA GPUs, AMD CPUs and GPUs, Intel CPUs, Gaudi accelerators, TPUs etc, making it an ideal choice for deploying Llama 3.1-405B across different computing environments.</p>
+<p>For readers interested in running the model themselves, we encourage them to follow the <a href="https://github.com/mlcommons/inference/tree/master/language/llama3.1-405b">reference implementation</a>, which contains code and instructions on how to run the entire benchmark end-to-end.</p>
+<h3 class="wp-block-heading">Llama 2 Chat 70B Interactive Benchmark</h3>
+<p>The <a href="/2024/03/mlperf-llama2-70b/">Llama 2 70B benchmark</a> was introduced in MLPerf Inference v4.0 and has quickly become one of the most popular benchmarks in the suite. Server latencies were set, according to the usage models and hardware capabilities of the time, at 2s TTFT and 200 ms TPOT. As adoption of generative AI has skyrocketed, state-of-the-art model serving has advanced and use cases such as reasoning models and agents are taking advantage of ever lower latencies. In an effort to set target latencies that are more representative of current requirements, we performed a new analysis of industry research, user surveys, and performance data from leading platforms like ChatGPT and Perplexity AI in late 2024. Our findings indicated that a 50th percentile token generation rate of 20–50 tokens per second (TPOT of 20-50ms) is critical for seamless user experience. To prioritize reliability under peak demand, MLPerf adopts a stricter 99th percentile threshold of 25 tokens/second (TPOT of <strong>40ms</strong>), ensuring consistent responsiveness even during high-load scenarios. Additionally, we set a 99th percentile TTFT limit of <strong>450ms</strong> to minimize initial latency, aligning with user expectations for near-instantaneous query response.</p>
+<p>We continued to utilize the OpenOrca dataset and ROUGE accuracy metrics due to their relevance and proximity to chatbot tasks, which align well with the dataset’s diverse conversational scenarios and high-quality annotations.</p>
+<h3 class="wp-block-heading">Conclusion</h3>
+<p>The usage of LLMs is expanding rapidly across a diversity of application domains, with a demand for LLMs at different scales and response latencies. MLPerf is keeping pace with these trends by introducing a very large scale 405B benchmark and a low latency 70B interactive benchmark in the new MLPerf Inference v5.0 release. In this post, we shared the motivation and the complexities involved in the choice of model, task, dataset, accuracy, performance, and verification of such LLM benchmarks. We believe the design choices of this benchmark objectively address most of the critical deployment decisions faced by practitioners while delivering important performance insights to customers. With the addition of these benchmarks to MLPerf Inference, we now offer a comprehensive suite of language benchmarks at all scales (7B to 405B), diversity of architectures (like MoE) and deployment scenarios (datacenter, edge, or low latency).</p>
+<p>Details of the MLPerf Inference Llama 3.1 405B Instruct benchmark and reference implementation can be found <a href="https://github.com/mlcommons/inference/tree/master/language/llama3.1-405b">here</a>.</p>
+<p>For more information on the Llama 2 70B benchmark, please refer to the “Choosing a task and a dataset for the LLM” section of <a href="/2024/03/mlperf-llama2-70b/">Llama 2 70B: An MLPerf Inference Benchmark for Large Language Models – MLCommons</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Thomas Atta-Fosu (Intel), Viraat Chandra (NVIDIA), Miro Hodak (AMD), Zhihan Jiang, LLM task force chair (NVIDIA), Ashwin Nanjappa (NVIDIA)</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+MLPerf+Inference+v5.0+Advances+Language+Model+Capabilities+for+GenAI&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Fllm-inference-v5%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Fllm-inference-v5%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Fllm-inference-v5%2F&amp;title=MLPerf+Inference+v5.0+Advances+Language+Model+Capabilities+for+GenAI" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=MLPerf+Inference+v5.0+Advances+Language+Model+Capabilities+for+GenAI&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Fllm-inference-v5%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/INF6BLOGHERO.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+        MLCommons Releases New MLPerf Inference v6.0 Benchmark Results      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 1, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+        A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 24, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/Endpoints-Blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+        Standardizing Generative AI Service Evaluation: An API-Centric Benchmarking Approach      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 19, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/yolo-inference/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/MLC-Social-Light-Headline-3.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/yolo-inference/">
+        YOLO for the MLPerf Inference v6.0 Edge Suite      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 12, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

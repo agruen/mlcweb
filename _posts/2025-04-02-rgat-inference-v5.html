@@ -1,0 +1,207 @@
+---
+layout: post
+permalink: "/2025/04/rgat-inference-v5/"
+title: "Introducing a Graph Neural Network Benchmark in MLPerf Inference v5.0"
+description: "MLCommons announces new RGAT benchmark to MLPerf Inference v5.0 - addresses performance tests for graph-structured data and applications."
+image: "/wp-content/uploads/2025/03/gnnblog.png"
+image_width: 1080
+image_height: 1080
+body_class: "wp-singular post-template-default single single-post postid-2663 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-09-04T22:48:49+00:00
+canonical_path: "/2025/04/rgat-inference-v5/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Introducing a Graph Neural Network Benchmark in MLPerf Inference v5.0</h1>
+<div class="insight__excerpt"><p>The RGAT benchmark addresses graph-structured data and applications, expanding the scope of MLPerf Inference</p>
+</div>
+<span class="insight__date">April 2, 2025</span>
+<figure class="insight__media">
+<img alt="New GNN Benchmark in MLPerf Inference v5.0" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/03/gnnblog.png" srcset="/wp-content/uploads/2025/03/gnnblog.png 1080w, /wp-content/uploads/2025/03/gnnblog-300x300.png 300w, /wp-content/uploads/2025/03/gnnblog-1024x1024.png 1024w, /wp-content/uploads/2025/03/gnnblog-150x150.png 150w, /wp-content/uploads/2025/03/gnnblog-768x768.png 768w" width="1080"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading">Introduction</h3>
+<p>Graph neural networks (GNNs) have been increasing in popularity throughout the last few years with the abundance of data and use-cases that have underlying graph structures. GNNs are used in a variety of applications including social network analysis, fraud detection, transportation applications, recommendation systems, weather prediction, drug discovery, and chemical structure analysis. In addition, GNNs are also being explored for natural language processing and image segmentation. Generally GNNs have been shown to outperform other machine learning methods for tasks like node classification and graph classification and unlock many new applications that work with data that is more complex than traditional text, images, video, and audio. Based on the popularity of graph neural networks and the new application areas, the GNN task force recommended adding a graph neural network benchmark to <a href="/2025/03/mlperf-inference-v5-0-results/">MLPerf<sup>®</sup> Inference v5.0</a>.</p>
+<h3 class="wp-block-heading">Model selection</h3>
+<p>There are a variety of types of GNNs, including both Graph Convolutional Networks (GCNs) and Graph Attention Networks (GATs). GCNs rely on convolution operators to capture information about relationships between nodes in a graph, while GATs use the attention mechanism. Traditional GATs focus on undirected single-relation graphs. For the MLPerf GNN benchmark, we chose a variant of graph attention networks called RGAT, or Relational Graph Attention Network, which extends GATs to allow for multi-relational graph structures – representing a wider range of applications and use cases.</p>
+<h3 class="wp-block-heading">What are RGATs?</h3>
+<p>Graph Attention Networks (GATs) are a specialized type of GNN that use attention mechanisms to dynamically weigh the importance of neighboring nodes during information propagation in graph-structured data. They’re particularly effective for node classification and social network analysis. Relational GATs (RGATs) extend this concept by incorporating relationship type discrimination between nodes in knowledge graphs (i.e., differentiating by edge type).</p>
+<p>The figure below demonstrates a 2-layer RGAT with fan-out: When classifying a target node, we construct a subgraph by randomly sampling neighbors across two hierarchical levels (note that here, we fan-in instead of fan-out). In the first layer, neighbor embeddings serve directly as attention inputs, while subsequent layers use propagated outputs from GAT computations. Notably, the same graph node (e.g., any single GATnode in the figure) may appear multiple times in the computation subgraph. While this allows reuse of its learned embedding, each occurrence requires recomputation because input edges carry distinct values in different contexts. This architecture creates a memory-computation tradeoff dependent on graph relationships.<br/></p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-2664" decoding="async" height="621" sizes="(max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/RGAT1-1024x621.png" srcset="/wp-content/uploads/2025/03/RGAT1-1024x621.png 1024w, /wp-content/uploads/2025/03/RGAT1-300x182.png 300w, /wp-content/uploads/2025/03/RGAT1-768x466.png 768w, /wp-content/uploads/2025/03/RGAT1.png 1234w" width="1024"/><figcaption class="wp-element-caption"><em>Subgraph Sampling Example</em></figcaption></figure>
+<p>The figure below illustrates the architecture of a single RGAT layer, detailing its attention mechanism. For each node pair in the attention computation, both the local embedding (central node) and external embeddings (neighbors) pass through a shared MLP to generate separate Query and Key vectors. These projections are concatenated and transformed into an attention score. The scores undergo Softmax normalization to produce attention weights. These weights then compute a weighted sum of the Value vectors, which are derived from projected neighbor embeddings. This aggregated result becomes the hidden embedding passed to the next RGAT layer.</p>
+<p>A key implementation detail is that while the same MLP parameters are reused across all computations, each attention head recalculates context-specific weights because input edges (Key/Value) differ for every node-edge interaction.</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-2665" decoding="async" height="544" sizes="(max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/03/RGAT2-1024x544.png" srcset="/wp-content/uploads/2025/03/RGAT2-1024x544.png 1024w, /wp-content/uploads/2025/03/RGAT2-300x159.png 300w, /wp-content/uploads/2025/03/RGAT2-768x408.png 768w, /wp-content/uploads/2025/03/RGAT2.png 1300w" width="1024"/><figcaption class="wp-element-caption"><em>RGAT network architecture</em></figcaption></figure>
+<h3 class="wp-block-heading">Dataset and task selection</h3>
+<p>Some of the most popular applications of graph neural networks are social network analysis and recommenders. These applications can have massive datasets of user information which require a large amount of storage. One of the biggest challenges of graph neural networks is scaling to these large graphs, which can increase both the computational cost of processing all the relations in the graph, as well as the message passing and memory management of nodes across the graph, which are often stored on disk and even across multiple nodes.</p>
+<p>To mimic this as much as possible, we chose to use the largest publicly available graph dataset at the time – the <a href="https://github.com/IllinoisGraphBenchmark/IGB-Datasets">Illinois Graph Benchmark Heterogenous (IGB-H)</a> dataset. The graph in this dataset consists of academic papers (“Paper” nodes), the field of study of those papers (“FoS” nodes), the authors of these papers (“Author” nodes), as well as the institutes the authors are affiliated with (“Institute” nodes). In addition to previously mentioned relations (topic, written by, and affiliated with), there is also an additional relation for “citation” which is a relation from “Paper” to “Paper”. The task for this dataset is classification of the ‘Paper’ nodes to a set of 2983 topics.</p>
+<figure class="wp-block-image size-full"><img alt="Graph structure of IGB-H" class="wp-image-2734" decoding="async" height="486" sizes="(max-width: 967px) 100vw, 967px" src="/wp-content/uploads/2025/04/RGAT3.png" srcset="/wp-content/uploads/2025/04/RGAT3.png 967w, /wp-content/uploads/2025/04/RGAT3-300x151.png 300w, /wp-content/uploads/2025/04/RGAT3-768x386.png 768w" width="967"/><figcaption class="wp-element-caption"><em>Graph structure of IGB-H</em></figcaption></figure>
+<p>The IGB Heterogeneous “Full” dataset variant has 547 million nodes and 5.8 billion edges. With an embedding dimension of 1024, the dataset totals up to over 2 TB of data. In addition to this, for use in MLPerf Inference, the dataset is augmented with reverse edges, as well as self-loops for papers, over doubling the number of edges. It was decided that the subset used for inference as well as accuracy checks is the validation set from training, consisting of around 788 thousand “Paper” nodes. During classification, subgraphs are sampled for each input node with a fanout steps of 15 – 10 – 5 (i.e. 15 neighbors, 10 neighbors of each of those neighbors, and 5 neighbors of those neighbors). We acknowledge that some real-world applications of GNNs utilize “full fanout”, which uses every single neighbor of the node set at each step of subgraph generation. However, for the MLPerf Inference benchmark, we decided to use a fixed maximum fanout with the same parameters as when the model was trained in order to reduce variance of per-sample latencies, as it is possible for high neighbor count nodes to skew inference latency higher.</p>
+<p>This iteration of GNN benchmarking only tests the ‘Offline’ MLPerf Inference scenario, as many of the production applications are only used in this setting. In the future, if there is sufficient interest, we may add the ‘Server’ scenario. </p>
+<h3 class="wp-block-heading">Accuracy metrics</h3>
+<p>To align with the selected task and dataset, the task force decided to use the ratio of correctly predicted topic “Paper” nodes in the validation. Baseline accuracy is based on 0.5% of the 157 million labelled nodes resulting in 788,000 validation nodes as evaluated in float32 is 72.86% (Model weights are kept in float32, while embedding is downcast to fp16 to save on storage/memory requirements).</p>
+<p>Naturally, MLCommons<strong><sup>®</sup></strong> provides a reasonable constraint for precisions lower than the baseline. This constraint is set at 99% of the reference. However, with neighborhood sampling embedded in the subgraph computation, some randomness had to be accounted for. The task force therefore made the decision to allow for an additional .5% margin.</p>
+<h3 class="wp-block-heading">Performance metrics</h3>
+<p>In our inaugural release, the benchmark is only tested in the ‘Offline’ scenario, where the performance metric is throughput measured in ‘samples per second’, and per-sample latency is not a performance consideration. We acknowledge that for some use-cases of GNNs, such as recommenders and transportation applications like map data processing, latency can be an important metric to consider and we may expand to consider different scenarios in future rounds of MLPerf Inference.</p>
+<h3 class="wp-block-heading">Conclusion</h3>
+<p>To address the growing usage of graph neural networks for different applications, a task force investigated and recommended the creation of a GNN benchmark within MLPerf Inference v5.0. </p>
+<p>To represent the unique challenges associated with end-to-end deployment of GNNs, the task force selected a representative benchmark model, RGAT, that works with the largest public graph dataset with the highest precision. This benchmark emphasizes the different stages of the deployment process such as representation of sufficient scope, distributed storage at scale, and efficient computation and offers an opportunity for vendors to showcase efficient systems and optimizations for tackling these challenges. In the future we hope to expand the scope of the benchmark to include the different datacenter deployment scenarios for real-time such as online serving, which is increasingly finding applications in graph as well as recommender systems.</p>
+<p>Details of the MLPerf Inference RGAT benchmark and reference implementation can be found <a href="https://github.com/mlcommons/inference/tree/master/graph/R-GAT">here</a>.</p>
+<p></p>
+<p class="is-style-narrow-width"><sub><sup> </sup></sub><sup class="fn" data-fn="ad3bbc4b-4a64-4295-9f01-6492f1a68765"><a href="#ad3bbc4b-4a64-4295-9f01-6492f1a68765" id="ad3bbc4b-4a64-4295-9f01-6492f1a68765-link">1</a></sup> The DGL neighborhood sampler has a known bug with seeding when the sampling is parallelized across CPUs</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Alice Cheng, Jesus Corbal San Adrian, Thomas Atta-fosu, Taran Lyenagar, Pablo Gonzalez, Uday Kurkure, and Ashwin Nanjappa</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Introducing+a+Graph+Neural+Network+Benchmark+in+MLPerf+Inference+v5.0&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Frgat-inference-v5%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Frgat-inference-v5%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Frgat-inference-v5%2F&amp;title=Introducing+a+Graph+Neural+Network+Benchmark+in+MLPerf+Inference+v5.0" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Introducing+a+Graph+Neural+Network+Benchmark+in+MLPerf+Inference+v5.0&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F04%2Frgat-inference-v5%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/INF6BLOGHERO.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+        MLCommons Releases New MLPerf Inference v6.0 Benchmark Results      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 1, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+        A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 24, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/Endpoints-Blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+        Standardizing Generative AI Service Evaluation: An API-Centric Benchmarking Approach      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 19, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/yolo-inference/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/MLC-Social-Light-Headline-3.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/yolo-inference/">
+        YOLO for the MLPerf Inference v6.0 Edge Suite      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 12, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

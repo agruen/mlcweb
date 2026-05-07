@@ -1,0 +1,197 @@
+---
+layout: benchmark
+title: "Benchmark MLPerf Inference: Tiny | MLCommons V1.1 Results"
+description: "MLPerf Inference: Tiny benchmark suite measures how fast systems can process inputs and produce results using a trained model with v1.1 results."
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-102 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-10-15T18:59:42+00:00
+modified: 2025-09-17T14:58:44+00:00
+canonical_path: "/benchmarks/inference-tiny/"
+---
+
+<section class="block-hero-benchmark wp-elements-0788c40e287d9d11f053e2251356f1b6 wp-block-acf-benchmarkhero has-text-color has-white-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_85cb300f8351b0296029b87c22fe3a87">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>MLPerf Inference: Tiny</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>The MLPerf Inference: Tiny benchmark suite measures how fast systems can process inputs and produce results using a trained model. Below is a short summary of the current benchmarks and metrics. Please see the <a href="https://arxiv.org/abs/1911.02549" rel="noreferrer noopener" target="_blank">MLPerf Inference benchmark paper</a> for a detailed description of the motivation and guiding principles behind the benchmark suite. </p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/benchmarks/tiny/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Results</h2>
+<p class="is-style-medium-width">The MLPerf Inference: Tiny benchmark suite measures how fast systems can process inputs and produce results using a trained model. Below is a short summary of the current benchmarks and metrics. Please see the <a href="https://arxiv.org/abs/1911.02549" rel="noreferrer noopener" target="_blank">MLPerf Inference benchmark paper</a> for a detailed description of the motivation and guiding principles behind the benchmark suite. </p>
+<div class="tableauPlaceholder" id="viz1713368730631" style="position: relative"> <noscript><a href="#"><img alt=" " src="https://public.tableau.com/static/images/ML/MLCommons-Tiny_16993773264820/Dashboard1/1_rss.png" style="border: none"/></a></noscript> <object class="tableauViz" style="display:none;"> <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"/> <param name="embed_code_version" value="3"/> <param name="site_root" value=""/> <param name="name" value="MLCommons-Tiny_16993773264820/Dashboard1"/> <param name="tabs" value="yes"/> <param name="toolbar" value="yes"/> <param name="static_image" value="https://public.tableau.com/static/images/ML/MLCommons-Tiny_16993773264820/Dashboard1/1.png"/> <param name="animate_transition" value="no"/> <param name="display_static_image" value="no"/> <param name="display_spinner" value="yes"/> <param name="display_overlay" value="no"/> <param name="display_count" value="yes"/> <param name="language" value="en-US"/> </object></div> <script type="text/javascript"> var divElement = document.getElementById('viz1713368730631'); var vizElement = divElement.getElementsByTagName('object')[0]; if(vizElement){ var height = divElement.offsetWidth * 0.75 + 'px'; width = '100%'; if (divElement.offsetWidth > 800) { height = '640px'; } else if (divElement.offsetWidth > 500) { height = '480px'; } else { height = '80vh'; } vizElement.style.width = width; vizElement.style.height = height; var scriptElement = document.createElement('script'); scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js'; vizElement.parentNode.insertBefore(scriptElement, vizElement); } </script>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="metrics" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="benchmarks" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<h2 class="wp-block-heading">Benchmarks</h2>
+<p class="is-style-medium-width">Each benchmark is defined by a Dataset and Quality Target. The following table summarizes the benchmarks in this version of the suite (the rules remain the official source of truth): </p>
+<figure class="wp-block-flexible-table-block-table is-scroll-on-mobile"><table class="has-fixed-layout"><thead><tr><th>Task</th><th>Dataset</th><th>Model</th><th>Mode</th><th>Quality</th><th>Latest Version Available</th></tr></thead><tbody><tr><td>Image classification</td><td>CIFAR-10</td><td>Resnet</td><td>Single-stream</td><td>85% (Top 1)</td><td>v1.3</td></tr><tr><td>Person Detection (visual wakeword)</td><td>COCO</td><td>MobileNet</td><td>Single-stream</td><td>80% (Top-1)</td><td>v1.3</td></tr><tr><td>Keyword Spotting</td><td>Speech Commands</td><td>DS-CNN</td><td>Single-stream, Offline</td><td>90% (Top 1)</td><td>v1.3</td></tr><tr><td>Anomaly Detection</td><td>ADMOS Toy Car</td><td>Dense</td><td>Single-stream</td><td>0.85 (AUC)</td><td>v1.3</td></tr><tr><td>Streaming Wakeword</td><td>Custom (Speech Commands + MUSAN)</td><td>1D DS-CNN</td><td>Streaming</td><td>≤ 8 False Positive, ≤ 8 False Negative</td><td>v1.3</td></tr></tbody></table></figure>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_e92f93ce589a084a8df0c017b3ccf953">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>All MLPerf Tiny benchmarks are single stream, meaning they measure the latency of a single inference. The benchmarks also measure the model quality, which is either accuracy or AUC depending on the benchmark. MLPerf Tiny also enables optional energy benchmarking. </em></p>
+</div>
+</div>
+</div>
+</section>
+<p></p>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Divisions</h4>
+<p>MLPerf aims to encourage innovation in software as well as hardware by allowing submitters to reimplement the reference implementations. There are two Divisions that allow different levels of flexibility during reimplementation:</p>
+<ul class="wp-block-list">
+<li><strong>The Closed division</strong> is intended to compare hardware platforms or software frameworks “apples-to-apples” and requires using the same model as the reference implementation.</li>
+<li><strong>The Open division</strong> is intended to foster innovation and allows using a different model or retraining. </li>
+</ul>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Availability</h4>
+<p>MLPerf divides benchmark results into Categories based on availability. </p>
+<ul class="wp-block-list">
+<li>Available systems contain only components that are available for purchase or for rent in the cloud. </li>
+<li>Preview systems must be submittable as Available in the next submission round.</li>
+<li>Research, Development, or Internal (RDI) contain experimental, in development, or internal-use hardware or software.<br/></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="submission-information">
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Submission Information</h2>
+<p class="is-style-medium is-style-medium-width">Each row in the results table is a set of results produced by a single submitter  using the same software stack and hardware platform. Each Closed division row contains the following information:</p>
+<div class="block-icon-list alignnone wp-block-acf-iconlist" id="block-icon-list-block_ccda4b392e17867649366358508caabf" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<ul class="icon-list">
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 14.252V16.3414C13.3744 16.1203 12.7013 16 12 16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14C12.6906 14 13.3608 14.0875 14 14.252ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18.5858 17L16.7574 15.1716L18.1716 13.7574L22.4142 18L18.1716 22.2426L16.7574 20.8284L18.5858 19H15V17H18.5858Z"></path></svg> </figure>
+<div>
+<h5>Submitter</h5>
+<p>The organization that submitted the results.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 16H20V5H4V16ZM13 18V20H17V22H7V20H11V18H2.9918C2.44405 18 2 17.5511 2 16.9925V4.00748C2 3.45107 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44892 22 4.00748V16.9925C22 17.5489 21.5447 18 21.0082 18H13Z"></path></svg> </figure>
+<div>
+<h5>Software</h5>
+<p>The ML framework and primary ML hardware library used.
+</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 11H19V5H5V11ZM21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4ZM19 13H5V19H19V13ZM7 15H10V17H7V15ZM7 7H10V9H7V7Z"></path></svg> </figure>
+<div>
+<h5>System</h5>
+<p>General system description.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H7V21H3V12ZM17 8H21V21H17V8ZM10 2H14V21H10V2Z"></path></svg> </figure>
+<div>
+<h5>Benchmark Results</h5>
+<p>Results for each benchmark as described above.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.50772 2.87597C4.57028 2.37554 4.99568 2 5.5 2H18.5C19.0043 2 19.4297 2.37554 19.4923 2.87597L20.9923 14.876C20.9974 14.9171 21 14.9585 21 15V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V15C3 14.9585 3.00258 14.9171 3.00772 14.876L4.50772 2.87597ZM6.38278 4L5.13278 14H18.8672L17.6172 4H6.38278ZM19 16H5V20H19V16ZM15 17H17V19H15V17ZM13 17H11V19H13V17Z"></path></svg> </figure>
+<div>
+<h5>Processor and Count</h5>
+<p>The type and number of CPUs used, if CPUs perform the majority of ML compute.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22ZM19 20V4H5V20H19ZM7 6H11V10H7V6ZM7 12H17V14H7V12ZM7 16H17V18H7V16ZM13 7H17V9H13V7Z"></path></svg> </figure>
+<div>
+<h5>Details</h5>
+<p>Link to metadata for submission.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2ZM5 4V20H19V4H5ZM7 6H17V10H7V6ZM7 12H9V14H7V12ZM7 16H9V18H7V16ZM11 12H13V14H11V12ZM11 16H13V18H11V16ZM15 12H17V18H15V12Z"></path></svg> </figure>
+<div>
+<h5>Accelerator and Count</h5>
+<p>The type and number of accelerators used, if accelerators perform the majority of ML compute.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg> </figure>
+<div>
+<h5>Code</h5>
+<p>Link to code for submission.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-89339586 wp-block-columns-is-layout-flex" style="margin-top:var(--wp--preset--spacing--3)">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Open Divisions</h5>
+<p>You may add the following rows:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>Model Used</strong><br/>The model used to produce the results, which may or may not match the Closed Division requirement.</p>
+<p><strong>Notes</strong><br/>Arbitrary notes from submitter.</p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Power Measurements</h5>
+<p>Each row will add columns for each benchmark containing the following:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>System Power</strong><br/>for Server and Offline scenarios, or…</p>
+<p><strong>Energy Per Stream<br/></strong>for Single stream and Multiple stream scenarios</p>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/tiny/blob/master/benchmark/MLPerfTiny_Rules.adoc" rel="noreferrer noopener" target="_blank">Rules</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/tiny/tree/master" rel="noreferrer noopener" target="_blank">Reference Implementations</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">Results Usage Guidelines*</a></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:48px"></div>
+</div>
+</div>
+

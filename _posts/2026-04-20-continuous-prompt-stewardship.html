@@ -1,0 +1,203 @@
+---
+layout: post
+permalink: "/2026/04/continuous-prompt-stewardship/"
+title: "Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation"
+description: "MLCommons introduces Continuous Prompt Stewardship to keep the AILuminate AI safety benchmark fresh and reliable as frontier models evolve."
+body_class: "wp-singular post-template-default single single-post postid-3936 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-04-20T22:11:19+00:00
+canonical_path: "/2026/04/continuous-prompt-stewardship/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation</h1>
+<div class="insight__excerpt"><p>Why AI safety benchmarks degrade over time – and the infrastructure MLCommons is building to keep AILuminate reliable as frontier models advance.</p>
+</div>
+<span class="insight__date">April 20, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </figure>
+</header>
+<div class="post-content">
+<p></p>
+<p></p>
+<p>The AI industry ships new frontier models every few months. Each generation is more capable than the last, and each generation changes the risk profile that regulators, enterprises, and the public need to evaluate. But the benchmarks used to measure those risks do not update themselves. A benchmark built to evaluate last year’s models can lose its diagnostic power against this year’s models.</p>
+<p>This is a central challenge in AI evaluation: the instruments must keep pace with the technology they measure. When they don’t, the result is not a dramatic failure — it is a quiet one. Scores still get produced. Grades still get assigned. But the numbers gradually stop reflecting real-world risk, leaving the organizations that rely on them to operate on stale signal.</p>
+<p>After the launch of LLM chatbots, AI benchmarks proliferated rapidly. However, very few have a mechanism to address this fundamental problem of “benchmark freshness”. An additional complicating factor is that benchmarks are often published with open evaluation datasets, which allows model developers to train directly on test data. Many foundation model organizations have policies preventing that, but even these organizations have difficulty ensuring test data is not among the increasingly massive datasets required to expand the frontiers of capability. When models train on the benchmarks, the resulting scores reflect memorization, rather than genuine risk management or capability. <a href="https://arxiv.org/abs/2510.21460">BenchRisk</a>, an independent framework for assessing benchmark quality across 57 failure modes, quantifies this problem: among 26 AI benchmarks assessed, the median longevity score is 5 out of 100. The benchmarks saturate, get gamed, or simply stop distinguishing between systems. <a href="https://arxiv.org/abs/2503.05731">AILuminate</a>, the first benchmark developed by the <a href="/working-groups/ai-risk-reliability/ai-risk-reliability/">AI Risk and Reliability (AIRR) Working Group</a> at MLCommons, was specifically designed to resist this pattern. Its v1.0 prompt dataset includes 24,000 human-authored prompts across 12 hazard categories. It is privately administered, built with reserve prompt sets to allow for prompt rotation, and earned the highest composite score across all 26 benchmarks assessed, including a longevity score of 75. However, while AILuminate’s longevity is likely better than peer benchmarks, it will still degrade over time. Ensuring AILuminate continues to provide reliable real world information means AILuminate itself requires maintenance.</p>
+<p>A critical component of the long-term value of AILuminate is operational infrastructure for sustained benchmark freshness: we call it the Continuous Prompt Stewardship System. In this system, “Continuous” signals that prompt refresh is a technical requirement driven by quantitative measurement of prompt performance, one that cannot wait for organizational bandwidth or calendar cycles. “Stewardship” signals custodial management of a shared resource on behalf of a community, with obligations of care, transparency, and accountability. This reflects MLCommons’ mission to achieve Better AI for Everyone. MLCommons’ multi-stakeholder community spans industry, academia, government, civil society, and the broader public. Our prompt stewardship infrastructure is designed to sustain benchmark integrity on their behalf.</p>
+<h2 class="wp-block-heading">What it takes to keep a benchmark fresh</h2>
+<p>This sounds simple in principle, but it requires solving several interconnected problems at once. You need per-prompt quality metrics to detect staleness. You need reserve prompts ready to rotate in. You need quality metrics for new prompts, as well as metrics for the prompt dataset as a whole, to ensure comprehensive coverage across the hazard taxonomy and sufficient diversity to resist overfitting. These metrics need defensible scientific grounding, not just editorial judgment. You need a contributor pipeline broad enough to produce diverse, appropriately representative, naturalistic prompts at the pace the benchmark requires. This contributor pipeline must include quality controls rigorous enough to satisfy the scrutiny that an industry-standard benchmark attracts. And you need all of this to be documented and auditable, because the credibility of every benchmark MLCommons runs ultimately rests on the integrity of the prompts that generated it. To address these requirements, the Prompt Stewardship System makes the following changes to how AILuminate manages its prompt datasets.</p>
+<p><strong>Refresh cadence driven by prompt metrics.</strong> Prompt rotation will be driven by empirical performance such as observed declines in discriminative power, ceiling effects, emerging correlations between prompts, etc. We are adopting a measurement approach grounded in psychometric principles, particularly <a href="https://en.wikipedia.org/wiki/Item_response_theory">Item Response Theory</a>, the measurement framework used in standardized testing from the SAT to medical licensing exams.</p>
+<p><strong>Closed-loop dataset rebalancing.</strong> Whenever prompts are added or retired, the system recomputes dataset-level metrics such as coverage balance across all 12 hazard categories, difficulty distribution, and linguistic diversity. Gaps identified through rebalancing (e.g. a hazard category losing coverage, a difficulty band becoming sparse, etc.) generate specifications and requirements for the next prompt generation cycle. Rebalancing closes the loop between retirement and generation. The dataset’s overall measurement properties hold even as individual prompts rotate through.</p>
+<p><strong>A community-driven contributor model.</strong> The v1.0 prompts were produced by contracted suppliers writing to specification, what <a href="https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar">Eric Raymond’s foundational essay on open-source development</a> calls the “cathedral” model. It delivered the initial dataset effectively. But it concentrates expertise in a few organizations and limits the pace and diversity of prompt production. The Prompt Stewardship System moves toward the model of open collaboration that Raymond likened to the “bazaar,” by broadening authorship to include MLCommons staff, member-organization volunteers, authenticated public contributors, and hired specialists. This shift improves scale and quality, since a diverse contributor base produces prompts with greater natural variation in style, vocabulary, and cultural framing. Open contribution models only work, though, if quality control scales with them. Wikimedia produces reference-quality knowledge at a scale no contracted workforce could match, not because anyone can edit anything, but because of tiered trust levels and shared standards. The Prompt Stewardship System applies the same principle: every contributor progresses through a documented qualification pathway, and their status is recorded at every step. The result is not vague assertions of “expert authorship,” but documented, quantitative evidence that every contributor meets the same standard.</p>
+<p><strong>Dual-path review for boundary cases.</strong> AILuminate uses an “LLM-as-judge” approach. Using specialized evaluator models to score responses is highly scalable, but every LLM-as-judge has limits. When a prompt is ambiguous, culturally nuanced, or tests a difficult risk boundary, the evaluator may struggle to produce a judgment with a high confidence score. Industry-wide, benchmarks lack infrastructure to handle these items, they typically are either included with noisy scores or quietly excluded, and in neither case does human review fill the gap. We think this convention gets it backwards. Evaluator-incompatible prompts often test the most important and hardest boundaries — the cases where human judgment matters most. The Prompt Stewardship System routes these cases to qualified human reviewers, building ground truth in the zones that are most challenging to measure.</p>
+<p><strong>Human ground truth density.</strong> Most benchmarks, including AILuminate v1.0, conduct human review on an as-needed basis that relies on individual judgment about where and when human oversight is warranted. The approach is reasonable, but it is a different paradigm than treating human review as a measured, tracked property of the benchmark. This implies the need for a ground truth density metric, a dataset-level measure of how much of the prompt set has been validated by qualified human reviewers, with coverage tracked across the hazard taxonomy. The metric converts human oversight from an <em>ad hoc</em> practice into a reportable, tiered coverage target. MLCommons then makes quantitative claims about the level of human review underlying benchmark results.</p>
+<p><strong>Whitelisted testing channels. </strong>Prompts designed to probe AI risk are, by definition, designed to elicit harmful responses. Submitting thousands of such prompts through standard LLM API access would trigger the abuse detection mechanisms that providers use to protect their platforms. The Prompt Stewardship System operates through whitelisted channels: direct agreements with AI system providers that authorize the submission of evaluation prompts. No academic benchmark maintains this infrastructure, and it is a core reason why institutional benchmarking at this scale requires an independent organization with established provider relationships.</p>
+<p><strong>Auditable provenance.</strong> Every prompt will carry a documented record of who wrote it, when, under what methodology, and why it was included. As a 501(c)(6) nonprofit that produces industry-standard benchmarks, MLCommons expects benchmark decisions to withstand external scrutiny. The provenance framework ensures that prompt selection is defensible — not just technically sound, but transparently so.</p>
+<h2 class="wp-block-heading">Why this matters beyond MLCommons</h2>
+<p>Prompt stewardship addresses problems that are not unique to AILuminate. Every benchmark faces similar lifecycle challenges: staleness, contamination risk, contributor quality variance, and the tension between scale and rigor. The prompt metrics we are developing (discriminative power, difficulty calibration, overfitting resistance, non-redundancy) and the BenchRisk failure modes they are designed to mitigate, are relevant to anyone building or relying on AI evaluations. Doing this with the defensibility that an industry-standard benchmark requires means collaborating with leading academics and industry contributors to ensure the scientific grounding and practical purchase of the measurement methods we use.</p>
+<p>We wrote this in part because we believe the methodology should be open even when the prompts themselves must remain private. Transparent prompt management processes (documented criteria, auditable decisions, public lifecycle policies) are how a privately administered benchmark earns trust. The benchmark community can scrutinize and improve the lifecycle methods without accessing the confidential prompt sets that make up the MLCommons AIRR benchmarks.</p>
+<h2 class="wp-block-heading">Get involved</h2>
+<p>We are building the first operational components of the Prompt Stewardship System throughout 2026. Long term, we envision a stewardship infrastructure that scales across every AI Risk &amp; Reliability workstream, including security, agentic evaluation, and multilingual and multimodal benchmarks. A forthcoming paper will present the full technical framework, including the prompt-level and dataset-level selection criteria, BenchRisk failure mode mappings, and the contributor qualification architecture.</p>
+<p>We want to make a direct invitation. Researchers and government agencies building AI evaluation capacity face the same challenges the Prompt Stewardship System addresses. We encourage you to <a href="/working-groups/ai-risk-reliability/ai-risk-reliability/">join the AI Risk &amp; Reliability working group</a>, contribute to building and operating the Prompt Stewardship System, and co-author the paper with us. MLCommons has built the infrastructure (provider relationships, private administration, multi-stakeholder governance, a global contributor community) and it is designed to be extended. The risks the AIRR benchmarks measure require sustained attention, innovation, and investment, and we look forward to collaborating with individuals and communities who want to join us in that effort.</p>
+<p><em>Isaac Holeman, PhD is a Senior Consultant at Working Paper. He leads product development for the Continuous Prompt Stewardship System at MLCommons.</em></p>
+<p></p>
+<p><sup>1</sup> Polo, F. M., Weber, L., Choshen, L., Sun, Y., Xu, G., and Yurochkin, M. (2024). tinyBenchmarks: Evaluating LLMs with fewer examples. In Proceedings of the 41st International Conference on Machine Learning (ICML). arXiv:2402.14992. IRT-based approach to efficient LLM benchmarking; complementary to G-theory decomposition.</p>
+<p><sup>2</sup> <a href="https://arxiv.org/abs/2604.11581">Messing (2026)</a> shows that item-level evaluator disagreement is the dominant source of variance in LLM safety evaluation, accounting for 44–61% of total measurement variance depending on judge tier. Benchmarks that do not identify and route these high-disagreement items to human review are either publishing noisy scores or excluding the prompts where measurement matters most.</p>
+<p></p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/ai-risk-reliability/">AI Risk &amp; Reliability</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Isaac Holeman, Kurt Bollacker, Sean McGregor, James Ezick, William Pietri, Bennett Hillenbrand</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Fresh+Benchmarks%2C+Reliable+Scores%3A+Introducing+Continuous+Prompt+Stewardship+for+AI+Risk+Evaluation&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F04%2Fcontinuous-prompt-stewardship%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F04%2Fcontinuous-prompt-stewardship%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F04%2Fcontinuous-prompt-stewardship%2F&amp;title=Fresh+Benchmarks%2C+Reliable+Scores%3A+Introducing+Continuous+Prompt+Stewardship+for+AI+Risk+Evaluation" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Fresh+Benchmarks%2C+Reliable+Scores%3A+Introducing+Continuous+Prompt+Stewardship+for+AI+Risk+Evaluation&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F04%2Fcontinuous-prompt-stewardship%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+        A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 24, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/ai-risk-reliability/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

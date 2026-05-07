@@ -1,0 +1,261 @@
+---
+layout: post
+permalink: "/2026/03/yolo-inference/"
+title: "YOLO for the MLPerf Inference v6.0 Edge Suite"
+description: "MLPerf Inference v6.0 upgrades its edge object detection benchmark from RetinaNet to YOLOv11, bringing modern real-time detection to standardized AI hardware evaluation"
+body_class: "wp-singular post-template-default single single-post postid-3668 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-03-12T16:15:12+00:00
+canonical_path: "/2026/03/yolo-inference/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">YOLO for the MLPerf Inference v6.0 Edge Suite</h1>
+<div class="insight__excerpt"><p>Modernizing the MLPerf Inference edge suite’s object detection benchmark with YOLOv11: state-of-the-art accuracy, efficient architecture, and real-world production relevance</p>
+</div>
+<span class="insight__date">March 12, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/MLC-Social-Light-Headline-3.svg"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">Introduction </h2>
+<p>The MLPerf Inference benchmark has evolved to an industry standard for measuring the performance of artificial intelligence (AI) infrastructure by creating a fair benchmarking platform and incorporating diverse workloads, including vision, speech, and natural language processing. MLCommons’ effort to stay relevant with the latest AI workloads is evident not only in the introduction of new models in the Generative AI space but also in upgrades to legacy workloads. The YOLO Task Force was formed to upgrade the RetinaNet benchmark in the edge suite to Ultralytics YOLO11, a more modern, state-of-the-art detection model. </p>
+<p>RetinaNet has been a solid, academically sound benchmark for single-shot detection for years, but there are several reasons to upgrade to a more modern YOLO (You Only Look Once) variant for the object detection workload [1]. YOLO has experienced rapid growth across research and real-world applications, driven by accelerated innovation, frequent releases, and strong community adoption – positioning it as one of the most effective and exciting models for modern object detection workloads. <a href="https://docs.ultralytics.com/models/yolo11/">YOLO11</a>, released by <a href="https://www.ultralytics.com/">Ultralytics</a> in September 2024, introduces substantial architectural and training improvements – achieving higher accuracy with fewer parameters and offering model variants ranging from YOLO11n (nano) to YOLO11x (extra large) that support diverse compute-accuracy trade-offs [2]. In contrast, RetinaNet has received fewer major updates in recent years, leading to diminished development momentum and reduced community adoption. Meanwhile, the YOLO family continues to evolve rapidly, reflecting cutting-edge advances and the prevailing trends in the AI industry’s object detection domain. </p>
+<h2 class="wp-block-heading">Model selection </h2>
+<p>Before YOLO, state-of-the-art detectors were “two-stage” systems that first proposed regions of interest and then classified them [1]. The YOLO model was first introduced in 2015 by Joseph Redmon, Santosh Divvala, Ross Girshick, and Ali Farhadi at the University of Washington. It fundamentally changed computer vision by treating object detection as a single regression problem—predicting bounding boxes and class probabilities simultaneously in a single pass—whereas previous models like R-CNN required thousands of separate passes per image [3]. The “single-shot” approach sacrificed a small amount of accuracy for a massive speedup, enabling real-time detection at 45 frames per second. Community-driven YOLO model improvements from organizations like Ultralytics improved subsequent versions.</p>
+<p>Our initial challenge was balancing the proven stability of established versions with the cutting-edge accuracy of the latest releases. While legacy versions like Ultralytics YOLOv8 have solidified their place as the industry standard due to their robust anchor-free design and broad community support, we ultimately focused our evaluation on YOLO11 – and even peeked at the nascent Ultralytics YOLO26 – to ensure the benchmark remains future-proof. </p>
+<p>The technical analysis revealed that YOLO11 offers a significant leap in parameter efficiency and raw accuracy. For our benchmark, we selected the YOLO11l (large) variant, which achieves a 53.4% mAP on the COCO dataset, outperforming the YOLOv8l baseline’s 52.9%. The Mean Average Precision (mAP) score serves as the ultimate arbiter of quality because it balances precision (number of correct detections) and recall (objects found). This is achieved while maintaining a highly competitive footprint of 25.3 million parameters, a refinement achieved by replacing the older C2f modules with more efficient C3k2 blocks and integrating C2PSA (Cross-Stage Partial Spatial Attention), which enhances the model’s focus on salient regions without a proportional increase in computational cost [4]. </p>
+<p>Beyond the YOLO family, we weighed alternative modern architectures to ensure a comprehensive selection process. EfficientDet was noted for its strong accuracy-to-FLOPs ratio via the BiFPN (Bi-directional Feature Pyramid Network), though it often lacks the raw throughput required for high-velocity production environments [5]. Similarly, transformer-based detectors like DETR and Deformable successors are good for their streamlined, NMS-free training pipelines and superior global context [6]. Ultimately, YOLO11 Large was selected for its unparalleled production throughput and its ability to act as a rigorous stress test for hardware interconnects and data-loading pipelines. Choosing YOLO11 allows the MLPerf benchmark to reflect real-world deployment patterns while pushing vendors to optimize for high-efficiency, attention-augmented convolutional neural networks. </p>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-3835" decoding="async" fetchpriority="high" height="590" sizes="(max-width: 850px) 100vw, 850px" src="/wp-content/uploads/2026/03/image-5.png" srcset="/wp-content/uploads/2026/03/image-5.png 850w, /wp-content/uploads/2026/03/image-5-768x533.png 768w" width="850"/></figure>
+<p><em>Fig. 1. Schematic diagram of YOLO11 showing the Backbone, Neck, and Head components (adapted from A. T. Khan and S. M. Jensen, LEAF-Net, Dec. 2024).</em> </p>
+<h2 class="wp-block-heading">Dataset </h2>
+<p>Choosing the correct dataset was another fundamental decision in the YOLO Inference benchmark integration task, as it serves as the ground truth for our benchmark’s validity. We selected COCO 2017 (Common Objects in Context) because it was used to train YOLO models and remains the gold standard for object detection. With 80 object categories and over 1.5 million instances, we can ensure that the model won’t just memorize shapes but also truly understand spatial relationships and the varied hidden components in realistic images [7]. The model was not trained by the group; we used a subset of the COCO validation dataset and verified that it maintained its original accuracy.</p>
+<p>However, distributing a large-scale dataset for an open benchmark such as MLPerf poses legal and compliance challenges, particularly regarding commercial distribution rights. While the COCO annotations are open, some images from sources are marked “Non-Commercial,” which means they are not compliant with commercial benchmarking. To address this, the Task Force developed a custom filtering pipeline to create a safe subset of the full COCO 2017 dataset. This ensures that the final dataset used by our partners is fully distributable and legally safe for both academia and industry, without compromising the benchmark’s statistical integrity. </p>
+<h2 class="wp-block-heading">The MLPerf Subset </h2>
+<figure class="wp-block-table" style="margin-right:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)"><table class="has-fixed-layout"><tbody><tr><td>Dataset</td><td># of classes</td><td># of validation images</td><td>Size</td></tr><tr><td>COCO Full</td><td>80</td><td>5000</td><td>~170 MB</td></tr><tr><td><strong>COCO MLPerf</strong></td><td><strong>80</strong></td><td><strong>1525</strong></td><td><strong>~52 MB</strong></td></tr></tbody></table></figure>
+<p><em>Table 1: The COCO MLPerf subset shows the total number of safe images compared to the full dataset.</em></p>
+<h2 class="wp-block-heading">Loadgen integration</h2>
+<p>After creating the  COCO dataset, we had to ensure consistent accuracy scores in our YOLO LoadGen integration. MLCommons LoadGen (Load Generator) is a reusable C++ library with Python bindings that effectively and fairly measures the performance of ML inference systems by generating standardized query traffic patterns to ping the model across scenarios such as SingleStream, MultiStream, and Offline. The LoadGen API records all queries and responses for verification and summarizes whether performance latency constraints are met. While remaining model-agnostic and not specifically handling accuracy evaluation, the LoadGen API generates files needed for model-specific accuracy metric calculations [8].</p>
+<p>Originally, the YOLO11 implementation generated a standard predictions.json file. While this format is sufficient for general COCO validation, it was incompatible with the COCO MLPerf Accuracy script for several reasons:</p>
+<ul class="wp-block-list">
+<li><strong>Class mapping inconsistency</strong>: YOLO models traditionally use an 80-class index (0-79) derived from the COCO dataset. However, for the MLPerf accuracy evaluation, we wanted to use the 91-category COCO mapping, where class IDs are non-sequential.</li>
+<li><strong>Coordinate normalization</strong>: The standard YOLO outputs are often absolute pixel coordinates or <em>in the XYWH (standard x,</em> y coordinates, width, height) format. For our accuracy evaluation, we wanted to use a specific serialized payload: a 7-element float array containing <em>[index, y</em><em><sub>min</sub></em><em>, x</em><em><sub>min</sub></em><em>, y</em><em><sub>max</sub></em><em>, x</em><em><sub>max</sub></em><em>, score, class]</em>. Crucially, these coordinates must be normalized (between 0.0 and 1.0) relative to the original image dimensions.</li>
+<li><strong>Buffer serialization</strong>: Unlike a standard JSON dump, the MLPerf LoadGen requires results to be serialized into a byte buffer through the QuerySamplesComplete API.</li>
+</ul>
+<p>Once we identified and resolved the issues above, we achieved matching mAP results to the Ultralytics reference using our YOLO LoadGen implementation. We got it to work with the following strategy:</p>
+<ul class="wp-block-list">
+<li><strong>Class re-indexing</strong>: We implemented a robust mapping layer using the official COCO 80-to-91 conversion array. This ensures that every detection reported by YOLO is immediately translated into the category ID space recognized by the accuracy script.</li>
+</ul>
+<p>Target ID = COCO<sub>80_to_91</sub>[Model Class Index]</p>
+<ul class="wp-block-list">
+<li><strong>Coordinate transformation</strong>: The Runner.enque logic was rewritten to handle image geometry dynamically. We first extracted the original height (<em>H</em>) and width (<em>W</em>) from the Ultralytics results object to perform a real-time normalization of the <em>XYXY</em> bounding box:</li>
+</ul>
+<p class="has-text-align-center"><em>y</em><em><sub>min</sub></em><em> = box[1] / H</em></p>
+<p class="has-text-align-center"><em>x</em><em><sub>min</sub></em><em> = box[0] / W</em></p>
+<p class="has-text-align-center"><em>y</em><em><sub>max</sub></em><em> = box[3] / H</em></p>
+<p class="has-text-align-center"><em>x</em><em><sub>max</sub></em><em> = box[2] / W</em></p>
+<ul class="wp-block-list">
+<li><strong>LoadGen native serialization</strong>: We utilized the <em>struct.pack(“7f”, …)</em> method to create a binary payload. This payload is then passed directly into <em>lg.QuerySampleResponse</em>, allowing the MLPerf LoadGen to handle the logging in its native binary format. This change not only fixed the accuracy reporting but also reduced I/O overhead during performance runs by eliminating the need to write to an intermediate file.</li>
+</ul>
+<p>By shifting this logic directly into the LoadGen runner, we achieved seamless integration, with <em>mlperf_log_accuracy.json</em> generated to the exact schema required by the <em>accuracy-coco.py script</em>. This ensures that mAP calculations are bit-accurate and directly comparable with other submissions in the MLPerf Inference leaderboard.</p>
+<h2 class="wp-block-heading">Performance evaluation </h2>
+<p>For the edge suite, the following performance metrics are measured for the standard MLPerf scenarios: </p>
+<ol class="wp-block-list">
+<li><strong>Offline,</strong> where the goal is to measure peak throughput (samples/sec) by processing the entire dataset as a single batch. In this benchmark scenario, LoadGen will send all queries to the System Under Test (SUT) at the start.</li>
+<li><strong>Single-Stream</strong> focuses on the absolute minimum latency for a single image – critical for real-time edge responses. LoadGen sends the queries to the SUT as soon as the previous one completes. The duration of this scenario is set to 1024 queries and 60 seconds.</li>
+<li><strong>Multi-Stream</strong> simulates multiple channels and measures the maximum number of concurrent streams the system under test can support. LoadGen sends queries to the SUT using the same method as Single-Stream, but the run duration is longer, at either 270,336 queries or 600 seconds.</li>
+</ol>
+<p>As a single-stage detector with an optimized detection head, YOLO11 eliminates several post-processing and anchor-heavy computation stages present in RetinaNet, ultimately demonstrating a significant improvement in end-to-end inference </p>
+<h2 class="wp-block-heading">Accuracy metrics </h2>
+<p>While RetinaNet provided strong detection accuracy due to its focal loss formulation and multi-scale FPN backbone, YOLO11 achieves superior mAP while also delivering on latency [9]. Our implementation uses the mAP@50-95 standard, a metric that computes the average precision across ten Intersection over Union (IoU) thresholds (0.5-0.95). By doing so, we want to see that the model not only identifies the correct class but also localizes it with high pixel-level accuracy. We found this to be a challenging yet fair set of parameters for the YOLO11l model to maintain high throughput while ensuring that its bounding box predictions are nearly identical to the ground truth. </p>
+<p>We established two distinct target accuracy thresholds: yolo-95 and yolo-99. These represent 95% and 99% of the state-of-the-art reference score, respectively. The yolo-95 threshold serves as the “default” mode, allowing for submissions that prioritize system speed and throughput for standard production needs. In contrast, the yolo-99 threshold represents the “high accuracy” standard for mission-critical applications, requiring the model to converge almost perfectly to the reference accuracy. The mAP scores for the two modes are determined by taking the YOLO11l mAP score from Ultralytics and multiplying it by 0.95 and 0.99 for the default and high accuracy modes respectively. The table below shows a score of 53.4 for YOLO11l from Ultralytics, which translates to 0.534 * 0.95 for the yolo-95 version and 0.534 * 0.99 for the yolo-99 version. By offering these two tiers, the MLPerf benchmark allows hardware vendors to showcase different optimization profiles. </p>
+<figure class="wp-block-table" style="margin-right:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)"><table class="has-fixed-layout"><tbody><tr><td><strong>Model variant</strong></td><td><strong>Parameters</strong></td><td><strong>mAP (COCO)</strong></td><td><strong>Ideal use case</strong></td></tr><tr><td>YOLO11 nano</td><td>~2.6 M</td><td>39.5</td><td>Mobile/IoT edge</td></tr><tr><td><strong>YOLO11 large</strong></td><td><strong>25.3 M</strong></td><td><strong>53.4</strong></td><td><strong>MLPerf Inference v6.0 choice</strong></td></tr><tr><td>YOLO11 extra large</td><td>~59.6 M</td><td>54.7</td><td>High accuracy Cloud/Server</td></tr></tbody></table></figure>
+<p><em>Table 2: Parameters and accuracy comparison of YOLO11 model variants.</em></p>
+<h2 class="wp-block-heading">Reference implementation </h2>
+<p>The reference implementation for YOLO11 uses the official Ultralytics YOLO11 <a href="https://docs.ultralytics.com/models/yolo11/">inference code</a>. For readers interested in running the model in their own environment, we recommend following this MLCommons <a href="https://github.com/mlcommons/inference/tree/master/vision/classification_and_detection/yolo">reference implementation</a>, which includes the code and instructions for running the end-to-end benchmark, starting with the dataset and model downloads. </p>
+<h2 class="wp-block-heading">Conclusion </h2>
+<p>In summary, the transition from RetinaNet to YOLO11 marks a pivotal evolution in the MLPerf™ Inference benchmark, as the upgrade to a better model reflects industry trends. By adopting the YOLO11l variant, we are challenging hardware vendors to optimize for attention-augmented components like the C2PSA block. This shift ensures that our performance metrics are not just theoretical numbers, but actionable data points that translate directly to the efficiency and responsiveness of real-world AI use cases. </p>
+<p>Furthermore, the introduction of the yolo-95 and yolo-99 accuracy tiers provides a nuanced framework for AI infrastructure evaluation. It allows organizations to showcase the raw speed of aggressive quantization at the 95% threshold while maintaining a path for mission-critical, high-fidelity deployments at the 99% level. This benchmark will continue to serve as a positive step forward for the community, driving innovation and ensuring that the next generation of AI hardware is built to handle the complexity and scale of computer vision. MLCommons will continue working with domain experts and industry members to update the object detection models, ensuring that the MLPerf benchmark remains current and accurately reflects evolving industry trends.</p>
+<h2 class="wp-block-heading">Acknowledge</h2>
+<p>We would like to express our gratitude to the following individuals for their help and guidance during the development of this benchmark:</p>
+<ul class="wp-block-list">
+<li>Anandhu Sooraj (MLCommons)</li>
+<li>Arjun Suresh (MLCommons)</li>
+<li>Ashutosh Dhar (NVIDIA)</li>
+<li>Karl Pietri (MLCommons)</li>
+<li>Miro Hodak (AMD)</li>
+<li>Reilly Fairbanks (MLCommons)</li>
+<li>Scott Wasson (MLCommons)</li>
+<li>Zhihan Jiang (NVIDIA)</li>
+</ul>
+<h2 class="wp-block-heading">References</h2>
+<ol class="wp-block-list">
+<li>J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, “You Only Look Once: Unified, Real-Time Object Detection,” <em>arXiv</em> preprint arXiv:1506.02640, Jun. 2015. [Online]. Available:<a href="https://arxiv.org/abs/1506.02640"> https://arxiv.org/abs/1506.02640</a></li>
+<li>Ultralytics, <em>YOLO11 Model Documentation</em>. [Online]. Available:<a href="https://docs.ultralytics.com/models/yolo11/"> https://docs.ultralytics.com/models/yolo11/</a></li>
+<li>R. Girshick, “Rich feature hierarchies for accurate object detection and semantic segmentation,” <em>arXiv</em> preprint arXiv:1311.2524, Nov. 2013. [Online]. Available:<a href="https://arxiv.org/abs/1311.2524"> https://arxiv.org/abs/1311.2524</a></li>
+<li>S. Author, T. Author, and L. Author, “YOLOv1 to YOLOv11: A Comprehensive Survey of Real-Time Object Detection Innovations and Challenges,” <em>arXiv</em>, Aug. 2025. [Online]. Available:<a href="https://www.arxiv.org/pdf/2508.02067"> https://www.arxiv.org/pdf/2508.02067</a></li>
+<li>M. Tan, R. Pang, and Q. V. Le, “EfficientDet: Scalable and Efficient Object Detection,” <em>arXiv</em> preprint arXiv:1911.09070, Nov. 2019. [Online]. Available:<a href="https://arxiv.org/abs/1911.09070"> https://arxiv.org/abs/1911.09070</a></li>
+<li>N. Carion et al., “End-to-End Object Detection with Transformers,” <em>arXiv</em> preprint arXiv:2005.12872, May 2020. [Online]. Available:<a href="https://arxiv.org/abs/2005.12872"> https://arxiv.org/abs/2005.12872</a></li>
+<li>T. Lin et al., “Microsoft COCO: Common Objects in Context,” <em>arXiv</em> preprint arXiv:1405.0312, May 2014. [Online]. Available:<a href="https://arxiv.org/abs/1405.0312"> https://arxiv.org/abs/1405.0312</a></li>
+<li>E. Hall et al., “MLPerf Inference Benchmark,” <em>arXiv</em>, Nov. 2019. [Online]. Available:<a href="https://arxiv.org/pdf/1911.02549"> https://arxiv.org/pdf/1911.02549</a></li>
+<li>T.-Y. Lin et al., “Focal Loss for Dense Object Detection,” <em>arXiv</em> preprint arXiv:1708.02002, Aug. 2017. [Online]. Available:<a href="https://arxiv.org/abs/1708.02002"> https://arxiv.org/abs/1708.02002</a></li>
+<li>**A. T. Khan and S. M. Jensen, “The schematic diagram of YOLOv11 illustrating its three core components: Backbone, Neck, and Head,” <em>inLEAF-Net: A Unified Framework for Leaf Extraction and Analysis in Multi-Crop Phenotyping Using YOLOv11</em>, preprint, Dec. 2024. <em>Fig. 5</em>. [Online Image]. Available:<a href="https://www.researchgate.net/figure/The-schematic-diagram-of-YOLOv11-illustrating-its-three-core-components-Backbone-Neck_fig1_386467184?utm_source=chatgpt.com">https://www.researchgate.net/figure/The-schematic-diagram-of-YOLOv11-illustrating-its-three-core-components-Backbone-Neck_fig1_386467184</a></li>
+</ol>
+<p></p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Manpreet Sokhi (Dell), Frank Han (Dell), Dwith Chenna (AMD), Amitash Nanda (Individual Contributor (UC San Diego)), Vimal Nakum (SiMa.ai)</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+YOLO+for+the+MLPerf+Inference+v6.0+Edge+Suite&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fyolo-inference%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fyolo-inference%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fyolo-inference%2F&amp;title=YOLO+for+the+MLPerf+Inference+v6.0+Edge+Suite" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=YOLO+for+the+MLPerf+Inference+v6.0+Edge+Suite&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fyolo-inference%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

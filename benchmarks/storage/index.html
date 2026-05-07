@@ -1,0 +1,218 @@
+---
+layout: benchmark
+title: "Benchmark MLPerf Storage | MLCommons V1.1 Results"
+description: "The MLPerf Storage benchmark suite measures how fast storage systems can supply training data when a model is being trained. Below is a short summary of the workloads and metrics from the latest round of benchmark results submissions."
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-103 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-10-15T18:59:50+00:00
+modified: 2025-08-05T03:29:50+00:00
+canonical_path: "/benchmarks/storage/"
+---
+
+<section class="block-hero-benchmark wp-elements-e95195db28c9915f5041036514b27e1c wp-block-acf-benchmarkhero has-text-color has-white-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_b9e0182573776e8c076290a8ea1a73a9">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>MLPerf Storage</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>The MLPerf Storage benchmark suite measures how fast storage systems can supply training data when a model is being trained. Below is a short summary of the workloads and metrics from the latest round of benchmark results submissions. </p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/benchmarks/storage/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Results</h2>
+<p class="is-style-medium-width">MLCommons results are shown in an interactive table to enable you to explore the results. You can apply filters to see just the information you want and click across the top tabs to view the results visually. To see all result details, expand the columns by clicking on the “+” icon, which appears when you hover over “System Name” and subsequent columns.</p>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_975fc9ffe205edeccbccd780c774c736">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/MLCommons-Storage_16993780366990/MLCommons-Storage?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=0" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="workloads" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Workloads</h2>
+<p class="is-style-medium-width">Each workload supported by MLPerf Storage is defined by a corresponding MLPerf Training benchmark. The following table summarizes the workloads in this version of the benchmark (the rules remain the official source of truth): </p>
+<figure class="wp-block-flexible-table-block-table is-scroll-on-mobile"><table class="has-fixed-layout"><thead><tr><th>Area</th><th>Task</th><th>Model</th><th>Nominal Dataset </th><th>Latest Version Available</th></tr></thead><tbody><tr><td>Vision</td><td>Medical image segmentation</td><td>3D U-Net</td><td>KITS 2019 (602x512x512)</td><td>v2.0</td></tr><tr><td>Vision</td><td>Image classification</td><td>ResNet50</td><td>ImageNet</td><td>v2.0</td></tr><tr><td>Scientific</td><td>Cosmology parameter prediction</td><td>CosmoFlow</td><td>CosmoFlow N-body simulation</td><td>v2.0</td></tr><tr><td>Language</td><td>Language processing</td><td>BERT-large</td><td>Wikipedia (2.5KB/sample)</td><td>v0.5</td></tr><tr><td>Checkpointing</td><td>Preserve forward progress in the face of infrastructure failures during Training</td><td>Llama-3</td><td>From 105GB at an 8B scale to 18TB at a 1T scale.</td><td>v2.0</td></tr></tbody></table></figure>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_dbc8afd803cfd85318210580a4fd1c5b">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p>The dataset is referred to as a “nominal dataset” above because the MLPerf Storage benchmark simulates the above named real datasets using synthetically generated populations of files where the distribution of the size of the files matches the distribution in the real dataset. The size of the dataset used in each benchmark submission is automatically scaled to a size that prevents significant caching of the dataset in the systems actually running the benchmark code. </p>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-89339586 wp-block-columns-is-layout-flex" style="margin-top:var(--wp--preset--spacing--3)">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Divisions</h4>
+<p>MLPerf aims to encourage innovation in software as well as hardware by allowing submitters to reimplement the reference implementations. There are two Divisions that allow different levels of flexibility during reimplementation:</p>
+<ul class="wp-block-list">
+<li><strong>The Closed division</strong> is intended to allow comparisons between storage systems in an “apples-to-apples” fashion and requires using a fixed set of benchmark tunables and options when running the benchmark. </li>
+<li><strong>The Open division </strong>is intended to foster innovation, to show how performance could be increased if some changes were made. As a result, it allows using different data storage formats, access methods, tunables, and options. </li>
+<li>See the rules for specifics on what can be changed in each Division. </li>
+</ul>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Availability</h4>
+<p>MLPerf divides benchmark results into categories based on the availability of the storage solution: </p>
+<ul class="wp-block-list">
+<li>Available systems contain only components that are available for purchase or for rent in the cloud.</li>
+<li>Preview systems must be submittable as Available in the next submission round. Ie: the code or h/w you used is on a path to being Available and will likely be Available within the next 6 to 9 months, it just hasn’t quite gotten there yet.</li>
+<li>Research, Development, or Internal (RDI) contain experimental, in development, or internal-use hardware or software. These may never be Available, either because they’re a proof-of-concept, or you believe you’ll need to change them before being released because you learned things, etc.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="submission-information">
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Submission Information</h2>
+<p>Not all of the below columns are part of every submission round.</p>
+<p class="is-style-medium is-style-medium-width">Each row in the results table is a set of results produced by a single submitter using the same software stack and hardware platform. Each Closed division row contains the following information:</p>
+<div class="block-icon-list alignnone wp-block-acf-iconlist" id="block-icon-list-block_50d353f8ec17b491d87833785f85bfd6" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<ul class="icon-list">
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 14.252V16.3414C13.3744 16.1203 12.7013 16 12 16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14C12.6906 14 13.3608 14.0875 14 14.252ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18.5858 17L16.7574 15.1716L18.1716 13.7574L22.4142 18L18.1716 22.2426L16.7574 20.8284L18.5858 19H15V17H18.5858Z"></path></svg> </figure>
+<div>
+<h5>Submitter</h5>
+<p>The organization that submitted the results.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 7H21V17H19V15H17V17H15V15H13V17H11V15H9V17H7V15H5V17H3V7ZM2 5C1.44772 5 1 5.44772 1 6V18C1 18.5523 1.44772 19 2 19H22C22.5523 19 23 18.5523 23 18V6C23 5.44772 22.5523 5 22 5H2ZM11 9H5V12H11V9ZM13 9H19V12H13V9Z"></path></svg> </figure>
+<div>
+<h5>Storage Protocol &amp; Software</h5>
+<p>The technique the compute node(s) used to access the storage system (eg: which standard protocol or proprietary software) and the name and version of the software running the storage system. </p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 11H19V5H5V11ZM21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4ZM19 13H5V19H19V13ZM7 15H10V17H7V15ZM7 7H10V9H7V7Z"></path></svg> </figure>
+<div>
+<h5>System Name</h5>
+<p>A general description or name of the system under test.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.50772 2.87597C4.57028 2.37554 4.99568 2 5.5 2H18.5C19.0043 2 19.4297 2.37554 19.4923 2.87597L20.9923 14.876C20.9974 14.9171 21 14.9585 21 15V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V15C3 14.9585 3.00258 14.9171 3.00772 14.876L4.50772 2.87597ZM6.38278 4L5.13278 14H18.8672L17.6172 4H6.38278ZM19 16H5V20H19V16ZM15 17H17V19H15V17ZM13 17H11V19H13V17Z"></path></svg> </figure>
+<div>
+<h5>Hardware</h5>
+<p>A rough overview of the hardware used by the storage solution – at a minimum, the number of “storage controllers” and the type or technology of storage drives used by the solution.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 11H19V5H5V11ZM21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4ZM19 13H5V19H19V13ZM7 15H10V17H7V15ZM7 7H10V9H7V7Z"></path></svg> </figure>
+<div>
+<h5>System Type</h5>
+<p>One of several categories that characterize the architecture, eg: local storage, parallel filesystem, software defined storage, etc.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.0001 12C17.5524 12 18.0001 12.4477 18.0001 13V22H16.0001V14H8.00015V22H6.00015V13C6.00015 12.4477 6.44786 12 7.00015 12H17.0001ZM12.0001 16V18H10.0001V16H12.0001ZM12.0001 6C14.3491 6 16.3827 7.34978 17.3678 9.31602L15.5787 10.2108C14.922 8.89991 13.5662 8 12.0001 8C10.4341 8 9.07833 8.89991 8.42163 10.2108L6.63247 9.31602C7.61755 7.34978 9.65122 6 12.0001 6ZM12.0001 2C15.9153 2 19.3049 4.24991 20.9466 7.5273L19.1576 8.42242C17.8443 5.80019 15.1325 4 12.0001 4C8.86783 4 6.15596 5.80019 4.84271 8.42242L3.05371 7.5273C4.69541 4.24991 8.08503 2 12.0001 2Z"></path></svg> </figure>
+<div>
+<h5>Networking</h5>
+<p>A rough overview of the networking used by the storage solution to connect the compute node(s) to the storage system – at a minimum, the type and speed of the links. </p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2ZM5 4V20H19V4H5ZM7 6H17V10H7V6ZM7 12H9V14H7V12ZM7 16H9V18H7V16ZM11 12H13V14H11V12ZM11 16H13V18H11V16ZM15 12H17V18H15V12Z"></path></svg> </figure>
+<div>
+<h5>Total Usable Capacity</h5>
+<p>The amount of user data the solution can store.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg> </figure>
+<div>
+<h5>Number of Compute Nodes</h5>
+<p>The number of compute nodes that ran the benchmark and accessed the storage.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13C20 15.2091 19.1046 17.2091 17.6569 18.6569L19.0711 20.0711C20.8807 18.2614 22 15.7614 22 13 22 7.47715 17.5228 3 12 3 6.47715 3 2 7.47715 2 13 2 15.7614 3.11929 18.2614 4.92893 20.0711L6.34315 18.6569C4.89543 17.2091 4 15.2091 4 13 4 8.58172 7.58172 5 12 5 16.4183 5 20 8.58172 20 13ZM15.293 8.29297 10.793 12.793 12.2072 14.2072 16.7072 9.70718 15.293 8.29297Z"></path></svg> </figure>
+<div>
+<h5>Simulated Accelerator Type</h5>
+<p>The vendor and model number of accelerator that the benchmark was simulating during this test.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--3)">
+<h4 class="wp-block-heading has-text-align-center" style="margin-bottom:var(--wp--preset--spacing--2)">Each row in the results table contains the following information for each workload submitted: <br/></h4>
+</div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-159f51c6 wp-block-columns-is-layout-flex" style="margin-top:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Throughput</h5>
+<p>This is the maximum performance the storage system was able to deliver while maintaining all the accelerator(s) at 90% utilization or above (ie: no more than 10% of the time were the accelerator(s) idle and waiting for the storage system to deliver data). It is reported as both “samples/second”, a metric that should be intuitively valuable to AI/ML practitioners, and as “MB/s”, a metric that should be intuitively valuable to storage practitioners.<br/></p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Number of Simulated Accelerators</h5>
+<p>The number of simulated accelerators active during this test; ie: how many accelerators of the given type can this storage system keep busy.<br/></p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Dataset Size</h5>
+<p>Since the dataset used in this test was synthesized and must be of a size to prevent significant caching of data in the compute node(s) running the benchmark, the size of the dataset used in this test is reported here.<br/></p>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">Rules</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/storage" rel="noreferrer noopener" target="_blank">Reference Implementations</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">Results Usage Guidelines*</a></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:48px"></div>
+</div>
+</div>
+

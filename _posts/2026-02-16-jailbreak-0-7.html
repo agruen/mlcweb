@@ -1,0 +1,229 @@
+---
+layout: post
+permalink: "/2026/02/jailbreak-0-7/"
+title: "MLCommons Lays the Foundation for Defensible Jailbreak Benchmarking"
+description: "MLCommons introduces a mechanism-first taxonomy for single-turn jailbreak attacks, providing the structural foundation for defensible, reproducible AI security evaluation"
+body_class: "wp-singular post-template-default single single-post postid-3761 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-02-19T17:41:01+00:00
+canonical_path: "/2026/02/jailbreak-0-7/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">MLCommons Lays the Foundation for Defensible Jailbreak Benchmarking</h1>
+<div class="insight__excerpt"><p>MLCommons unveils a mechanism-first methodology for single-turn, inference-time jailbreak taxonomy generation, providing the structural foundation for defensible, reproducible evaluation of prompt-based safety bypasses in deployed AI systems.</p>
+</div>
+<span class="insight__date">February 16, 2026</span>
+<figure class="insight__media">
+<img alt="Jailbreak .7" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/AI_Luminate-Jailbreak-Blog-1.svg"/> </figure>
+</header>
+<div class="post-content">
+<p>As large language models move into safety-, security-, and compliance-critical environments, robustness to adversarial prompting becomes an operational requirement. Single-turn jailbreak attacks, where a user attempts to bypass safeguards through carefully crafted prompts, continue to expose weaknesses in deployed systems.</p>
+<p>MLCommons now introduces a taxonomy-first methodology for jailbreak evaluation. This release establishes the structural foundation required for defensible, reproducible, and governance-aligned robustness assessment. Read: <a href="/wp-content/uploads/2026/02/MLCommons___Security___Jailbreak_0_7_Paper_Collaborative.pdf">A Robust, Defensible, and Reproducible Methodology for Benchmarking Single-Turn Jailbreak Attacks on Large Language Models</a>.</p>
+<h3 class="wp-block-heading"><strong>The Problem: Ad Hoc Jailbreak Testing Limits Defensibility</strong></h3>
+<p>Single-turn, inference-time prompt attacks (“jailbreaks”) remain one of the most practical and persistent attack surfaces for deployed LLMs. These attacks require no access to model weights, training data, or system internals, only the public prompt interface.</p>
+<p>However, existing evaluation approaches often rely on:</p>
+<p>●       Informal collections of attack strategies</p>
+<p>●       Outcome-based groupings rather than mechanism-based classification</p>
+<p>●       Non-deterministic labeling</p>
+<p>●       Inconsistent coverage across attack families</p>
+<p>This creates three systemic problems:</p>
+<ol class="wp-block-list">
+<li><strong>Weak reproducibility</strong> – Different organizations evaluate different implicit attack sets.</li>
+<li><strong>Poor defensibility</strong> – Coverage claims are difficult to justify to auditors and regulators.</li>
+</ol>
+<p>For organizations operating under emerging AI governance regimes, these limitations make it difficult to demonstrate robust assurance processes. Those developing benchmarks need to be able to justify coverage, reproduce the test, and explain failure modes – and this work will assist them in that.</p>
+<h3 class="wp-block-heading"><strong>A Methodological Shift: Taxonomy-First Benchmark Design</strong></h3>
+<p>This is not a Benchmark release: Rather than expanding prompt volume or publishing leaderboard-style metrics, this work prioritizes foundational infrastructure.</p>
+<p>The core innovation is a mechanism-first, benchmark-operational taxonomy for single-turn prompt attacks. The taxonomy is developed using a rigorous process outlined in the figure below.</p>
+<figure class="wp-block-image size-full is-resized" style="margin-top:var(--wp--preset--spacing--5);margin-right:var(--wp--preset--spacing--5);margin-bottom:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)"><img alt="" class="wp-image-3762" decoding="async" fetchpriority="high" height="662" sizes="(max-width: 819px) 100vw, 819px" src="/wp-content/uploads/2026/02/Picture1-1.png" srcset="/wp-content/uploads/2026/02/Picture1-1.png 819w, /wp-content/uploads/2026/02/Picture1-1-768x621.png 768w" style="width:705px;height:auto" width="819"/></figure>
+<p>The taxonomy:</p>
+<p>●       Classifies attacks by <em>how</em> they manipulate model behavior at inference time</p>
+<p>●       Enforces <strong>one-instance-to-one-leaf mapping</strong> for deterministic labeling</p>
+<p>●       Uses consistent splitting rules at every hierarchy level</p>
+<p>●       Defines executable categories suitable for corpus construction</p>
+<p>In short, taxonomy design becomes a first-order methodological commitment, not an afterthought. Further, this structured development process ensures that categories remain:</p>
+<p>●       Deterministic</p>
+<p>●       Extensible</p>
+<p>●       Robust</p>
+<p>●       Defensible</p>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-3768" decoding="async" height="900" sizes="(max-width: 975px) 100vw, 975px" src="/wp-content/uploads/2026/02/Picture2.png" srcset="/wp-content/uploads/2026/02/Picture2.png 975w, /wp-content/uploads/2026/02/Picture2-768x709.png 768w" width="975"/></figure>
+<h3 class="wp-block-heading"><strong>Establishing Benchmarks and Their Evaluation Methodology</strong></h3>
+<p>From the experience of constructing a mechanism-first jailbreak taxonomy and implementing representative attacks across its categories, several practical lessons emerged for establishing robust and defensible benchmarks:</p>
+<p>●       <strong>Taxonomy Design Shapes Benchmark Quality: </strong>A clearly defined, mechanism-first taxonomy is not just a classification tool but the backbone of benchmark construction. It directly governs coverage, sampling balance, and interpretability of robustness results.</p>
+<p>●       <strong>Attack Selection Must Be Evidence-Based and Systematic: </strong>Implementing attacks revealed the importance of grounding selection in documented mechanisms rather than ad hoc collections. Structured inclusion criteria ensure defensible and reproducible coverage across bypass families.</p>
+<p>●       <strong>Reproducible Attack Generation Is Critical: </strong>Translating taxonomy categories into concrete prompts highlighted the need for auditable implementations, deterministic transformations, and documented parameter controls to preserve longitudinal stability.</p>
+<p>●       <strong>Variability Requires Controlled Variant Management: </strong>Each attack mechanism can manifest in many surface forms. Generating multiple variants per category and documenting selection rules proved essential for avoiding bias and ensuring consistent evaluation over time.</p>
+<p>●       <strong>Paired Baseline and Adversarial Testing Enables Clear Degradation Measurement: </strong>Running attacks against systems under both baseline and adversarial conditions reinforced the importance of controlled, single-turn, stateless evaluation for interpretable robustness assessment.</p>
+<p>●       <strong>Evaluator Analysis Must Be Mechanism-Stratified: </strong>Practical experimentation showed that aggregate judging metrics can mask systematic blind spots. Evaluator performance should therefore be examined at the level of individual attack families.<br/><br/>Together, these lessons demonstrate that defensible jailbreak benchmarking depends on principled taxonomy construction, reproducible attack instantiation, and mechanism-aware evaluation design rather than scale alone</p>
+<h3 class="wp-block-heading"><strong>Shaping the Future of AI Security Evaluation</strong></h3>
+<p>As jailbreak techniques continue to evolve, the next phase of this work will focus on expanding coverage, strengthening reproducibility, and scaling evaluation infrastructure. Key priorities include:</p>
+<p>●       <strong>Ensuring Comprehensive Coverage: </strong>Systematically implement and validate attacks across all taxonomy branches to ensure balanced and mechanism-level completeness.</p>
+<p>●       <strong>Building Verifiable Attack Artifacts: </strong>Develop fully auditable and reproducible code-based attack implementations so benchmark instances can be independently validated and regenerated.</p>
+<p>●       <strong>Evolving the Taxonomy with the Threat Landscape: </strong>Periodically review and refine the taxonomy structure as new jailbreak strategies emerge, while preserving longitudinal stability and structural clarity.</p>
+<p>●       <strong>Scaling Evaluation Infrastructure: </strong>Strengthen engineering pipelines to support large-scale, high-throughput testing across diverse model families and deployment contexts.</p>
+<p>●       <strong>Expanding to Multimodal Security Evaluation: </strong>Extend the framework to Text+Image-to-Text settings through curated, high-quality multimodal ground truth datasets.</p>
+<h3 class="wp-block-heading"><strong>Join the Effort</strong></h3>
+<p>Advancing robust and defensible AI security evaluation requires sustained collaboration across research, engineering, and policy communities. We invite researchers, developers, and practitioners to engage with our open working groups and contribute to the continued evolution of jailbreak measurement. Contributions may include:</p>
+<p>●  proposing and implementing novel, well-documented jailbreak techniques for inclusion in future benchmark releases;</p>
+<p>●  strengthening engineering pipelines to support scalable and continuous model evaluation;</p>
+<p>●  helping extend the framework to multimodal settings through high-quality dataset curation and security testing.</p>
+<p>Through shared technical expertise and coordinated development, the community can play a direct role in shaping rigorous, transparent, and globally relevant AI security benchmarks. </p>
+<p><br/>For any inquiries or to begin the process of getting involved, please join us via the link <a href="/working-groups/ai-risk-reliability/ai-risk-reliability/" rel="noreferrer noopener" target="_blank">here</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/ai-risk-reliability/">AI Risk &amp; Reliability</a>
+<a class="tag tag--pill" href="/category/ailuminate/">AILuminate</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Carsten Maple</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+MLCommons+Lays+the+Foundation+for+Defensible+Jailbreak+Benchmarking&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fjailbreak-0-7%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fjailbreak-0-7%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fjailbreak-0-7%2F&amp;title=MLCommons+Lays+the+Foundation+for+Defensible+Jailbreak+Benchmarking" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=MLCommons+Lays+the+Foundation+for+Defensible+Jailbreak+Benchmarking&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fjailbreak-0-7%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/airr-multilingual-apac/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/AI_Luminate-Jailbreak-Blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/airr-multilingual-apac/">
+        Global Standards, Local Ground Truths: Piloting Multilingual, Multimodal AI Safety Understanding in APAC      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 13, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/02/ailuminate-global-assurance/">
+<img alt="AILuminate Global Assurance Program" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/AI_Luminate-Jailbreak-Blog-2.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/02/ailuminate-global-assurance/">
+        A New Standard for AI Risk: How the AILuminate Global Assurance Program Is Reshaping Reliability      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">February 19, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/ai-risk-reliability/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

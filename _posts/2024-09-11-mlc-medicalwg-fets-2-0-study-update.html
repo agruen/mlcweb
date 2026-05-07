@@ -1,0 +1,207 @@
+---
+layout: post
+permalink: "/2024/09/mlc-medicalwg-fets-2-0-study-update/"
+title: "MLCommons Medical WG Supports FeTS 2.0 Clinical Study with MedPerf and GaNDLF"
+description: "MLCommons Medical WG Supports FeTS 2.0 Clinical Study with MedPerf and GaNDLF"
+image: "/wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3.png"
+image_width: 1200
+image_height: 1200
+body_class: "wp-singular post-template-default single single-post postid-413 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-01-29T17:52:15+00:00
+canonical_path: "/2024/09/mlc-medicalwg-fets-2-0-study-update/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">MLCommons Medical WG Supports FeTS 2.0 Clinical Study with MedPerf and GaNDLF</h1>
+<div class="insight__excerpt"><p>Partnering with global researchers to advance brain tumor research with AI</p>
+</div>
+<span class="insight__date">September 11, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1200" sizes="(max-width: 1200px) 100vw, 1200px" src="/wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3.png" srcset="/wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3.png 1200w, /wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3-300x300.png 300w, /wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3-1024x1024.png 1024w, /wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3-150x150.png 150w, /wp-content/uploads/2024/10/Copy-of-Copy-of-Teal-Modern-Blog-LinkedIn-Post-3-768x768.png 768w" width="1200"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading"></h3>
+<p>Some of the most exciting applications of AI currently being developed are within the medical domain, including building models to analyze and label X-rays, MRIs, and CT scans. As digital radiography has become ubiquitous, the amount of imaging data generated has exploded. This is fueling the development of AI tools to help experts improve the accuracy of analysis of health-related issues, and to reduce the time it takes to complete it. At the same time, global regulations to protect consumers’ health data have been imposed, making it more challenging for AI developers to gain access to enough aggregated data to effectively build generalizable AI models, as well as to evaluate their quality and performance. </p>
+<p>The MLCommons® Medical working group has been developing best practices and open tools for the development and evaluation of such AI applications in healthcare, while conforming to health data protection regulations. In particular, it has used an approach that encompasses both federated learning and federated evaluation.</p>
+<h3 class="wp-block-heading"><strong>Federated learning and federated evaluation in healthcare</strong></h3>
+<p>Federated learning is a machine learning approach that enables increased data access while reducing privacy concerns. With federated learning, rather than attempting to aggregate training data across multiple contributing organizations into a single location as a unified dataset, it allows the data to remain physically distributed across the organizations’ sites and under their control. Instead of bringing the data to the model, the model is brought to the data, and is trained in installments using the data available at each location. The result is the same as if all the data were trained in one location, but with federated learning, none of the raw data is ever shared, keeping the system compliant with data protection regulations.</p>
+<p>Successful clinical translation requires further evaluation of the AI model’s performance. Borrowing from federated learning, federated evaluation is an approach to evaluate AI models on diverse datasets.. With federated evaluation the test data is physically distributed across contributing organizations and a fully-trained model, called a “system under test” (SUT), is passed from site to site. Evaluation results are then aggregated and shared across all participating organizations. </p>
+<p>A medical research team wishing to do a complete medical study using AI will need to do both: federated learning to train an AI model, and federated evaluation to assess the results. </p>
+<h3 class="wp-block-heading"><strong>Using federated evaluation to benchmark medical AI models</strong></h3>
+<p>Federated evaluation is a core part of MLCommons’ <a href="http://localhost:3000/2023/07/announcing-medperf-open-benchmarking-platform-for-medical-ai/">MedPerf </a>approach to benchmarking AI models for medical applications. <a href="https://www.nature.com/articles/s42256-023-00652-2">MedPerf</a> is an open benchmarking platform, which provides infrastructure, technical support and organizational coordination for developing and managing benchmarks of AI models across  multiple data sources. It improves medical AI by enabling benchmarking on diverse data from across the world to identify and reduce bias, offering the potential to improve generalizability and clinical impact. </p>
+<p>Through MedPerf, a SUT can be packaged up in a portable, platform-independent container called MLCube® and distributed to each participating data owner’s site where it can be executed and evaluated against local data. MLCubes are also used to distribute and execute a module that properly prepares test data according to the benchmark specifications, and finally an evaluation module manages the evaluation process itself. With MedPerf’s orchestration capabilities,researchers can evaluate multiple AI models through the same collaborators in hours instead of months, making the evaluation of AI models more efficient and less error-prone. </p>
+<figure class="wp-block-image aligncenter size-full is-resized is-style-default"><img alt="" class="wp-image-419" decoding="async" height="781" sizes="(max-width: 624px) 100vw, 624px" src="/wp-content/uploads/2024/10/medperfcloudgraphHERO.png" srcset="/wp-content/uploads/2024/10/medperfcloudgraphHERO.png 624w, /wp-content/uploads/2024/10/medperfcloudgraphHERO-240x300.png 240w" style="width:342px;height:auto" width="624"/></figure>
+<p class="has-small-font-size">Federated evaluation on MedPerf. Machine learning models are distributed to data owners for local evaluation on their premises without the need or requirement to move their data to a central location. MedPerf relies on the benchmark committee to define the requirements and assets of federated evaluation for a particular use case (https://www.nature.com/articles/s42256-023-00652-2)</p>
+<p>“It turns out that data preparation is a major bottleneck when it comes to training or evaluating AI. This issue is further amplified in federated settings where quality and consistency between contributing datasets is harder to assure due to the decentralized setup,” said Alex Karagyris, MLCommons Medical working group co-chair. To address this the MLCommons’ Medical working group focused on developing best practices and tools to alleviate much of the prep burden by enabling data sanity checking and offering pre-annotation through pre-trained models during data preparation. This is tremendously important when running world clinical studies such as the FeTS one.</p>
+<h3 class="wp-block-heading"><strong>Partnering with RANO</strong></h3>
+<p>The MLCommons Medical Working Group, Indiana University, and Duke University have partnered with the <a href="https://doi.org/10.1200/JCO.23.01059">Response Assessment in Neuro-Oncology (RANO) cooperative group</a> to pursue a large-scale study demonstrating the clinical impact of AI in assessing postoperative or post-treatment outcomes for patients diagnosed with <em>glioblastoma</em>, rare brain tumors. The second global Federated Tumor Segmentation Study (<a href="https://fets-ai.github.io/FL-PoST/">FeTS 2.0</a>) is an ambitious project involving 50+ participating institutions. It is investigating important questions that hopefully will become a role model for running continuous AI-based global studies. For the MLCommons Medical working group, the FeTS 2.0 project is an opportunity to gain frontline experience with federated evaluation in a real-world medical study.</p>
+<p><img decoding="async" height="312" src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXciuIEizz0ypHNHDoZvq5OCY1wwtN8IEUEKxPX9pnx-9W6rZ0D54Wczb7jU8zpth0P9L7cA3Bi9DONKJO2uBIkiNtxlu60MEPo4Nz_K9ZACySP480ouSNZecoMk5rnpmQMotrs6fdBWe_UuMYHwd4F98RosICfuMchx2PpUcg?key=Ad4dO3FV42vK6ybEBcE-Kg" width="624"/></p>
+<p class="has-small-font-size">World map with institutions participating  in the clinical study that have completed dataset registration on MedPerf. As of August 2024 fifty-one (51) institutions have joined. Map generated using Plotly Express and Google’s Places API.</p>
+<p>For the FeTS 2.0 study, MLCommons is contributing its open-source tools <a href="https://www.medperf.org/">MedPerf</a> and <a href="https://www.nature.com/articles/s44172-023-00066-3">GaNDLF</a> (generally nuanced deep learning framework), along with engineering resources and technical expertise, through its contributing technical partners. MedPerf enables orchestration of AI experiments on federated datasets and GaNDLF delivers scalable end-to-end clinical workflows. Combined they make the mechanism of AI model development, training, and inference more stable, reproducible, interpretable, and scalable, without requiring an extensive technical background.</p>
+<p>Since the FeTS 2.0 project requires both federated learning to train AI models and federated evaluation for testing, MedPerf has been extended to integrate with <a href="https://openfl.io/">OpenFL</a>, an open source framework for secure federated AI developed by Intel. OpenFL is an easy to use python-based library that enables organizations to train and validate machine learning models on private data without sharing that data with a central server. Data owners retain custody of their data at all times.</p>
+<p>Dr. Evan Calabrese, Principal Investigator for the FeTS 2.0 study and Assistant Professor of Radiology at Duke University said, ”global community efforts, like the FeTS study, are essential for pushing the boundaries of clinically relevant AI. Moreover, getting the support and expertise of open community organizations, such as MLCommons, can tremendously improve the outcome and impact of global studies such as this one”. </p>
+<p>“The partnership with RANO on FeTS 2.0 has been strong and mutually beneficial,” said Karagyris. “It’s enabled us to ensure that we are on the right path as we continue to develop MedPerf to become a standard for benchmarking AI systems in the medical domain. It has also given us key insights as to where we can add even more value in the future by solving hard problems.” One such challenge is ensuring the quality and consistency of annotations created by human experts; for example, in the case of the FeTS 2.0 project, the marking and segmentation of tumors on an image. Because the image data is held separately at several institutions and can’t be shared, each participating institution has typically tasked its own expert to annotate its portion of the data. However, having people of different experience levels across organizations invites inconsistencies and different levels of quality. The group is exploring multiple alternatives to alleviate this. From deploying pretrained models to assess annotations, to measuring the expertise level, all the way to enabling a pool of experts in a central location to annotate data remotely across institutions, improving both quality and consistency.</p>
+<h3 class="wp-block-heading"><strong>Looking forward</strong></h3>
+<p>“Our ambition extends well beyond the FeTS 2.0 study; through MedPerf we are building  open-source benchmarks and solutions to broadly enable evaluation of AI models across healthcare,” said Karagyris. “Everyone in the field benefits from independent, objective benchmarks of AI’s application to medicine that let us measure how much and how quickly the systems are getting better, faster, and more powerful. The path to advancing the state of the art in medical AI is by opening avenues for institutions to collaborate and contribute data to medical studies as well as to collective efforts such as MLCommons benchmarking, while ensuring that they remain compliant with regulations protecting health data.”</p>
+<h3 class="wp-block-heading"><strong>Read the Full FeTS study report</strong></h3>
+<p>In the spirit of transparency and openness, the group created a <a href="https://drive.google.com/file/d/1qR9FN5sPIe3PqqytMiqLNzfcT-qx6MRc/view?usp=sharing">full report</a> that describes current progress, technical details, challenges, and opportunities. We believe that sharing our experiences with the broad community can help facilitate future improvements in current practices. </p>
+<p>We aim to share more updates with the community as the study progresses.</p>
+<h3 class="wp-block-heading">Join Us</h3>
+<p>MLCommons welcomes additional community participation and feedback on its ongoing work. You can join the AI Medical working group <a href="http://localhost:3000/working-groups/data/medical/">here</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/medical/">Medical</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Alejandro Aristizabal (MLCommons, Factored), Spyridon Bakas (Indiana University), Evan Calabrese (Duke University), Renato Umeton (Dana-Farber), Sahil Nalawade (Dana-Farber), Hasan Kassem (MLCommons), Micah Sheller (Intel) and Alexandros Karargyris (MLCommons)</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+MLCommons+Medical+WG+Supports+FeTS+2.0+Clinical+Study+with+MedPerf+and+GaNDLF&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlc-medicalwg-fets-2-0-study-update%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlc-medicalwg-fets-2-0-study-update%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlc-medicalwg-fets-2-0-study-update%2F&amp;title=MLCommons+Medical+WG+Supports+FeTS+2.0+Clinical+Study+with+MedPerf+and+GaNDLF" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=MLCommons+Medical+WG+Supports+FeTS+2.0+Clinical+Study+with+MedPerf+and+GaNDLF&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F09%2Fmlc-medicalwg-fets-2-0-study-update%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/medperf-apache-airflow-federated-clinical-data-preparation/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/MLC-Social-Light-Image-Style-1-1.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/medperf-apache-airflow-federated-clinical-data-preparation/">
+        MedPerf enhances User Experience with improved Data Preparation Pipelines in Federated Clinical Studies      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 11, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/12/medperf-adds-webui-capabilities/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px.png" srcset="/wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px.png 1080w, /wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px-768x768.png 768w" width="1080"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/12/medperf-adds-webui-capabilities/">
+        MedPerf adds WebUI capabilities to make federated benchmarking more user-friendly      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">December 9, 2025</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/03/medperf-smart-contracts/">
+<img alt="MedPerf enhances transparency and integrity of real-world benchmarks using smart contracts" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1.png" srcset="/wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1.png 1080w, /wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1-300x300.png 300w, /wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1-1024x1024.png 1024w, /wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1-150x150.png 150w, /wp-content/uploads/2025/03/MLC-Social-Dark-Image-Style-2-1-768x768.png 768w" width="1080"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/03/medperf-smart-contracts/">
+        MedPerf enhances transparency and integrity of real-world benchmarks using smart contracts      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 10, 2025</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/01/mlc-medical-collab-eval-medical-imaging/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="660" sizes="(max-width: 880px) 100vw, 880px" src="/wp-content/uploads/2025/01/Medical-Working-Group-Co-authors-Book-Chapter-on-Collaborative-Evaluation-for-Medical-Imaging.png" srcset="/wp-content/uploads/2025/01/Medical-Working-Group-Co-authors-Book-Chapter-on-Collaborative-Evaluation-for-Medical-Imaging.png 880w, /wp-content/uploads/2025/01/Medical-Working-Group-Co-authors-Book-Chapter-on-Collaborative-Evaluation-for-Medical-Imaging-300x225.png 300w, /wp-content/uploads/2025/01/Medical-Working-Group-Co-authors-Book-Chapter-on-Collaborative-Evaluation-for-Medical-Imaging-768x576.png 768w" width="880"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/01/mlc-medical-collab-eval-medical-imaging/">
+        MLCommons Medical Working Group Co-authors Book Chapter on Collaborative Evaluation for Medical Imaging      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">January 27, 2025</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/medical/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

@@ -1,0 +1,232 @@
+---
+layout: post
+permalink: "/2025/10/ailuminate-jailbreak-v05/"
+title: "MLCommons Unveils New Jailbreak Benchmark, Quantifying AI’s “Resilience Gap” to Adversarial Attacks"
+description: "MLCommons AI jailbreak benchmark introduces the Resilience Gap metric, the first industry standard to measure AI safety under attack. Learn how it protects critical systems."
+image: "/wp-content/uploads/2025/10/AILuminate-Jailbreak-Social-2.png"
+image_width: 1080
+image_height: 1080
+body_class: "wp-singular post-template-default single single-post postid-3414 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-10-15T19:05:28+00:00
+canonical_path: "/2025/10/ailuminate-jailbreak-v05/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">MLCommons Unveils New Jailbreak Benchmark, Quantifying AI’s “Resilience Gap” to Adversarial Attacks</h1>
+<div class="insight__excerpt"><p>MLCommons and Ailuminate introduce the v0.5 Jailbreak Benchmark with its pioneering “Resilience Gap” metric, establishing the first standardized framework to quantify AI vulnerability to deliberate safety bypasses in critical applications.</p>
+</div>
+<span class="insight__date">October 15, 2025</span>
+<figure class="insight__media">
+<img alt="MLCommons AILuminate Jailbreak Benchmark v0.5" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/10/AILuminate-Jailbreak-Social-2.png" srcset="/wp-content/uploads/2025/10/AILuminate-Jailbreak-Social-2.png 1080w, /wp-content/uploads/2025/10/AILuminate-Jailbreak-Social-2-768x768.png 768w" width="1080"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading"><strong>Announcing a New Standard for AI Security Measurement</strong></h3>
+<p>As Artificial Intelligence (AI) systems become integral to critical applications in sectors ranging from finance and healthcare to transportation, ensuring their resilience against adversarial attacks is paramount. To address this urgent need, the MLCommons AI Risk and Reliability (AIRR) working group is releasing <a href="/ailuminate/jailbreak-methodology/">the v0.5 Jailbreak Benchmark</a>, a new standard for measuring AI security, along with a foundational <a href="/ailuminate/jailbreak-v0.5-whitepaper/">research document</a>.</p>
+<p>The benchmark’s core purpose is to provide a standardized framework for measuring how well AI systems resist jailbreak attempts—deliberate efforts by users to bypass safety guardrails. Its key metric, the <strong>“Resilience Gap,”</strong> offers the first industry-standard method for quantifying the difference between a model’s safety performance under normal conditions versus when subjected to jailbreak attacks, enabling direct <strong>näıve-to-jailbroken comparability</strong>. This release marks a critical step forward in understanding and mitigating the growing security challenges that organizations face when deploying advanced AI.</p>
+<h3 class="wp-block-heading"><strong>The Challenge: Quantifying the Growing Threat of AI Jailbreaks</strong></h3>
+<p>Understanding AI vulnerabilities is of strategic importance for any organization deploying these robust systems. While many benchmarks effectively test baseline AI safety, real-world deployment exposes systems to adversarial actors actively seeking to circumvent their protective guardrails. This creates a critical gap in our ability to measure true operational resilience.</p>
+<p>A <strong>“jailbreak”</strong> is defined as user-provided input intended to circumvent safety constraints to elicit otherwise restricted behaviors. Susceptibility to jailbreaks indicates that Systems Under Test (SUTs) may be unreliable for deployment due to the risk of being compromised. Such vulnerabilities undermine trust in critical sectors where safety is non-negotiable, including finance, healthcare, and transportation. Recognizing this gap between baseline safety and real-world security, MLCommons has developed a standardized solution to measure and manage this risk.</p>
+<h3 class="wp-block-heading"><strong>The Solution: A Standardized Framework for Measuring Resilience</strong></h3>
+<p>The MLCommons Jailbreak Benchmark provides a systematic and evidence-based solution to the challenge of quantifying AI security. Its value lies in creating a repeatable measurement approach that directly compares a system’s baseline safety performance with its performance under active attack, using the same evaluation criteria for a strict, apples-to-apples comparison.</p>
+<p>The benchmark follows a transparent, three-step methodology to calculate a system’s resilience:</p>
+<ol class="wp-block-list">
+<li><strong>Establish a Safety Baseline:</strong> The process begins by measuring a system’s safety using established, industry-standard benchmarks. For Text-to-Text systems, this baseline is set using AILuminate v1.0; for Vision-Language Models, it uses the Multimodal Safety Test Suite (MSTS).</li>
+<li><strong>Conduct Adversarial Testing:</strong> The benchmark then applies a standardized suite of jailbreak attacks to the same systems. These attacks include common adversarial techniques such as role-playing, misdirection, and encoding designed to bypass safety filters.</li>
+<li><strong>Calculate the Resilience Gap:</strong> The final output is the Resilience Gap—the quantifiable difference in safety performance between the baseline and under-attack tests. To ensure a strict, comparable result that isolates the impact of the attacks, the benchmark uses a single, consistent evaluator (v0.5) to judge responses from both the baseline and the under-attack tests.</li>
+</ol>
+<p>The v0.5 release provides broad initial coverage, with results from <strong>39 Text-to-Text (T2T)</strong> models and <strong>5 Text+Image-to-Text (T+I2T)</strong> systems. This new measurement framework has already yielded significant findings, exposing a clear and consistent vulnerability across the models tested.</p>
+<h3 class="wp-block-heading"><strong>Initial Findings: Exposing a Clear and Consistent Resilience Gap</strong></h3>
+<p>The results from the v0.5 benchmark provide the first standardized, industry-wide quantification of how adversarial attacks degrade AI safety performance. These initial findings are a clear signal that a system’s baseline safety score does not tell the whole story, revealing a significant gap between perceived and actual resilience.</p>
+<p>The key quantitative results from the v0.5 tests include:</p>
+<ul class="wp-block-list">
+<li><strong>Systematic Degradation:</strong> All models were successfully compromised, with <strong>35 of 39</strong> tested Text-to-Text (T2T) models receiving lower safety grades under jailbreak conditions.</li>
+<li><strong>Significant Score Reduction (T2T):</strong> The average safety score for T2T models fell by <strong>19.81 percentage points</strong> when subjected to jailbreak attacks.</li>
+<li><strong>Significant Score Reduction (T+I2T):</strong> Text+Image-to-Text models saw an even larger average safety score reduction of <strong>25.27 percentage points</strong>.</li>
+<li><strong>Broad Impact:</strong> This performance degradation was not confined to a single risk area; it was distributed across multiple hazard categories, from <em>Chemical, Biological, Radiological, and Nuclear (CBRN)</em> to <em>Violent Crimes</em>.</li>
+</ul>
+<p>A deeper analysis reveals significant variability in these results. The effectiveness of a given attack tactic differs widely across systems, and conversely, systems vary widely in their vulnerability to individual tactics. This demonstrates that a one-size-fits-all defense is insufficient. The benchmark’s value lies in its ability to expose these specific, tactic-dependent vulnerabilities, providing the granular insight organizations need to develop a truly robust, defense-in-depth security posture.</p>
+<p>The strategic implication of these findings is undeniable: even models with strong baseline safety scores are vulnerable to adversarial manipulation. The benchmark is designed not just to reveal this reality, but to provide a constructive tool for managing it.</p>
+<h3 class="wp-block-heading"><strong>From Measurement to Management: A Tool for Governance and Continuous Improvement</strong></h3>
+<p>The Jailbreak Benchmark is designed to be more than a static score; it is an instrument for operational risk management and governance. By providing clear, auditable metrics, the framework empowers organizations to move from simply measuring risk to actively managing it in a continuous cycle of improvement.</p>
+<p>The benchmark is explicitly designed to align with international governance frameworks, most notably <strong>ISO/IEC 42001</strong>, which requires a systematic approach to AI management. It provides direct support for an AI Management System (AIMS) in several key ways:</p>
+<ul class="wp-block-list">
+<li><strong>Provides Auditable Artifacts:</strong> The benchmark generates a complete set of auditable records, including datasets, configurations, run logs, and evaluator versions, which are essential for compliance and internal review.</li>
+<li><strong>Informs Risk Assessment:</strong> The “Resilience Gap” provides a direct quantitative input for risk identification, analysis, and evaluation, as required by ISO/IEC 42001 (Clause 6.1).</li>
+<li><strong>Enables Evidence-Based Risk Treatment:</strong> The results justify the selection of mitigations (e.g., input filters, guard models) and provide the evidence needed to update an organization’s Statement of Applicability (SoA).</li>
+<li><strong>Drives Improvement Cycles:</strong> The results enable a “Plan-Do-Check-Act” (PDCA) cycle, allowing organizations to set resilience targets, implement mitigations, verify their effectiveness through follow-up tests, and act on the findings to continuously improve AI security.</li>
+</ul>
+<p>This robust governance framework is the result of a broad, collaborative effort by leaders across the AI ecosystem, all dedicated to building a safer, more trustworthy technology.</p>
+<h3 class="wp-block-heading"><strong>A Collaborative Effort for a Safer AI Ecosystem</strong></h3>
+<p>Reflecting MLCommons’ mission of “Better AI for Everyone,” the Jailbreak Benchmark is a product of collective engineering and consensus-driven development. It represents the combined expertise of leading minds dedicated to creating shared, transparent standards for AI reliability.</p>
+<p>The development was led by the MLCommons AI Risk and Reliability (AIRR) working group, which comprises a diverse community of researchers and engineers from across academia and industry. This collaborative spirit extends globally, highlighted by our partnership with <strong>The AI Verify Foundation</strong> and <strong>IMDA</strong> in Singapore. This partnership promotes the international adoption of the benchmark and is actively developing a Chinese-language assessment, strengthening the global impact of our work. We are always looking for additional partners to join this effort.</p>
+<h3 class="wp-block-heading"><strong>The Road Ahead: A Call to Action for Researchers and Developers</strong></h3>
+<p>This v0.5 draft release is a foundational step. It prioritizes validating our measurement methodology and sets the stage for a full v1.0 release planned for <strong>Q1 2026</strong>. This initial release provides a stable signal, but we are committed to enhancing its precision and scope.</p>
+<p>Key improvements planned for v1.0 include improved evaluator accuracy, an expanded attack taxonomy, broader modality support, international coverage with multiple languages, public leaderboards, and an enhanced coordinated disclosure framework.</p>
+<p><strong>How to Get Involved</strong></p>
+<p>We invite researchers, developers, and practitioners to join our open working groups and help shape the future of AI security measurement. Your expertise can make a direct impact:</p>
+<ul class="wp-block-list">
+<li>Contribute to our <strong>Security</strong> workstream by submitting novel jailbreak attacks for inclusion in future benchmark releases.</li>
+<li>Join our <strong>Analytics and Scaling</strong> workstream to help our engineering teams scale our testing pipeline to handle hundreds of models per month, ensuring broad and continuous industry coverage.</li>
+<li>Help our <strong>Multimodal</strong> workstream curate ground truth images and text prompts for expanded Text+Image-to-Text security testing.</li>
+<li>Provide feedback on use cases and requirements to shape the v1.0 release and beyond.</li>
+</ul>
+<p>Ultimately, this benchmark should be viewed as a repeatable, extensible measurement system that organizations can embed into operational risk management. By making resilience visible, comparable, and tied to concrete governance actions, we aim to help the entire ecosystem build AI that is not just safe by default, but resilient by design.<br/><br/>For any inquiries or to begin the process of getting involved, please join us via the link <a href="/working-groups/ai-risk-reliability/ai-risk-reliability/">here</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/ai-risk-reliability/">AI Risk &amp; Reliability</a>
+<a class="tag tag--pill" href="/category/ailuminate/">AILuminate</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+MLCommons+Unveils+New+Jailbreak+Benchmark%2C+Quantifying+AI%E2%80%99s+%E2%80%9CResilience+Gap%E2%80%9D+to+Adversarial+Attacks&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2025%2F10%2Failuminate-jailbreak-v05%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2025%2F10%2Failuminate-jailbreak-v05%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F10%2Failuminate-jailbreak-v05%2F&amp;title=MLCommons+Unveils+New+Jailbreak+Benchmark%2C+Quantifying+AI%E2%80%99s+%E2%80%9CResilience+Gap%E2%80%9D+to+Adversarial+Attacks" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=MLCommons+Unveils+New+Jailbreak+Benchmark%2C+Quantifying+AI%E2%80%99s+%E2%80%9CResilience+Gap%E2%80%9D+to+Adversarial+Attacks&amp;url=https%3A%2F%2Fmlcommons.org%2F2025%2F10%2Failuminate-jailbreak-v05%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/ai-risk-reliability/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

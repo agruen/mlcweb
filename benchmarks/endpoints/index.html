@@ -1,0 +1,108 @@
+---
+layout: benchmark
+title: "Benchmark MLPerf Endpoints"
+description: "The MLPerf Endpoints — a new approach to benchmarking generative AI services that reflects how they're actually deployed."
+image: "/wp-content/uploads/2026/03/2kngif.gif"
+image_width: 1080
+image_height: 608
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-3833 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2026-03-19T18:59:42+00:00
+modified: 2026-03-19T21:25:37+00:00
+canonical_path: "/benchmarks/endpoints/"
+---
+
+<section class="block-hero-benchmark wp-elements-f21150dec01a117e97b94c767e83f28f wp-block-acf-benchmarkhero has-text-color has-white-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_83d6c31e7647785ee0ccf4030ac84d9d">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>MLPerf Endpoints</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>No matter the workload, no matter the hardware, no matter the deployer, GenAI is an API endpoint. <strong>That is why we have started the MLPerf Endpoints Working Group at MLCommons.</strong></p>
+<p>The mission of this working group is to build a trusted, open, fair, and reproducible MLPerf benchmark for evaluating GenAI endpoint performance. MLPerf became the industry standard, but it needs to evolve to bring <strong>clarity and velocity</strong> to the Gen AI era. Combined with quality targets and backed by a consensus-based governance model, we believe this work on endpoints will expand the AI community and advance capabilities for the entire ecosystem.</p>
+<p>If it has an API, we can measure it. If this mission speaks to you, we invite you to join us.</p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="https://sd5pd.share.hsforms.com/2yI9ulJRFT0ajNfRYPmTBPA" rel="noreferrer noopener" target="_blank">Join the Working Group</a></div>
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="http://Endpoints.MLCommons.org">Try Endpoints</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p>We released the first demonstration version of MLPerf Endpoints on 19 March 2026 at GTC with the support of over 30 organizations, including submissions from five member organizations: AMD, Intel, Google, Krai, and NVIDIA. You can try it <a href="https://endpoints.mlcommons.org/">here</a>.</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><a href="https://endpoints.mlcommons.org/"><img alt="" class="wp-image-3856" decoding="async" fetchpriority="high" height="608" src="/wp-content/uploads/2026/03/2kngif.gif" style="aspect-ratio:1.7763459513041324;width:1142px;height:auto" width="1080"/></a></figure>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:25%"></div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:50%"></div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:25%"></div>
+</div>
+<h2 class="wp-block-heading">See How Systems Really Perform Across Their Full Operating Range</h2>
+<ul class="wp-block-list">
+<li><strong>Start with what matters to you.</strong> Select the model most relevant to your use case, then compare systems side-by-side on a Throughput vs. Interactivity graph — instantly see the real-world tradeoffs across the full operating range, not just peak numbers.</li>
+<li><strong>No more single-point measurements.</strong> Concurrency X-axis graphs for Throughput, Time to First Token (TTFT), and Interactivity show you the complete performance surface. Use the concurrency selector to focus on the region that matches your production workload — for example, systems handling at least 10 simultaneous users.</li>
+<li><strong>Find the right system for your use case.</strong> Filter and compare systems by accelerator, software stack, and more. Whether you’re evaluating on-prem infrastructure or managed API endpoints, the data is right there.</li>
+<li><strong>Hover over any run to understand utilization.</strong> Each point on the curve shows tokens/sec for that run relative to the system’s peak throughput — so you can see not just what a system can do, but how hard it’s working to do it.</li>
+<li><strong>Click any point to get the full picture.</strong> Every data point links to a detailed run report covering the System Under Test (SUT) summary, model and dataset, node-level hardware and software descriptions (including heterogeneous and disaggregated systems), and complete run data: concurrency, TTFT, TPOT, tokens/sec, queries per second, and more.</li>
+<li><strong>Transparent, reproducible, and auditable.</strong> Every result is peer-reviewed and self-contained. The detail you see here is the same detail available to anyone — buyers, analysts, and the industry at large.</li>
+</ul>
+<h2 class="wp-block-heading">Goals</h2>
+<p><a href="/benchmarks/inference-datacenter/">MLPerf Inference</a> is the industry standard benchmark for AI system performance and efficiency. MLPerf Endpoints extends this foundation for the Gen AI era, delivering on six key goals:</p>
+<ul class="wp-block-list">
+<li><strong>Velocity</strong> — shift from a fixed bi-annual schedule to a continuous and flexible rolling submission process; easier to set up, run, and submit means more tests in less time; rapidly update the suite with 0-day support for new models and platforms, meaning vendors can include real MLPerf Endpoints results in new product launch material and buyers can request MLPerf Endpoints scores in RFPs</li>
+<li><strong>Clarity</strong> — measure performance mirroring real customer deployment experience; Pareto curves measure performance across a broader range of use cases; easier to understand results and compare across systems visually, making MLPerf Endpoints data more accessible to a wide range of users (including system purchasers)</li>
+<li><strong>API endpoint-centric architecture</strong> — simplified, production-ready, lightweight, and decoupled; if a system has an API, it can be benchmarked; measures everything from on-prem systems to managed endpoints</li>
+<li><strong>Standardized Pareto curves</strong> — each run captures TTFT, Throughput, Interactivity, and Query Latency; customers can match results to different production use cases (e.g., high usage during the day, low at night)</li>
+<li><strong>Broad participation</strong> — diverse members and solutions, encompassing developers, enterprise buyers, CSPs, OEMs, and open-source contributors</li>
+</ul>
+<h2 class="wp-block-heading">Principles</h2>
+<ul class="wp-block-list">
+<li><strong>Relevant</strong>
+<ul class="wp-block-list">
+<li>Focus on the important problems; mirror customer deployments to ensure relevance</li>
+<li>GenAI performance is a complex, non-linear, and multi-dimensional surface</li>
+<li>Real-world traffic involves “long-tail” queries and latency always explodes as utilization peaks; measuring averages ignores reality</li>
+<li>Pareto curves accurately and realistically measure performance for the full range of customer use cases</li>
+</ul>
+</li>
+<li><strong>Fair and neutral</strong>
+<ul class="wp-block-list">
+<li>MLCommons is a non-profit, committed to neutrality and fairness for all</li>
+<li>Clear rules for submissions under different categories, which apply to all submitters</li>
+<li>Architectural neutrality across hardware, software stacks, and deployment models</li>
+</ul>
+</li>
+<li><strong>Reproducible</strong>
+<ul class="wp-block-list">
+<li>Extensive rules and well-documented workloads; robust peer-review of results with auditing</li>
+<li>Decoupled client-server architecture — submitted results are self-contained and reproducible by third parties</li>
+<li>Enables customers and the whole ecosystem to trust results and develop best practices</li>
+</ul>
+</li>
+<li><strong>Inclusive</strong>
+<ul class="wp-block-list">
+<li>Well-structured governance with robust participation that drives industry consensus</li>
+<li>Open-source codebase, broadly accessible; standard OpenAI-compatible API interface</li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">Call for Participation</h2>
+<p>In an era of black-box benchmarks, <a href="https://sd5pd.share.hsforms.com/2yI9ulJRFT0ajNfRYPmTBPA">help us build</a> the one the industry actually trusts. Rolling submissions start in <strong>Q2 2026</strong>.</p>
+<ul class="wp-block-list">
+<li><strong>Enterprise &amp; IT Buyers</strong> — influence the standard by joining the advisory council; ensure the gold-standard benchmark tests what matters to you; benefit from trusted, up-to-date performance data that simplifies RFP requirements</li>
+<li><strong>Infrastructure &amp; Software</strong> (OEMs, CSPs, ODMs) — demonstrate leadership by shaping the spec and adding results to the rolling leaderboard</li>
+<li><strong>Model Developers &amp; API Providers</strong> — scale the roadmap by integrating next-gen SOTA models and build managed roadmaps for cloud endpoints</li>
+<li><strong>Researchers &amp; Community</strong> — anchor your science by using MLPerf Endpoints for reproducible basepoints and contribute feedback</li>
+</ul>
+</div>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-alt-hover"><a class="wp-block-button__link wp-element-button" href="https://sd5pd.share.hsforms.com/2yI9ulJRFT0ajNfRYPmTBPA">Join us!</a></div>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+

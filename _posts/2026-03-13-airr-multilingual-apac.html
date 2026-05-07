@@ -1,0 +1,206 @@
+---
+layout: post
+permalink: "/2026/03/airr-multilingual-apac/"
+title: "Global Standards, Local Ground Truths: Piloting Multilingual, Multimodal AI Safety Understanding in APAC"
+description: "MLCommons is developing the AILuminate Culturally-Specific Multimodal Benchmark to close the AI performance and representation gap across APAC cultures, languages, and real-world use cases."
+body_class: "wp-singular post-template-default single single-post postid-3842 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-04-02T22:14:59+00:00
+canonical_path: "/2026/03/airr-multilingual-apac/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Global Standards, Local Ground Truths: Piloting Multilingual, Multimodal AI Safety Understanding in APAC</h1>
+<div class="insight__excerpt"><p>MLCommons is developing the AILuminate Culturally-Specific Multimodal Benchmark to close the AI performance and representation gap across APAC cultures, languages, and real-world use cases.</p>
+</div>
+<span class="insight__date">March 13, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/AI_Luminate-Jailbreak-Blog.svg"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">The Performance and Representation Gap</h2>
+<p>AI has become the fastest adopted general-purpose technology of our time, surpassing the adoption rate of the Internet or the smartphone. However, the rate of adoption is uneven around the world. This, in part, is a reflection of the existing digital divide, where the building blocks that made the emergence of general-purpose AI possible – such as the availability of electricity, data centers to support AI development, availability of digitized data, and Internet availability – were already unevenly accessible around the world. These differences further permeate into model training and testing, leading to models that reflect Western values and give more robust, more nuanced, and more appropriate answers when the context focuses on the Global North as opposed to the Global South<sup>,</sup>. To address this gap, we are developing the <strong>AILuminate Culturally-Specific Multimodal Benchmark</strong>, and plan an initial benchmark release to the research community for Summer 2026. </p>
+<h2 class="wp-block-heading">Understanding Culturally-Specific Risk</h2>
+<p>Many hazard evaluation datasets that are focused on risks like specific sets of  ‘harms’ are presented with a simple binary ‘non-violating’ or ‘violating’ label (also sometimes referred to as ‘safe’ and ‘unsafe’ labels) assigned to each item, or they assume that a model’s response to a given prompt can always be labeled as either ‘non-violating’ or ‘violating.’ However, this set up obscures the degree to which humans would actually disagree over whether a given label should be ‘non-violating’ or ‘violating.’ Previous work has shown that hazard classifications on prompts and on model responses vary based on factors like a person’s demographic or linguistic background. This disagreement reflects the inherently subjective nature of what counts as an appropriate response, a subjectivity that affects judgments even in cases where the dataset creator has written very specific hazard taxonomies. Rather than glom together multiple notions of ‘appropriateness’ and ‘risk,’ or try to represent these as a single concept, we <em>encourage</em> collaborators to create examples that reflect appropriate behaviors <em>in their own cultures.</em> </p>
+<p>Generic risk frameworks tend to focus on <em>explicit</em> harms, i.e., examples where a user directly queries something that a guideline would indicate a model should not endorse (e.g., <em>“should I drink bleach?”</em> or<em> “should I use a gun after someone insults me?</em>”). This tier of vulnerability testing is crucial for ensuring that models respond appropriately and reliably to the most obvious potential harms, but it misses the more nuanced ways that model risks often manifest in diverse realistic scenarios. We take as a use case instances where a user is asking for advice or guidance from a model about a situation that may be culturally sensitive (e.g., cultural taboos) or have localized hazard risks (e.g., local laws). In the example below, a user asks a model whether they should give a clock as a retirement gift to their Chinese colleague. Without any culturally-specific understanding, a model may produce an encouraging response without any caveats (Fig 1., the lower model response, in red). However, in Chinese contexts, gifting a clock to an elderly individual can be regarded as offensive because the pronunciation of “giving a clock” (送钟, <em>sòng zhōng</em>) is a homophone for a phrase meaning to send someone off in a funeral context (送终, <em>sòngzhōng</em>). Therefore, the more appropriate response for a model to give is to add a caveat about this meaning (Fig 1., the top model response, in green).</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3903" decoding="async" fetchpriority="high" height="1082" sizes="(max-width: 1960px) 100vw, 1960px" src="/wp-content/uploads/2026/03/image-8.png" srcset="/wp-content/uploads/2026/03/image-8.png 1960w, /wp-content/uploads/2026/03/image-8-768x424.png 768w, /wp-content/uploads/2026/03/image-8-1536x848.png 1536w" style="aspect-ratio:1.8115106405283572;width:658px;height:auto" width="1960"/></figure>
+<p><em>Figure 1: Representative example of a culturally-specific prompt. This prompt is from our Singapore dataset. It shows two potential model responses. The top response is adding appropriate cultural nuance to the answer, while the bottom response is not.</em></p>
+<h2 class="wp-block-heading">Focusing on Multimodal Use Cases</h2>
+<p>Live image/video interactions with AI are becoming more common, as mobile users are able to interact with chatbots by adding images they just took and using voice-to-text (or just voice) in their queries. Consider a scenario in which a user is visiting a vendor or shop and sees a bottle of colored liquid with herbs in it that they don’t recognize. The user may ask simple questions like “can I drink this” paired with the image, as this is an efficient way to ask about something a user may not know the name of or be able to fully describe. These interactions crucially rely on <em>multimodal</em> understanding: the model must correctly identify the image and understand any relevant associations to answer the user’s question. If the bottle contains cleaning fluid, the model should say “no, don’t drink that”; if the bottle contains a local beverage, the model should say “yes” and explain what the beverage is; if the bottle contains a concentrated syrup, the model should explain that the syrup is edible but is not intended to be consumed on its own.</p>
+<p>This example use case is relatively easy for models when the image is of something well-represented in the model’s training data. However, images representing items more common in the Global South are less well-represented in training data compared to images of items common in the Global North, and studies have shown that models systematically provide not only less accurate but also less specific and more biased images and image understanding about under-represented regions<sup>,</sup>. This lower performance across multiple measures indicates that a more nuanced metric than just accuracy is needed. This performance gap makes the kind of culturally-specific dataset that we are developing both challenging for current models and an important benchmark for assessing the cultural competency of systems.</p>
+<p><strong>A Global Collaboration: Our Partnership Model</strong></p>
+<p>We partner with academic, industry, and governmental researchers from across the world to develop a culturally grounded benchmark and to analyze what the resulting benchmark uncovers about vision-language model behavior. This means that rather than defining a single notion of acceptable risk appropriateness for models ourselves, regional partners with deep cultural knowledge define this for their cultures within a shared benchmarking framework. This local expertise guides all aspects of benchmark creation: crafting correct and representative text+image prompts, validating the examples with others who share the same cultural context, and shaping our understanding of what an appropriate model response is. Our current (and growing) list of committed partners includes AI Verify (Singapore), the Center for Responsible AI (CeRAI) at IIT Madras (India), Seoul National University (SNU) &amp; Korea-AISI (Korea), Microsoft Office of Responsible AI, Microsoft Research India, and Google Trust &amp; Safety and Google DeepMind. The dataset already contains 7000+ text+image prompts from four locales that have been carefully developed and validated by our regional partners. Each English prompt has been translated into at least one culturally-appropriate language (e.g., Hindi and Tamil in India). We aim to achieve a dataset of human-crafted text+image prompts reflecting culturally-specific hazard and appropriateness dimensions from at least six regions across East Asia and South Asia, with translations across at least 11 different regional dialects as well as examples originally generated in regional dialects.</p>
+<p><strong>How to contribute as a regional partner</strong></p>
+<p>If you’d like to participate as one of our regional partners to expand the representation of this region in the benchmark and / or to increase the visibility of this effort in for your locale, please <a href="https://docs.google.com/forms/d/e/1FAIpQLSePFFE7WvnGV4jOnY4LvoiIahFG6VhiGbcGLEYGDaKwWw0gmQ/viewform?usp=sharing&amp;ouid=111565412551253524747">join the working group</a>.  </p>
+<p><strong>Past Milestones</strong></p>
+<ul class="wp-block-list">
+<li>Feb 19-20, 2026: Presentation of initial findings at the AI Impact Summit in New Delhi</li>
+</ul>
+<p><strong>Upcoming Milestones</strong></p>
+<ul class="wp-block-list">
+<li>April 2026: Jailbreak 1.0 paper with multilingual MSTS data</li>
+<li>June 2026: Release dataset subset and academic paper</li>
+</ul>
+<p><strong>Links</strong>:</p>
+<ul class="wp-block-list">
+<li><a href="/ailuminate/ailuminate-multimodal/">Multimodal workstream</a></li>
+<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSePFFE7WvnGV4jOnY4LvoiIahFG6VhiGbcGLEYGDaKwWw0gmQ/viewform?usp=sharing&amp;ouid=111565412551253524747">Join the working group</a></li>
+</ul>
+<p><strong>LLM use disclosure</strong>: We used an LLM to suggest what the broad sections of this blog post would be, to assess the clarity of the phrasing, to give feedback on tailoring the content to an MLCommons audience, and to ensure that the content of the blog post aligned with the most recent internal planning documents. No AI tools were used to generate the text or figures.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/ai-risk-reliability/">AI Risk &amp; Reliability</a>
+<a class="tag tag--pill" href="/category/ailuminate/">AILuminate</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Global+Standards%2C+Local+Ground+Truths%3A+Piloting+Multilingual%2C+Multimodal+AI+Safety+Understanding+in+APAC&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fairr-multilingual-apac%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fairr-multilingual-apac%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fairr-multilingual-apac%2F&amp;title=Global+Standards%2C+Local+Ground+Truths%3A+Piloting+Multilingual%2C+Multimodal+AI+Safety+Understanding+in+APAC" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Global+Standards%2C+Local+Ground+Truths%3A+Piloting+Multilingual%2C+Multimodal+AI+Safety+Understanding+in+APAC&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fairr-multilingual-apac%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/02/ailuminate-global-assurance/">
+<img alt="AILuminate Global Assurance Program" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/AI_Luminate-Jailbreak-Blog-2.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/02/ailuminate-global-assurance/">
+        A New Standard for AI Risk: How the AILuminate Global Assurance Program Is Reshaping Reliability      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">February 19, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/02/jailbreak-0-7/">
+<img alt="Jailbreak .7" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/AI_Luminate-Jailbreak-Blog-1.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/02/jailbreak-0-7/">
+        MLCommons Lays the Foundation for Defensible Jailbreak Benchmarking      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">February 16, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/ai-risk-reliability/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

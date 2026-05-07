@@ -1,0 +1,59 @@
+title: MLCommons
+tagline: Better AI for Everyone
+description: >-
+  MLCommons aims to accelerate AI innovation to benefit everyone. It's
+  philosophy of open collaboration and collaborative engineering seeks to
+  improve AI systems by continually measuring and improving the accuracy,
+  safety, speed and efficiency of AI technologies. We help companies and
+  universities around the world build better AI systems that will benefit
+  society.
+url: "https://mlcommons.org"
+baseurl: ""
+default_image: /wp-content/uploads/2024/10/hero-full.jpeg-scaled.webp
+permalink: /:year/:month/:slug/
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["lsquo", "rsquo", "ldquo", "rdquo"]
+  syntax_highlighter: rouge
+highlighter: rouge
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+timezone: America/Los_Angeles
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      og_type: article
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - crawl/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - "*.py"
+  - node_modules/
+  - .git/
+  - .github/
+  - README.md
+
+include:
+  - wp-content
+  - wp-includes
+
+keep_files:
+  - wp-content
+  - wp-includes

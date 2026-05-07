@@ -1,0 +1,283 @@
+---
+layout: post
+permalink: "/2026/03/mlperf-inference-gpt-oss/"
+title: "A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning"
+description: "MLPerf Inference v6.0 introduces GPT-OSS 120B, a new open-weight LLM benchmark, plus a DeepSeek-R1 interactive scenario with support for speculative decoding."
+body_class: "wp-singular post-template-default single single-post postid-3869 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2026-03-24T15:07:19+00:00
+canonical_path: "/2026/03/mlperf-inference-gpt-oss/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning</h1>
+<div class="insight__excerpt"><p>MLPerf Inference v6.0 expands open-weight LLM coverage with a new GPT-OSS 120B benchmark and a latency-constrained interactive scenario for DeepSeek-R1 — the first MLPerf standard for speculative decoding.</p>
+</div>
+<span class="insight__date">March 24, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </figure>
+</header>
+<div class="post-content">
+<h2 class="wp-block-heading">Introduction</h2>
+<p>The MLPerf® Inference v6.0 release marks a significant expansion in our coverage of the open-weight large language model (LLM) landscape. As the industry moves toward more specialized and capable open models, the benchmarks must evolve to reflect these shifts in deployment strategies and model architectures.</p>
+<p>In this round, the Reasoning LLM task force introduces two major additions to the suite:</p>
+<ul class="wp-block-list">
+<li><strong>GPT-OSS 120B:</strong> a new benchmark based on a popular open-source, high-capability model which excels at mathematics, scientific reasoning, and coding. It features a large-scale mixture-of-experts (MOE) architecture of 117B total parameters. </li>
+<li><strong>DeepSeek-R1 interactive scenario:</strong> Building upon the existing DeepSeek-R1 benchmark, we add a low-latency-constrained interactive workload targeting real-time reasoning applications. This workload also features the first standard for speculative decoding in MLPerf.</li>
+</ul>
+<h2 class="wp-block-heading">A new benchmark with GPT-OSS 120B</h2>
+<p>GPT-OSS 120B is a popular new open-source, high-capability model, featuring a mixture-of-experts (MoE) architecture with 117B total parameters (5.1B active per token). This model natively supports configurable reasoning effort levels and is deployed across a diverse range of complex, knowledge-intensive workflows including advanced coding, competition mathematics, and graduate-level scientific logic. </p>
+<p>Frontier models are often deployed across a wide spectrum of production workloads—from fast, routine requests to complex, multi-step problem solving. To accurately reflect this duality, we introduced a split-dataset strategy: </p>
+<ul class="wp-block-list">
+<li>Performance dataset of routine, low-effort usage tasks (e.g., summarization)</li>
+<li>Accuracy dataset of difficult reasoning problems across coding, scientific knowledge and math.</li>
+</ul>
+<p>Across both modes, all inputs utilize the OpenAI <a href="https://developers.openai.com/cookbook/articles/openai-harmony/">Harmony chat format</a>, allowing us to natively control the model’s reasoning effort (low, medium, or high) directly through system prompts.</p>
+<h3 class="wp-block-heading">Dataset selection for GPT-OSS</h3>
+<p>For the first time in MLPerf inference benchmark we have decided to separate performance and accuracy datasets. In all existing MLPerf Inference benchmarks, a single dataset is used for both. However, separating the two brings flexibility that allows agility in benchmark definition for this workload and also in the future. Additionally, the two tasks are different, and the separation allows the use of an optimal dataset for each task. </p>
+<p>A key consideration in the task force deliberation has been to ensure consistency between performance and accuracy runs. This issue was resolved by adding a new compliance test that verifies accuracy while running in the performance mode. </p>
+<p><strong>Accuracy mode (high reasoning effort)</strong></p>
+<p>To ensure the benchmark sticks to a fair accuracy baseline, we curated a composite dataset requiring high reasoning effort.</p>
+<ul class="wp-block-list">
+<li><strong>Max output length:</strong> <strong>32,768 tokens</strong>.</li>
+<li><strong>Evaluation strategy:</strong> Pass @ 1 with k repeats.</li>
+<li><strong>Datasets:</strong></li>
+</ul>
+<ul class="wp-block-list">
+<li><strong>AIME 2024:</strong> Advanced mathematics problems. <em>Metric: Exact Match.</em></li>
+<li><strong>LiveCodeBench v6:</strong> Real-time coding tasks. <em>Metric: Pass/Fail.</em></li>
+<li><strong>GPQA-Diamond:</strong> Graduate-level science QA. <em>Metric: Correct/Not Correct.</em></li>
+</ul>
+<p>The evaluation and dataset curation was based on <a href="https://github.com/openai/gpt-oss/tree/main/gpt_oss/evals">OpenAI’s official evaluation scripts</a>. We created a feature branch (<a href="https://github.com/v-shobhit/gpt-oss/tree/feat/mlperf_integration">feat/mlperf_integration</a>) that:</p>
+<ol class="wp-block-list">
+<li>Enabled inference on tokenized inputs (HarmonySampler), and</li>
+<li>Added evaluation for LiveCodeBench v6</li>
+</ol>
+<p>To curate the accuracy dataset, we then collected input traces from running `gpt_oss.evals` and ran multiple times to get a reliable accuracy threshold on AIME25, LCB_V6 and GPQA_Diamond.</p>
+<h3 class="wp-block-heading">Accuracy targets for GPT-OSS</h3>
+<p>To qualify for submission, implementations must meet or exceed the following accuracy targets on the curated accuracy dataset:</p>
+<figure class="wp-block-table" style="padding-top:0;padding-right:var(--wp--preset--spacing--5);padding-bottom:0;padding-left:var(--wp--preset--spacing--5)"><table class="has-fixed-layout"><tbody><tr><td><strong>Dataset</strong></td><td><strong>Repeats per Sample</strong></td><td><strong>Accuracy Target</strong></td><td><strong>Evaluation Metric</strong></td></tr><tr><td>AIME 2024</td><td>8</td><td>82.92%</td><td>Exact Match (MCQ)</td></tr><tr><td>GPQA-Diamond</td><td>5</td><td>74.95%</td><td>Correct/Not Correct</td></tr><tr><td>LiveCodeBench v6</td><td>3</td><td>84.68%</td><td>Pass/Fail (Code Execution)</td></tr></tbody></table></figure>
+<p><strong>Performance mode (low reasoning effort)</strong></p>
+<p>For measuring pure inference speed (tokens/second), we utilize a dataset sampled from ccdv/pubmed-summarization.</p>
+<ul class="wp-block-list">
+<li><strong>Task:</strong> PubMed health article summarization.</li>
+<li><strong>Configuration:</strong> “Low reasoning effort” via Harmony format.</li>
+<li><strong>Sequence lengths:</strong> Max output length is set to <strong>10,240 tokens</strong>.</li>
+<li><strong>Metrics:</strong> Throughput and Latency.</li>
+<li><em>Mean input sequence length:</em> 5,000 tokens</li>
+<li><em>Mean output sequence length:</em> 1,250 tokens</li>
+</ul>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3871" decoding="async" fetchpriority="high" height="425" src="/wp-content/uploads/2026/03/image-6.png" style="aspect-ratio:1.5059285635622774;width:767px;height:auto" width="640"/></figure>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3872" decoding="async" height="424" src="/wp-content/uploads/2026/03/image-7.png" style="aspect-ratio:1.5094779139853827;width:765px;height:auto" width="640"/></figure>
+<h3 class="wp-block-heading">Performance metrics</h3>
+<p>The performance metrics evaluate the systems under strict latency constraints depending on the deployment scenario.</p>
+<p>GPT-OSS constraints:</p>
+<ul class="wp-block-list">
+<li><strong>Interactive Scenario:</strong> 99th percentile TTFT &lt;= 2.0s; TPOT &lt;= 15ms.</li>
+<li><strong>Server Scenario:</strong> 99th percentile TTFT &lt;= 3.0s; TPOT &lt;= 80ms.</li>
+</ul>
+<h3 class="wp-block-heading">Accuracy metrics</h3>
+<p>For <strong>GPT-OSS</strong>, accuracy is evaluated strictly on the accuracy mode dataset. AIME 2024 is evaluated via Exact Match, LiveCodeBench v6 via Code Execution (Pass/Fail), and GPQA-Diamond via Correct/Not Correct mapping.</p>
+<h3 class="wp-block-heading">Compliance checks</h3>
+<p>Because this benchmark uses separate datasets for accuracy and performance evaluations, new compliance checks were introduced to ensure accuracy when running in performance modes. The tests are as follows:</p>
+<ol class="wp-block-list">
+<li><a href="https://github.com/mlcommons/inference/tree/master/compliance/TEST07">TEST07</a>: This test verifies the accuracy of a performance run by using the GPQA dataset, one of the three accuracy datasets. Using all three datasets would be too computationally expensive, and the task force decided to use a subset for enforcing the accuracy verification.</li>
+<li><a href="https://github.com/mlcommons/inference/tree/master/compliance/TEST09">TEST09</a>: This test verifies that the mean output length generated from the performance dataset is within 10% of the output length from reference implementation.  </li>
+</ol>
+<h3 class="wp-block-heading">Reference implementation</h3>
+<p>The official reference implementations for the MLPerf Inference v6.0 benchmarks provide the necessary code and instructions to run the end-to-end evaluations.</p>
+<ul class="wp-block-list">
+<li><strong>GPT-OSS 120B:</strong><a href="https://github.com/mlcommons/inference/tree/master/language/gpt-oss-120b"> GitHub link</a></li>
+</ul>
+<h2 class="wp-block-heading">A new workload: the DeepSeek-R1 interactive scenario</h2>
+<p>Building on the DeepSeek-R1 benchmark introduced in v5.1, we added an interactive scenario designed to represent the growing demand for low-latency responses in advanced reasoning uses cases like math, knowledge and reasoning, and complex coding tasks. The dataset (LiveCodeBench, MATH500, AIME, GPQA-Diamond, and MMLU-Pro) remains identical to the server scenario, with a minimum query count of 4,388, but the workload shifts to tighter bounded response times than server scenario.</p>
+<h3 class="wp-block-heading">Performance metrics</h3>
+<p>The performance metrics evaluate the systems under strict latency constraints depending on the deployment scenario.</p>
+<p>DeepSeek-R1 Interactive Constraints &amp; Speculative Decoding:</p>
+<ul class="wp-block-list">
+<li><strong>New interactive scenario (Poisson arrival):</strong> 99th percentile TTFT &lt;= 1.5s; TPOT &lt;= 15ms.</li>
+<li>(Existing) server scenario (Poisson arrival): 99th percentile TTFT &lt;= 2s, TPOT &lt;= 80ms.</li>
+</ul>
+<p>To meet the demanding latency requirements of the DeepSeek-R1 Interactive scenario, we are enabling <strong>speculative decoding</strong> for this specific workload. Implementations must use the official DeepSeek-R1 MTP (Multi-Token Prediction) Head with EAGLE-style decoding:</p>
+<ul class="wp-block-list">
+<li><strong>Algorithm:</strong> EAGLE-style decoding with deepseek-ai/deepseek-r1 MTP head.</li>
+<li><strong>Configuration:</strong> speculative-num-steps=3, speculative-eagle-topk=1.0.</li>
+<li><strong>Prohibitions:</strong> Implementations cannot artificially manipulate acceptance rates. Techniques such as continued pre-training of the MTP head, quantization of the MTP head weights, or post-training adjustments (fine-tuning, RLHF) are strictly disallowed.</li>
+<li>See official rules here: <a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc#appendix-c-speculative-decoding">mlperf-inference/policies</a></li>
+</ul>
+<h3 class="wp-block-heading">Accuracy metrics</h3>
+<p>For <strong>DeepSeek-R1 interactive</strong>, the accuracy metrics remain identical to the v5.1 server submission (exact match for math/QA and code execution for LiveCodeBench), ensuring the speculative decoding implementation does not degrade the model’s reasoning capabilities.</p>
+<h3 class="wp-block-heading">Reference implementation</h3>
+<p>The official reference implementations for the MLPerf Inference v6.0 benchmarks provide the necessary code and instructions to run the end-to-end evaluations.</p>
+<ul class="wp-block-list">
+<li><strong>DeepSeek-R1:</strong><a href="https://github.com/mlcommons/inference/tree/master/language/deepseek-r1"> GitHub link</a></li>
+</ul>
+<h2 class="wp-block-heading">Conclusion</h2>
+<p>With MLPerf Inference v6.0, we continue to push the boundaries of what a standardized benchmark suite can measure. By introducing a split-dataset approach for GPT-OSS and a rigorous, latency-constrained Interactive scenario for DeepSeek-R1, we are providing the industry with the tools needed to evaluate the next generation of AI applications—from high-throughput summarization to real-time agentic reasoning.</p>
+<p>We invite the community to explore the reference implementations and to participate in future rounds as we continue to track the rapid evolution of large language models.</p>
+<p>For additional information on MLCommons and details on becoming a member, please visit <a href="/">MLCommons.org</a> or email <a href="mailto:participation@mlcommons.org">participation@mlcommons.org</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Viraat Chandra (Taskforce Chair, NVIDIA)
+Shobhit Verma (GPT-OSS Lead, NVIDIA)
+Zhihan Jiang, (NVIDIA)
+Miro Hodak (AMD)
+Uma Kannikati (AMD)
+Rebecca Lee (AMD)
+Yamini Kamisetty (AMD)
+Tom St. John (Gimlet Labs)
+</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+A+new+GPT-OSS+benchmark+and+DeepSeek+R1+updates+for+latency-optimized+reasoning&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fmlperf-inference-gpt-oss%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fmlperf-inference-gpt-oss%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fmlperf-inference-gpt-oss%2F&amp;title=A+new+GPT-OSS+benchmark+and+DeepSeek+R1+updates+for+latency-optimized+reasoning" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=A+new+GPT-OSS+benchmark+and+DeepSeek+R1+updates+for+latency-optimized+reasoning&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F03%2Fmlperf-inference-gpt-oss%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

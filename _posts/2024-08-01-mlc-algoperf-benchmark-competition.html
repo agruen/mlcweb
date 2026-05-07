@@ -1,0 +1,203 @@
+---
+layout: post
+permalink: "/2024/08/mlc-algoperf-benchmark-competition/"
+title: "Announcing the results of the inaugural AlgoPerf: Training Algorithms benchmark competition"
+description: "Announcing the results of the inaugural MLCommons AlgoPerf: Training Algorithms benchmark competition."
+image: "/wp-content/uploads/2024/10/algo6small.png"
+image_width: 1200
+image_height: 1200
+body_class: "wp-singular post-template-default single single-post postid-400 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-02-25T16:37:32+00:00
+canonical_path: "/2024/08/mlc-algoperf-benchmark-competition/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Announcing the results of the inaugural AlgoPerf: Training Algorithms benchmark competition</h1>
+<div class="insight__excerpt"><p>Non-diagonal preconditioning has dethroned Nesterov Adam, and our self-tuning track has crowned a new state-of-the-art for completely hyperparameter-free training algorithms</p>
+</div>
+<span class="insight__date">August 1, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1200" sizes="(max-width: 1200px) 100vw, 1200px" src="/wp-content/uploads/2024/10/algo6small.png" srcset="/wp-content/uploads/2024/10/algo6small.png 1200w, /wp-content/uploads/2024/10/algo6small-300x300.png 300w, /wp-content/uploads/2024/10/algo6small-1024x1024.png 1024w, /wp-content/uploads/2024/10/algo6small-150x150.png 150w, /wp-content/uploads/2024/10/algo6small-768x768.png 768w" width="1200"/> </figure>
+</header>
+<div class="post-content">
+<p>We are thrilled to announce the results and winners of the first MLCommons® AlgoPerf: Training Algorithms benchmark competition, a competition designed to find better training algorithms that speed up neural network training across a diverse set of workloads.</p>
+<h4 class="wp-block-heading"><strong>The AlgoPerf: Training Algorithms Competition</strong></h4>
+<p>To make building useful neural network models less time-consuming and costly, we need better training algorithms. The MLCommons Algorithms working group has developed the open-source <em>AlgoPerf: Training Algorithms</em> benchmark to measure how much faster neural networks can be trained through advancements in underlying <em>training algorithms</em>, such as better optimizers or more effective hyperparameter choices. </p>
+<p>The <em>AlgoPerf: Training Algorithms</em> benchmark evaluates the time training required for different training algorithms across multiple realistic deep learning workloads when running on a fixed hardware configuration. To encourage generally useful methods, submissions must fully specify any required workload-specific tuning. Participants could choose to submit under two separate tuning rulesets: the external tuning ruleset, designed to simulate tuning with a limited amount of parallel resources, or the self-tuning ruleset, designed to simulate fully automated tuning on a single machine.</p>
+<h4 class="wp-block-heading"><strong>Participation</strong></h4>
+<p>The first iteration of the <em>AlgoPerf: Training Algorithms</em> competition attracted 18 submissions (with 15 being scorable) from 10 different teams. Scoring involved over 4000 individual training runs across the 14 workloads used in the benchmark. Participants included researchers from Concordia University, ELLIS Tübingen, Google, Max Planck Institute for Intelligent Systems, Meta AI, Meta Platforms, Michigan State University, Mila, Samsung AI, UCLA, UT Austin, the University of Cambridge, the University of West Indies, and the Vector Institute. </p>
+<p>The submissions collectively explored many interesting techniques and implementation choices, including submissions using both of our supported frameworks, JAX and PyTorch. As required by the rules, all submissions are released publicly under an Apache 2.0 open-source license.</p>
+<h4 class="wp-block-heading"><strong>The Winners &amp; Results</strong></h4>
+<p>Congratulations to Aaron Defazio (Meta), Alice Yang (Meta), and Konstantin Mishchenko (Samsung AI) who came in first place in the self-tuning ruleset with their “<strong><em>Schedule Free AdamW</em></strong>” submission (see Table 2). For the external tuning ruleset (see Table 1, below), first place goes to the “<strong><em>Distributed Shampoo</em></strong>” submission of Hao-Jun Michael Shi, Tsung-Hsien Lee, Anna Cai, Shintaro Iwasaki, Wenyin Fu, Yuchen Hao, and Mike Rabbat (all Meta).</p>
+<p>The external tuning ruleset saw four submissions beating the challenging prize-qualification baseline, improving over the state-of-the-art training algorithm. The <strong><em>“Distributed Shampoo”</em></strong> submission provides an impressive 28% faster model training compared to the baseline. <strong>“Schedule Free AdamW”</strong> was the only submission in the self-tuning ruleset that beat the prize-qualification baseline, improving over it by providing an 8% faster neural network training process.</p>
+<p>Congratulations to the winners and all participants for their contributions to advancing neural network training algorithms!</p>
+<figure class="wp-block-table has-small-font-size"><table><tbody><tr><td><strong>Score</strong></td><td><strong>Submission</strong></td><td><strong>Submitters</strong></td><td><strong>Institutions</strong></td><td><strong>Framework</strong></td></tr><tr><td>0.78</td><td>Shampoo Submission</td><td>Hao-Jun Shi, Tsung-Hsien Lee, Anna Cai, Shintaro Iwasaki, Wenyin Fu, Yuchen Hao, Mike Rabbat</td><td>Meta Platforms</td><td>PyTorch</td></tr><tr><td>0.71</td><td>Schedule Free AdamW</td><td>Aaron Defazio, Alice Yang, Konstantin Mishchenko</td><td>Meta AI, Samsung AI</td><td>PyTorch</td></tr><tr><td>0.64</td><td>Generalized Adam</td><td>George Dahl, Sourabh Medapati, Zack Nado, Rohan Anil, Shankar Krishnan, Naman Agarwal, Priya Kasimbeg, Vlad Feinberg</td><td>Google DeepMind</td><td>JAX</td></tr><tr><td>0.63</td><td>Cyclic LR</td><td>Niccolò Ajroldi, Antonio Orvieto, Jonas Geiping</td><td>MPI-IS, ELLIS Tübingen</td><td>PyTorch</td></tr><tr><td>0.59</td><td>NadamP</td><td>George Dahl, Sourabh Medapati, Zack Nado, Rohan Anil, Shankar Krishnan, Naman Agarwal, Priya Kasimbeg, Vlad Feinberg</td><td>Google DeepMind</td><td>JAX</td></tr><tr><td>0.57</td><td>Prize Qualification Baseline</td><td></td><td></td><td></td></tr><tr><td>0.49</td><td>Amos</td><td>Ran Tian</td><td>Google DeepMind</td><td>JAX</td></tr><tr><td>0.47</td><td>Caspr Adaptive</td><td>Sai Surya Duvvuri, Inderjit Dhillon, Cho-Jui Hsieh</td><td>UT Austin, Google, UCLA</td><td>JAX</td></tr><tr><td>0.37</td><td>Lawa Queue</td><td>Niccolò Ajroldi, Antonio Orvieto, Jonas Geiping</td><td>MPI-IS, ELLIS Tübingen</td><td>PyTorch</td></tr><tr><td>0.34</td><td>Lawa EMA</td><td>Niccolò Ajroldi, Antonio Orvieto, Jonas Geiping</td><td>MMPI-IS, ELLIS Tübingen</td><td>PyTorch</td></tr><tr><td>0.00</td><td>Schedule Free Prodigy</td><td>Aaron Defazio, Alice Yang, Konstantin Mishchenko</td><td>Meta AI, Samsung AI</td><td>PyTorch</td></tr></tbody></table><figcaption class="wp-element-caption"><strong><em>Table 1: The external tuning leaderboard. </em></strong><em>All submissions to the external tuning ruleset, ranked by their benchmark score (first column). Benchmark scores are rounded to two significant digits, with higher scores indicating faster training. Note, the benchmark scores cannot be compared between the two rulesets.</em></figcaption></figure>
+<figure class="wp-block-table has-small-font-size"><table><tbody><tr><td><strong>Score</strong></td><td><strong>Submission</strong></td><td><strong>Submitters</strong></td><td><strong>Institutions</strong></td><td><strong>Framework</strong></td></tr><tr><td>0.85</td><td>Schedule Free AdamW</td><td>Aaron Defazio, Alice Yang, Konstantin Mishchenko</td><td>Meta AI, Samsung AI</td><td>PyTorch</td></tr><tr><td>0.82</td><td>Prize Qualification Baseline</td><td></td><td></td><td></td></tr><tr><td>0.33</td><td>NadamW Sequential</td><td>George Dahl, Sourabh Medapati, Zack Nado, Rohan Anil, Shankar Krishnan, Naman Agarwal, Priya Kasimbeg, Vlad Feinberg</td><td>Google DeepMind</td><td>JAX</td></tr><tr><td>0.14</td><td>sinv6_75</td><td>Abhinav Moudgil</td><td>Mila, Concordia University</td><td>JAX</td></tr><tr><td>0.09</td><td>sinv6</td><td>Abhinav Moudgil</td><td>Mila, Concordia University</td><td>JAX</td></tr><tr><td>0.00</td><td>AdamG</td><td>Yijiang Pang</td><td>Michigan State University</td><td>PyTorch</td></tr></tbody></table><figcaption class="wp-element-caption"><strong><em>Table 2: The self-tuning leaderboard. </em></strong><em>All submissions to the self-tuning ruleset, ranked by their benchmark score (first column). Benchmark scores are rounded to two significant digits, with higher scores indicating faster training. Note, the benchmark scores cannot be compared between the two rulesets.</em></figcaption></figure>
+<p></p>
+<p>To receive a cash prize, the competition <a href="https://github.com/mlcommons/algorithmic-efficiency/blob/main/COMPETITION_RULES.md#prize-conditions">rules require</a> that at least one other submission outperforms the prize qualification baseline for the relevant ruleset, AND that none of the authors of this competing submission share an affiliation with either of the two MLCommons Algorithms working group chairs. This condition was met for the external tuning ruleset, and thus a cash prize of $25,000 will be awarded by MLCommons for the first place submission. Despite the outstanding performance of the first place submissions in the self-tuning ruleset, the prize requirement was not met, since several competing submissions involved overlapping affiliations with the working group chairs, and the prize qualification baselines were quite difficult to beat. The working group’s goal in designing the <em>AlgoPerf: Training Algorithms</em> benchmark competition was to, first and foremost, make sure that any submission that performed well under our rules had to achieve something truly impressive, and we are delighted that the first place submissions in both rulesets managed to produce such exceptional results.</p>
+<p>To view the full results of the AlgoPerf: Training Algorithms competition, including the workload-specific performances of each submission, please visit the <a href="/benchmarks/algorithms/"><strong>AlgoPerf results page</strong></a>. We plan to release a paper with a more in-depth discussion of the results after we are done analyzing them in detail.</p>
+<h4 class="wp-block-heading"><strong>The next steps for AlgoPerf</strong></h4>
+<p>The first iteration of <em>AlgoPerf: Training Algorithms </em>demonstrated that neural network training can be accelerated significantly by improving the underlying training algorithms. This iteration was only the first step in driving innovation in machine learning algorithms. Now that we can reliably measure progress in training algorithms, we anticipate rapid progress in this field, both in terms of new research and better methods. The working group is already hard at work planning for the future of the benchmark. If you are interested in shaping this future, developing and scoring any particular submissions, or collaborating on research that builds on top of our benchmark, please consider joining the working group. </p>
+<h4 class="wp-block-heading"><strong>Acknowledgments</strong></h4>
+<p>We extend our sincere thanks to Google for their generous support in providing computational resources to score and evaluate all submissions across the workloads. Our gratitude also goes to the entire MLCommons organization for supporting the Algorithms working group and funding the $50,000 prize pool. Special thanks are due to the members of the Algorithms Working Group who developed, implemented, and managed the benchmark competition. We particularly want to thank Priya Kasimbeg, the Engineering Lead of the working group, who led the scoring process.</p>
+<h4 class="wp-block-heading"><strong>About MLCommons and the Algorithms Working Group</strong></h4>
+<p>MLCommons is the world leader in building benchmarks for AI. It is an open engineering consortium with a mission to make AI better for everyone through benchmarks and data.</p>
+<p>The <em>AlgoPerf: Training Algorithms</em> benchmark was developed by the MLCommons Algorithms Working Group. Researchers from a variety of academic institutions and industry labs serve on the working group. The group’s mission is to create a set of rigorous and relevant benchmarks to measure neural network training speedups due to algorithmic improvements. For additional information on the Algorithms Working Group, and details on how to become a member or contribute to the benchmarks, please visit the <a href="/en/groups/research-algorithms/"><strong>working group website</strong></a> or reach out to <a href="mailto:algorithms-chairs@mlcommons.org">algorithms-chairs@mlcommons.org</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/algorithms/">Algorithms</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Announcing+the+results+of+the+inaugural+AlgoPerf%3A+Training+Algorithms+benchmark+competition&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fmlc-algoperf-benchmark-competition%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fmlc-algoperf-benchmark-competition%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fmlc-algoperf-benchmark-competition%2F&amp;title=Announcing+the+results+of+the+inaugural+AlgoPerf%3A+Training+Algorithms+benchmark+competition" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Announcing+the+results+of+the+inaugural+AlgoPerf%3A+Training+Algorithms+benchmark+competition&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F08%2Fmlc-algoperf-benchmark-competition%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/algorithms/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

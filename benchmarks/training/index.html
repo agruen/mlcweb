@@ -1,0 +1,214 @@
+---
+layout: benchmark
+title: "MLCommons MLPerf Training Benchmark"
+description: "The MLPerf Benchmark Suites measures how fast machine learning systems can train models to a target quality metric using v2.0 results."
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-104 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-10-15T18:59:57+00:00
+modified: 2026-04-02T22:53:41+00:00
+canonical_path: "/benchmarks/training/"
+---
+
+<section class="block-hero-benchmark wp-elements-481da26d5218b63d47189e77a4a1facc wp-block-acf-benchmarkhero has-text-color has-white-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_6c6d653c7d28616f50885f5c54b54106">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>MLPerf Training</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>The MLPerf Training benchmark suite measures how fast systems can train models to a target quality metric. Current and previous results can be reviewed through the results dashboard below. </p>
+<p>The <a href="https://arxiv.org/pdf/1910.01500.pdf" rel="noreferrer noopener" target="_blank">MLPerf Training benchmark paper</a> provides a detailed description of the motivation and guiding principles behind the MLPerf Training benchmark suite. </p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/benchmarks/training/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Results</h2>
+<p class="is-style-medium-width">MLCommons results are shown in an interactive table to enable you to explore the results. You can apply filters to see just the information you want and click across the top tabs to view the results visually. To see all result details, expand the columns by clicking on the “+” icon, which appears when you hover over “System Name” and subsequent columns.</p>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_75f16eb300dfb28c43b237f879dd2075">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/MLCommons-Training_16993769118290/MLCommons-Training?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=0" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+</div>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_ce06bd2bb1b78e96fdc48820e68a1b46">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>Published results are sometimes modified or invalidated for various reasons. The change log contains information about changes made to any results after their initial publication. </em><a href="/results-change-log/">View Change Log</a></p>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="benchmarks" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Benchmarks</h2>
+<p class="is-style-medium-width">Each benchmark is defined by a Dataset and Quality Target. The following table summarizes the benchmarks in this version of the suite. The rules remain the official source of truth. </p>
+<figure class="wp-block-flexible-table-block-table is-scroll-on-mobile"><table class="has-theme-primary-background-color has-background has-fixed-layout"><thead><tr><th>Area</th><th>Benchmark</th><th>Dataset</th><th>Quality Target</th><th>Reference Implementation Model</th><th>Latest Version Available</th></tr></thead><tbody><tr><td>Language</td><td>LLM</td><td>C4</td><td>3.6 log perplexity</td><td>DeepSeek v3</td><td>v6.0</td></tr><tr><td>Language</td><td>LLM</td><td>C4</td><td>3.34 log perplexity</td><td>GPT-OSS 20B</td><td>v6.0</td></tr><tr><td>Language</td><td>LLM</td><td>C4</td><td>3.3 log perplexity</td><td><br/>Llama3.1 8b</td><td>v6.0</td></tr><tr><td>Language</td><td>LLM</td><td>C4</td><td>5.6 log perplexity</td><td><br/>Llama3.1 405b</td><td>v6.0</td></tr><tr><td>Language</td><td>LLM finetuning</td><td>SCROLLS GovReport</td><td>0.925 cross entropy loss</td><td>Llama 2 70B</td><td>v6.0</td></tr><tr><td>Commerce</td><td>Recommendation</td><td>Criteo 4TB multi-hot</td><td>0.8032 AUC</td><td>DLRM-dcnv2</td><td>v6.0</td></tr><tr><td>Marketing, Art, Gaming</td><td>Image Generation</td><td>cc12m</td><td>0.586 validation loss averaged over fixed timestops</td><td>FLUX.1</td><td>v6.0</td></tr><tr><td>Vision</td><td>Object detection (light weight)</td><td>Open Images</td><td>34.0% mAP</td><td>RetinaNet</td><td>v5.1</td></tr><tr><td>Language</td><td>NLP</td><td>C4</td><td>TBD</td><td>Llama3.1 8b</td><td>v5.1</td></tr><tr><td>Language</td><td>LLM</td><td>C4</td><td>5.6 log perplexity</td><td>Llama3.1 405b</td><td>v5.1</td></tr><tr><td>Language</td><td>LLM finetuning</td><td>SCROLLS GovReport</td><td>0.925 cross entropy loss</td><td>Llama 2 70B</td><td>v5.1</td></tr><tr><td>Commerce</td><td>Recommendation</td><td>Criteo 4TB multi-hot</td><td>0.8032 AUC</td><td>DLRM-dcnv2</td><td>v5.1</td></tr><tr><td>Marketing, Art, Gaming</td><td>Image Generation</td><td>cc12m</td><td>TBD</td><td>FLUX.1</td><td>v5.1</td></tr><tr><td>Graph neural network</td><td>Graph neural network (GNN)*</td><td>IGBH-Full</td><td>72% classification accuracy</td><td>R-GAT</td><td>v5.1</td></tr><tr><td>Language</td><td>NLP</td><td>Wikipedia 2020/01/01</td><td>0.72 Mask-LM accuracy</td><td>BERT-large</td><td>v5.0</td></tr><tr><td>Marketing, Art, Gaming</td><td>Image Generation</td><td>LAION-400M-filtered</td><td>FID&lt;=90 and CLIP&gt;=0.15</td><td>Stable Diffusionv2</td><td>v5.0</td></tr><tr><td>Language</td><td>LLM</td><td>C4</td><td>2.69 log perplexity</td><td>GPT3</td><td>v4.1</td></tr><tr><td>Vision</td><td>Image classification</td><td>ImageNet</td><td>75.90% classification</td><td>resnet-50</td><td>v4.1</td></tr><tr><td>Vision</td><td>Image segmentation (medical)</td><td>KiTS19</td><td>0.908 Mean DICE score</td><td>3D U-Net</td><td>v4.0</td></tr><tr><td>Vision</td><td>Object detection (heavy weight)</td><td>COCO</td><td>0.377 Box min AP and 0.339 Mask min AP</td><td>Mask R-CNN</td><td>v3.1</td></tr><tr><td>Language</td><td>Speech recognition</td><td>LibriSpeech</td><td>0.058 Word Error Rate</td><td>RNN-T</td><td>v3.1</td></tr><tr><td style="background-color:#ffffff">Commerce</td><td style="background-color:#ffffff">Recommendation</td><td style="background-color:#ffffff">1TB Click Logs</td><td style="background-color:#ffffff">0.8025 AUC</td><td style="background-color:#ffffff">DLRM</td><td style="background-color:#ffffff">v2.1</td></tr><tr><td>Research</td><td>Reinforcement learning</td><td>Go</td><td>50% win rate vs. checkpoint</td><td>Mini Go (based on Alpha Go paper)</td><td>v2.1</td></tr><tr><td>Vision</td><td>Object detection (light weight)</td><td>COCO</td><td>23.0% mAP</td><td>SSD</td><td>v1.1</td></tr><tr><td>Language</td><td>Translation (recurrent)</td><td>WMT English-German</td><td>24.0 Sacre BLEU</td><td>NMT</td><td>v0.7</td></tr><tr><td>Language</td><td>Translation (non-recurrent)</td><td>WMT English-German</td><td>25.00 BLEU</td><td>Transformer</td><td>v0.7</td></tr></tbody></table></figure>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="metrics" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Scenarios &amp; Metrics</h2>
+<p class="is-style-medium-width">Each benchmark measures the wall clock time required to train a model on the specified dataset to achieve the specified quality target.</p>
+<p>To account for the substantial variance in ML training times, final results are obtained by measuring the benchmark a benchmark-specific number of times, discarding the lowest and highest results, and averaging the remaining results. Even the multiple result average is not sufficient to eliminate all variance. Imaging benchmark results are very roughly +/- 2.5% and other benchmarks are very roughly +/- 5%.</p>
+<p>For non-HPC training, results that converged in fewer epochs than the reference implementation run with the same hyperparameters were normalized to the expected number of epochs.<br/></p>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Divisions</h4>
+<p>MLPerf aims to encourage innovation in software as well as hardware by allowing submitters to reimplement the reference implementations. There are two Divisions that allow different levels of flexibility during reimplementation:</p>
+<ul class="wp-block-list">
+<li><strong>The Closed division</strong> is intended to compare hardware platforms or software frameworks “apples-to-apples” and requires using the same model as the reference implementation.</li>
+<li><strong>The Open division</strong> is intended to foster innovation and allows using a different model or retraining. </li>
+</ul>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Availability</h4>
+<p>MLPerf divides benchmark results into Categories based on availability. </p>
+<ul class="wp-block-list">
+<li>Available systems contain only components that are available for purchase or for rent in the cloud. </li>
+<li>Preview systems must be submittable as Available in the next submission round.</li>
+<li>Research, Development, or Internal (RDI) contain experimental, in development, or internal-use hardware or software.<br/></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="submission-information">
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Submission Information</h2>
+<p class="is-style-medium is-style-medium-width">Each row in the results table is a set of results produced by a single submitter  using the same software stack and hardware platform. Each Closed division row contains the following information:</p>
+<div class="block-icon-list alignnone wp-block-acf-iconlist" id="block-icon-list-block_c8498ef2ef6fb592ce4de3d7f4c7dccb" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<ul class="icon-list">
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 14.252V16.3414C13.3744 16.1203 12.7013 16 12 16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14C12.6906 14 13.3608 14.0875 14 14.252ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18.5858 17L16.7574 15.1716L18.1716 13.7574L22.4142 18L18.1716 22.2426L16.7574 20.8284L18.5858 19H15V17H18.5858Z"></path></svg> </figure>
+<div>
+<h5>Submitter</h5>
+<p>The organization that submitted the results.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 16H20V5H4V16ZM13 18V20H17V22H7V20H11V18H2.9918C2.44405 18 2 17.5511 2 16.9925V4.00748C2 3.45107 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44892 22 4.00748V16.9925C22 17.5489 21.5447 18 21.0082 18H13Z"></path></svg> </figure>
+<div>
+<h5>Software</h5>
+<p>The ML framework and primary ML hardware library used.
+</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 11H19V5H5V11ZM21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4ZM19 13H5V19H19V13ZM7 15H10V17H7V15ZM7 7H10V9H7V7Z"></path></svg> </figure>
+<div>
+<h5>System</h5>
+<p>General system description.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H7V21H3V12ZM17 8H21V21H17V8ZM10 2H14V21H10V2Z"></path></svg> </figure>
+<div>
+<h5>Benchmark Results</h5>
+<p>Results for each benchmark as described above.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.50772 2.87597C4.57028 2.37554 4.99568 2 5.5 2H18.5C19.0043 2 19.4297 2.37554 19.4923 2.87597L20.9923 14.876C20.9974 14.9171 21 14.9585 21 15V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V15C3 14.9585 3.00258 14.9171 3.00772 14.876L4.50772 2.87597ZM6.38278 4L5.13278 14H18.8672L17.6172 4H6.38278ZM19 16H5V20H19V16ZM15 17H17V19H15V17ZM13 17H11V19H13V17Z"></path></svg> </figure>
+<div>
+<h5>Processor and Count</h5>
+<p>The type and number of CPUs used, if CPUs perform the majority of ML compute.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22ZM19 20V4H5V20H19ZM7 6H11V10H7V6ZM7 12H17V14H7V12ZM7 16H17V18H7V16ZM13 7H17V9H13V7Z"></path></svg> </figure>
+<div>
+<h5>Details</h5>
+<p>Link to metadata for submission.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V3C3 2.44772 3.44772 2 4 2ZM5 4V20H19V4H5ZM7 6H17V10H7V6ZM7 12H9V14H7V12ZM7 16H9V18H7V16ZM11 12H13V14H11V12ZM11 16H13V18H11V16ZM15 12H17V18H15V12Z"></path></svg> </figure>
+<div>
+<h5>Accelerator and Count</h5>
+<p>The type and number of accelerators used, if accelerators perform the majority of ML compute.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23 12L15.9289 19.0711L14.5147 17.6569L20.1716 12L14.5147 6.34317L15.9289 4.92896L23 12ZM3.82843 12L9.48528 17.6569L8.07107 19.0711L1 12L8.07107 4.92896L9.48528 6.34317L3.82843 12Z"></path></svg> </figure>
+<div>
+<h5>Code</h5>
+<p>Link to code for submission.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-89339586 wp-block-columns-is-layout-flex" style="margin-top:var(--wp--preset--spacing--3)">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Open Divisions</h5>
+<p>You may add the following rows:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>Model Used</strong><br/>The model used to produce the results, which may or may not match the Closed Division requirement.</p>
+<p><strong>Notes</strong><br/>Arbitrary notes from submitter.</p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Power Measurements</h5>
+<p>Each row will add columns for each benchmark containing the following:</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>System Power</strong><br/>for Server and Offline scenarios, or…</p>
+<p><strong>Energy Per Stream<br/></strong>for Single stream and Multiple stream scenarios</p>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/training_policies/blob/master/training_rules.adoc" rel="noreferrer noopener" target="_blank">Rules</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/training" rel="noreferrer noopener" target="_blank">Reference Implementations</a></div>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-tile"><a class="wp-block-button__link wp-element-button" href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">Results Usage Guidelines*</a></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="wp-block-spacer" style="height:48px"></div>
+</div>
+</div>
+

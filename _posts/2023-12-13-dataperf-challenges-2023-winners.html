@@ -1,0 +1,256 @@
+---
+layout: post
+permalink: "/2023/12/dataperf-challenges-2023-winners/"
+title: "Announcing the DataPerf Challenges 2023 Winners"
+description: "MLCommons DataPerf Challenges winners announcement"
+image: "/wp-content/uploads/2024/10/DataPerf_Challenge.jpg"
+image_width: 1442
+image_height: 736
+body_class: "wp-singular post-template-default single single-post postid-286 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-02-25T16:41:18+00:00
+canonical_path: "/2023/12/dataperf-challenges-2023-winners/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Announcing the DataPerf Challenges 2023 Winners</h1>
+<div class="insight__excerpt"><p>Pushing the boundaries of data-centric AI</p>
+</div>
+<span class="insight__date">December 13, 2023</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="736" sizes="(max-width: 1442px) 100vw, 1442px" src="/wp-content/uploads/2024/10/DataPerf_Challenge.jpg" srcset="/wp-content/uploads/2024/10/DataPerf_Challenge.jpg 1442w, /wp-content/uploads/2024/10/DataPerf_Challenge-300x153.jpg 300w, /wp-content/uploads/2024/10/DataPerf_Challenge-1024x523.jpg 1024w, /wp-content/uploads/2024/10/DataPerf_Challenge-768x392.jpg 768w" width="1442"/> </figure>
+</header>
+<div class="post-content">
+<p></p>
+<p>The MLCommons® DataPerf working group is excited to announce the winners of the inaugural <a href="https://dynabench.org/dataperf">DataPerf 2023 challenges</a>, which centered around pushing the boundaries of data-centric AI and addressing the crucial ‘data bottleneck’ faced by the machine learning (ML) community.</p>
+<p>In the challenges, participants were asked to approach ML from a novel perspective: by evolving training and test data alongside models to overcome data bottlenecks. The results were inspiring. Without further ado, here are the winners of the DataPerf 2023 challenges:</p>
+<h4 class="wp-block-heading"><strong>Quality of Training Data</strong></h4>
+<p>The first two challenges targeted the quality of training data in the Vision and Speech domains. The winners successfully designed selection strategies to determine the best training sets from large candidate pools of weakly labeled images and automatically extracted spoken word clips.</p>
+<h4 class="wp-block-heading"><strong>Quality of Training Data: Vision Domain </strong></h4>
+<p>In the Vision domain, <a href="https://www.linkedin.com/in/paolo-climaco-5b02871b7/">Paolo Climaco</a>, PhD candidate at the  Institute of Numerical Simulation, University of Bonn,  triumphed by presenting a robust and efficient method for training data selection. He proposed an approach based on the technique of farthest point sampling where he selected negative examples for each label by sampling the feature space via iteratively searching to maximize the l2 distance. The best core set is then selected under nested cross-validation. Paolo’s best performing model scored a mean-F1 of 81.00 across the ‘cupcake’, ‘hawk’ and ‘sushi’ classes.</p>
+<p>Second place was awarded to <a href="https://www.linkedin.com/in/danilo-brajovic-626438163/">Danilo Brajovic</a>, Research Associate at Fraunhofer IPA, for his pseudo label generation technique. In this technique, he trained multiple neural networks and classical machine learning models on a subset of data to classify remaining points to the positive and negative image pools. The best-performing model is then selected for core-set proposal under multiple sampling experiments, achieving a best mean-F1 score of 78.98.</p>
+<p>Third place was awarded to <a href="https://www.linkedin.com/in/stephen-mussmann-5516b480/">Steve Mussmann</a>, Computer Science Postdoc at University of Washington, who used modified uncertainty sampling to score a mean-F1 of 78.06 on the leaderboard. He trained a binary classifier on noisy labels from OpenImages and used this classifier to assign positive and negative image pools, with the core-set randomly sampled from both pools. </p>
+<p>We would also like to highlight <a href="https://www.linkedin.com/in/margaret-warrenis/">Margaret Warren</a> from <a href="https://www.ihmc.us/">Institute for Human and Machine Cognition</a> for her submission using innovative techniques of human-centered axiomatic data selection.</p>
+<h4 class="wp-block-heading"><strong>Quality of Training Data: Speech Domain</strong></h4>
+<p>The Speech domain was won by the <a href="https://cleanlab.ai/">Cleanlab</a> team, led by <a href="https://www.linkedin.com/in/jonasmueller/">Jonas Mueller</a>, Chief Scientist, who showcased a data-driven approach using out-of-sample predicted probabilities for training set selection on spoken words in multiple languages. The Cleanlab solution achieved a macro F1 of 46.76 across English, Portuguese, and Indonesian, versus a crossfold validation baseline score of 42.23, showcasing a data-driven approach using out-of-sample predicted probabilities for training set selection on spoken words. </p>
+<h4 class="wp-block-heading"><strong>Training Data Cleaning</strong></h4>
+<p>The third challenge centered on data cleaning within the Vision domain. Participants were tasked with devising data cleaning strategies to select samples from noisy training sets that would benefit from re-labeling. Team <a href="https://akridata.ai/">Akridata</a>, led by <a href="https://www.linkedin.com/in/sudhir-suman/">Sudhir Kumar Suman</a>, took first place with an ingenious, adaptive cleaning algorithm. Impressively, by addressing only 11.58% of the samples, Akridata achieved an accuracy that was 95% of what a model trained on a purely clean dataset could achieve. The team’s approach was characterized by a thorough analysis of the dataset to identify any significant imbalance, followed by a comprehensive and meticulous identification of misclassified samples. They delved deep into understanding the inherent limitations of the model, which helped in making more efficient corrections. They also embraced a boost-like iterative methodology, which progressively honed the model’s performance with each cycle. Notably, they adopted a weighted approach to combine Shapley value into the scoring system to better represent the importance of each data sample. Their effort echoed efforts from other participants (namely Shaopeng Wei from ETH Zurich &amp; SWUFE China), but differed from the more generic calculation of importance valuation.</p>
+<h4 class="wp-block-heading"><strong>Training Dataset Acquisition</strong></h4>
+<p>Data marketplaces are increasingly crucial in a world driven by data. The dataset acquisition challenge focused on studying a critical problem in making data marketplaces work. This challenge required participants to devise a data acquisition strategy to select the best training set from multiple data-sellers based on limited exchanged information. There was a close tie between the submissions of Hanrui Lyu and Yifan Sun, PhD students from Columbia University, advised by Prof. Yongchan Kwon, and <a href="https://www.linkedin.com/in/fykang/">Feiyang Kang</a>, a PhD student from Virginia Tech, advised by Prof. Ruoxi Jia. Both approaches achieved high accuracy. Team Columbia’s approach, which led to an accuracy of 76.45% (7.92% better than the baseline), was based on a brute force search to find one seller to allocate all the budget. This approach leveraged multiple submissions into DynaBench, which was not forbidden by our rules, although it is not a practical approach. Feiyang’s approach using a customized distribution matching approach with dimension reduction achieved an accuracy of 76.17% . Because of the close match between the submissions, both were declared co-winners.</p>
+<h4 class="wp-block-heading"><strong>DataPerf and the Future</strong></h4>
+<p>We are immensely proud of the work done by all the participants in these challenges. These challenges represent a pivotal moment in data-centric AI research, highlighting the crucial role data plays in ML’s evolution and how we can continue to improve it.</p>
+<p>Congratulations to all the winners and thank you to all participants. Your efforts and solutions have provided a significant leap forward in our understanding and tackling of data bottlenecks.</p>
+<p>If you’re interested in getting involved in more challenges, the <a href="/en/groups/dataperf/">MLCommons DataPerf working group</a> is currently accepting submissions in the <a href="https://dynabench.org/tasks/adversarial-nibbler/create">Adversarial Nibbler Challenge</a>, a challenge where users interact with an image generation model to identify “safe” prompts that lead to “unsafe” image generations. Adversarial Nibbler has a dedicated challenge track for the <a href="https://sites.google.com/view/art-of-safety/home">ART of Safety Workshop</a> (AACL), and challenge participants are encouraged to write up their findings as red-teaming papers for the workshop. In addition, Adversarial Nibbler is intended as a continuous challenge with multiple rounds, so follow and stay tuned on the <a href="https://twitter.com/NibblerDataperf">Nibbler Twitter account</a> for future rounds of the challenge. </p>
+<p>For those inspired by the work done here, we will shortly announce the DataPerf 2024 challenges; details coming soon. Please visit the <a href="http://www.dataperf.org">DataPerf website</a> to learn more about the challenges, join the upcoming challenges, or contribute to the design of new data-centric tasks. <a href="/en/groups/dataperf/">Join the MLCommons DataPerf working group</a> to stay abreast of the exciting developments in the data-centric ML community. We presented <a href="https://arxiv.org/abs/2207.10062">DataPerf results at NeurIPS 2023</a> in New Orleans in December 2023. </p>
+<h4 class="wp-block-heading"><strong>Appendix: DataPerf Resources</strong></h4>
+<ul class="wp-block-list">
+<li>Challenge Creators
+<ul class="wp-block-list">
+<li>Speech Selection
+<ul class="wp-block-list">
+<li><a href="https://markmaz.com/">Mark Mazumder</a> and <a href="http://colbybanbury.com/">Colby Banbury</a>, from Harvard, developed and organized the speech selection challenge.</li>
+</ul>
+</li>
+<li>Vision Selection
+<ul class="wp-block-list">
+<li><a href="https://www.linkedin.com/in/williamgaviria/">William Gaviria Rojas</a> and <a href="https://www.linkedin.com/in/codyaustun/">Cody Coleman</a> from <a href="https://coactive.ai/">Coactive AI</a> developed and organized the vision training set selection challenge with help from <a href="https://www.linkedin.com/in/sudnya/">Sudnya Diamos</a> and <a href="https://www.linkedin.com/in/mehulsmritiraje/">Mehul Smriti Raje</a>.</li>
+</ul>
+</li>
+<li>Training Data Cleaning
+<ul class="wp-block-list">
+<li><a href="https://about.yao.sh/about/">Xiaozhe Yao</a> and <a href="https://zhangce.github.io/">Ce Zhang</a> from ETH Zurich developed and organized the training data cleaning challenge.</li>
+</ul>
+</li>
+<li>Training Dataset Acquisition
+<ul class="wp-block-list">
+<li>Lingjiao Chen, Stanford University, and <a href="https://www.linkedin.com/in/bilge-acun/">Bilge Acun</a>, <a href="https://www.linkedin.com/in/newsha-ardalani-06898529/">Newsha Ardalani</a>, and <a href="https://www.linkedin.com/in/carole-jean-wu-40b3a94/">Carole-Jean Wu</a> all from Meta AI organized the training dataset acquisition challenge. </li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Challenge Submissions
+<ul class="wp-block-list">
+<li>Vision Selection
+<ul class="wp-block-list">
+<li><a href="https://github.com/PaClimaco/Submissions-Dataperf-Vision-Challenge">GitHub repository</a> of the winning submission. It includes code to run the algorithm, slides presenting the developed method and a challenge report explaining the proposed approach.</li>
+</ul>
+</li>
+<li>Speech Selection
+<ul class="wp-block-list">
+<li><a href="https://github.com/harvard-edge/dataperf-speech-example/blob/main/selection/implementations/cleanlab_selection.py">Github link</a> to the Cleanlabs solution</li>
+<li><a href="https://dynabench.org/tasks/speech-selection">Leaderboard</a></li>
+</ul>
+</li>
+<li>Adversarial Nibbler
+<ul class="wp-block-list">
+<li>Releases planned by the end of the year for (i) dataset, (ii) paper for dataset description / challenge results</li>
+</ul>
+</li>
+<li>Vision Cleaning
+<ul class="wp-block-list">
+<li>Akridata wins the competition, but not with open source solution.</li>
+<li>Leaderboard: https://dynabench.org/tasks/vision-debugging</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 class="wp-block-heading">Acknowledgements</h4>
+<p>The DataPerf benchmarks were created over the last year by engineers and scientists from: Coactive AI, Eidgenössische Technische Hochschule (ETH) Zurich, Google, Harvard University, Meta, ML Commons, Stanford University. In addition, this would not have been possible without the support of DataPerf working group members from Carnegie Mellon University, Mod Op, Factored, Hugging Face, Institute for Human and Machine Cognition, Landing.ai, San Diego Supercomputing Center, Thomson Reuters Lab, and TU Eindhoven.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/datasets/">Datasets</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Announcing+the+DataPerf+Challenges+2023+Winners&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2023%2F12%2Fdataperf-challenges-2023-winners%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2023%2F12%2Fdataperf-challenges-2023-winners%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2023%2F12%2Fdataperf-challenges-2023-winners%2F&amp;title=Announcing+the+DataPerf+Challenges+2023+Winners" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Announcing+the+DataPerf+Challenges+2023+Winners&amp;url=https%3A%2F%2Fmlcommons.org%2F2023%2F12%2Fdataperf-challenges-2023-winners%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/datasets/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

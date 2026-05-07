@@ -1,0 +1,273 @@
+---
+layout: post
+permalink: "/2026/02/dlrmv3-inference-meta/"
+title: "DLRMv3: Generative recommendation benchmark in MLPerf Inference"
+description: "MLCommons debuts DLRMv3, the first sequential recommendation benchmark in MLPerf Inference v6.0. 20X larger, 6500X more compute. Submit by Feb 13"
+body_class: "wp-singular post-template-default single single-post postid-3663 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+canonical_path: "/2026/02/dlrmv3-inference-meta/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">DLRMv3: Generative recommendation benchmark in MLPerf Inference</h1>
+<div class="insight__excerpt"><p>HSTU-Based Architecture Brings Production-Scale Sequential Recommendations to MLPerf</p>
+</div>
+<span class="insight__date">February 10, 2026</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/DLRMv3-Sequential-Recommendation-Benchmark-400-x-300-px-2.svg"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading">Introduction</h3>
+<p>Scaling compute, guided by neural scaling laws, has dramatically reduced the need for manual feature engineering in natural language processing (NLP) and computer vision by using large-scale attention-based transformer models to automatically learn rich representations from data [1][2]. A similar trend is transforming deep learning-based recommendation systems, which have traditionally relied on architectures built from multi-layer perceptrons (MLPs), graph neural networks (GNNs), and embedding tables [3][4][5]. Recently, large sequential and generative models have been successfully deployed in online content recommendation platforms, delivering substantial improvements in model quality [5][7][8][9][10][11][12][13]. Given the global scale and importance of recommendation systems [6], incorporating such large-scale sequential recommendation models into the MLPerf Inference benchmark suite helps support ongoing infrastructure development.</p>
+<p>We introduce DLRMv3, the first sequential recommendation inference benchmark in MLPerf’s DLRM family. DLRMv3 is built around an HSTU-based [5] architecture for ranking, capturing the dominant compute patterns of modern recommendation workloads: long input sequences, attention-heavy computation, and large embedding tables. Compared to the existing DLRM benchmark (DLRMv2 [14]), DLRMv3 increases the model size by 20X from 50GB to 1TB and raises the per-candidate compute by 6500X from 40M FLOP to 260 GFLOP over a span of just three years, aligning the MLPerf Inference suite with contemporary production-scale recommendation workloads, highlighting the increasing demand for compute. This higher compute regime is motivated by reported HSTU scaling behavior where higher model compute yields improved recommendation quality in production, enabling realistic resource burden–accuracy trade-off evaluation.</p>
+<h3 class="wp-block-heading">Task selection</h3>
+<p>Modern recommendation systems are typically deployed as multi-stage pipelines that separate candidate retrieval from ranking and, in some cases, additional refinement stages such as re-ranking or business-logic post-processing [15][16]. In a common design, a retrieval model first selects a small subset of relevant items from a very large corpus, optimizing for high recall, coverage, and strict latency and memory constraints at scale [15][7]. A downstream ranking model then scores these candidates using richer features and a more expressive architecture, optimizing for fine-grained user engagement metrics (e.g., click-through rate (CTR), watch time, satisfaction) under somewhat looser but still production-critical latency and throughput constraints [15][16][18]. This separation of stages is now standard in large-scale industrial systems, including those used for web, video, and social content recommendation.</p>
+<p>DLRMv3 focuses on the ranking stage of this pipeline. Ranking models typically dominate the overall ML compute budget in production recommendation systems and are a focus of innovation in model architecture (e.g., attention-based sequential models and larger embedding tables), making them especially relevant for hardware and systems benchmarking. Focusing on ranking also maintains continuity with prior MLPerf DLRM benchmarks which target click-through-rate prediction.</p>
+<p>Formally, given a user’s interaction history (e.g., a sequence of previously viewed or engaged items) and a candidate item, the DLRMv3 model predicts the probability of a desired outcome such as a click, like, or watch. This probabilistic prediction task is directly aligned with earlier DLRM benchmarks, which also model CTR-style binary outcomes.</p>
+<h3 class="wp-block-heading">Model selection</h3>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-3690" decoding="async" fetchpriority="high" height="775" sizes="(max-width: 2223px) 100vw, 2223px" src="/wp-content/uploads/2026/02/dlrmv3canva.png" srcset="/wp-content/uploads/2026/02/dlrmv3canva.png 2223w, /wp-content/uploads/2026/02/dlrmv3canva-768x268.png 768w, /wp-content/uploads/2026/02/dlrmv3canva-1536x535.png 1536w, /wp-content/uploads/2026/02/dlrmv3canva-2048x714.png 2048w" width="2223"/></figure>
+<p class="has-text-align-center">Figure 1. Model Architecture of different DLRM models.</p>
+<p>We introduce an HSTU-based architecture as MLPerf’s third-generation deep learning recommendation benchmark (DLRMv3). In the DLRM lineage, DLRMv1 is built from MLPs and embedding tables with simple dot-product feature interaction, and DLRMv2 adds a deep-cross network component for richer explicit feature crossing. DLRMv3 introduces a new sequential feature transformation, interaction, and extraction component based on the hierarchical sequential transduction unit (HSTU) [5] while retaining a single, large embedding table and a top MLP for final prediction (Figure 1(c)).</p>
+<p>HSTU-style architectures have been shown in production systems to effectively model long user interaction histories and improve recommendation quality relative to traditional MLP/DCN-based models at comparable or higher compute resources. They also reflect a set of compute characteristics that increasingly dominate modern recommendation inference—long sequences, attention-heavy computation, and large embedding tables—making HSTU a representative and forward-looking choice for a system-level benchmark.</p>
+<p>In the table below, we compare model configurations among different generations of DLRM. The 260 GFLOP is computed as 2 * layers * (UIH_length * UIH_length * EmbDim / 2 + UIH_length * EmbDim * EmbDim * 4 + UIH_length * EmbDim * EmbDim * 3), which accounts for attention FLOP as well as the pre- and post-attention GEMMs. Note that this 260 GFLOP “per-candidate” number is an effective normalization: in a typical ranking request, the HSTU encoder processes the shared user-interaction-history (UIH) sequence once, and its output is reused when scoring a candidate set (2K candidates in DLRMv3), so the dominant UIH encoding computational cost is amortized across candidates rather than repeated 2K times. Moreover, because DLRMv3 uses a streaming time-series setup, deployments can reuse UIH-related KV states across consecutive timestamps for the same user, avoiding recomputation of the UIH encoding and reducing redundant dense compute by roughly 80–90% in steady state.</p>
+<figure class="wp-block-table"><table class="has-fixed-layout"><tbody><tr><td>Model/Input Configurations</td><td>DLRMv1</td><td>DLRMv2</td><td>DLRMv3</td></tr><tr><td>Dense Inputs</td><td>13 values</td><td>13 values</td><td>0 values</td></tr><tr><td>Sparse Inputs per candidate</td><td>26 features, 208 lookups</td><td>26 features, 214 lookups</td><td>1 main feature, ~7K lookups</td></tr><tr><td>Embedding Tables</td><td>26 tablesTotal hash size: 200MEmbDim: 128</td><td>26 tablesTotal hash size: 200MEmbDim: 128</td><td>1 main tableHash sizes: 1 billionEmbDim: 512</td></tr><tr><td>Feature Interaction</td><td>Dot interaction using no trainable parameters</td><td>3 layers of LowRank DCN</td><td>5 HSTU layers, with user interaction history sequence length ~7K</td></tr><tr><td>Embedding table size (float16 datatype)</td><td>~50GB</td><td>~50GB</td><td>1TB</td></tr><tr><td>FLOP per candidate</td><td>~5 MFLOP</td><td>~40 MFLOP</td><td>~260 GFLOP</td></tr></tbody></table></figure>
+<p>To better align DLRMv3 with MLPerf Inference benchmarking goals and practical constraints, we introduce two intentional deviations from the original HSTU paper setup. These changes are motivated by the need for hardware-friendly, widely implementable benchmarking that still captures the important compute patterns of sequential recommendation models.</p>
+<p><strong>Action embedding preprocessing</strong>: The original HSTU model uses contextual interleaving of action embeddings, where contextual features and user actions are interleaved in the input sequence. This arrangement provides richer context to the model to learn dependencies between user behavior and item features. However, interleaving doubles the effective sequence length, which in turn significantly increases the computational cost. In DLRMv3, we omit action interleaving in the baseline and instead use a simplified input sequence where action embeddings are directly combined with contextual embeddings without expanding the sequence length. We choose this design because 1) the synthetic benchmark dataset (detailed in the next section) is intended for performance measurement and does not contain a sufficiently rich set of action features to justify the added modeling complexity and doubled sequence length, and 2) the non-interleaved option provides a more balanced accuracy–efficiency tradeoff that is appropriate for a standardized inference benchmark.</p>
+<p><strong>Time/position encoding</strong>: The original HSTU model uses a relative positional bias in the attention mechanism, implemented as Mask(SiLU(QKT)+bias)V, which helps capture relative temporal relationships between tokens and can improve accuracy. DLRMv3 instead adopts absolute time/position encoding, where a position-dependent bias is added to the query, key, and value vectors, and attention is computed as Mask(SiLU(QKT))V. We use absolute bias because relative bias introduces kernel optimization challenges and can slow down attention computation on many processors, whereas absolute encodings are widely supported, easier to optimize, and yield more predictable performance. </p>
+<h3 class="wp-block-heading">Dataset selection</h3>
+<p>Unlike DLRMv1 and DLRMv2, DLRMv3 formulates recommendation as a sequential transduction task over long user interaction histories and a very large item set. To be representative of modern production workloads, a suitable benchmark dataset needs to satisfy several properties simultaneously: (1) reasonably long user-interaction histories per request (thousands of events), so that sequential models and attention layers are meaningfully exercised; (2) a very large item set, consistent with the single large embedding table used in DLRMv3 (hash size on the order of one billion); and (3) a streaming structure, where the items viewed by a given user and the user’s preferences evolve over time and inference requests can be replayed in timestamp order. To the best of our knowledge, no existing public recommendation dataset provides all of these characteristics at the required scale.</p>
+<p>For this reason, DLRMv3 uses a synthetic dataset specifically designed to match the model and system characteristics of large-scale sequential recommendation. The generator simulates five million users interacting with a billion items over time. Items are partitioned evenly into 128 categories, and each user is randomly assigned four categories that define their long-term interests. We generate 100 timestamps per user. The first 90 timestamps are used for training, and the remaining 10 timestamps are reserved for inference. For each user and each timestamp, with 70% probability, we generate a user interaction history (UIH) and a candidate sequence, and with 30% probability, the user has no request at that timestamp. The average UIH sequence length per (user, timestamp) is approximately 100, and the candidate sequence length is 2K. The generated sequences respect the streaming setup: at earlier timestamps, only a prefix of item IDs in each category can be sampled, and the maximum reachable ID grows linearly over time, mimicking new items entering the system.</p>
+<p>When generating each user’s sequence, item categories for each position are sampled using a Dirichlet-process-style mechanism, following the generation algorithm in Section C of [5]. This setup yields a “rich get richer” dynamic where previously visited categories are more likely to be revisited. For each sampled category, item, and timestamp, we generate a continuous user-item rating (used as an action feature) by combining (1) a category- and time-dependent rating profile that varies smoothly over time via cosine functions with (2) an intrinsic per-item rating drawn once from a global 1-5 distribution representing item quality. The final rating is their average and is then used to derive labels for prediction.</p>
+<p>Before converging on the streaming generator described above, we also experimented with the fractal expansion [19] approach for scaling the user-item interaction matrix from a smaller dataset. In brief, fractal expansion applies randomized kronecker products to a small interaction matrix to increase the dataset size while certain static structural properties (e.g., item popularity distribution and user engagement distribution) are preserved. However, fractal expansion is fundamentally designed for static datasets and does not naturally produce the streaming structure required by DLRMv3. In particular, DLRMv3 needs temporally ordered requests with evolving user histories and an expanding reachable item universe (to mimic new items entering the system) so that inference can be replayed in timestamp order. Fractal expansion does not inherently model properties such as per-user sequences over time and preference drift. Due to this fact, we did not select fractal expansion for DLRMv3 and instead designed a generator that simulates the streaming and sequential characteristics of online recommendation workloads.</p>
+<h3 class="wp-block-heading">Checkpoint Training</h3>
+<p>During the benchmarking creation process, we decided to use a 1TB float16 embedding table to store the one-billion item set in order to reflect the production use cases for such a model. This checkpoint is later trained on a single NVIDIA HGX B200 with eight GPUs and the fully open-sourced Generative Recommenders repo. Because each B200 has 180GB HBM capacity, the 1TB item table can  be fully sharded to eight GPUs with enough capacity remaining in the GPUs’  HBM to store weights, activations, and gradients for the training loop to run. </p>
+<h3 class="wp-block-heading">Performance and accuracy metrics</h3>
+<p>The performance metrics chosen for the DLRMv3 benchmark follow the MLPerf Inference conventions and are closely aligned with those used for DLRMv2:</p>
+<ol class="wp-block-list">
+<li>Offline scenario: Query processing throughput measured as queries per second (QPS) with no latency constraint beyond completing the full query set as quickly as possible.<br/></li>
+<li>Server scenario: QPS measured under an end-to-end latency constraint on the system under test (SUT) reflecting an online serving environment where requests arrive over time and must be processed under strict tail-latency targets.</li>
+</ol>
+<p>To better reflect real-world deployment demands for large-scale recommendation ranking, we set the 99th-percentile SUT latency threshold to 80 ms in the server scenario.</p>
+<p>Unlike other MLPerf Inference benchmarks, DLRMv3 uses a streaming setup with explicit timestamped requests. As a result, there is a request ordering constraint: requests associated with earlier timestamps must be served before those with later timestamps. Because MLPerf LoadGen does not natively enforce temporal ordering, this constraint may need to be implemented via SUT-side scheduling or request handling logic to ensure that streaming semantics are preserved while optimizing for throughput and tail latency.</p>
+<p>For accuracy verification, we provide a trained reference checkpoint with a model size of 1TB in float16. Accuracy is evaluated on 0.1% subset of the inference dataset, comprising 34,996 requests across 10 inference timestamps. We report normalized entropy (NE), accuracy, and area under the ROC curve (AUC) as the primary quality metrics. For the reference implementation, the observed metrics are:</p>
+<p>NE: 86.69%,</p>
+<p>Accuracy: 69.65%,</p>
+<p>AUC: 78.66%.</p>
+<p>These values serve as the target baseline for accuracy compliance in the DLRMv3 benchmark. For accepted submissions, all three metrics (NE, Accuracy, AUC) must be within 99.9% of the reference implementation values.</p>
+<h3 class="wp-block-heading">Reference implementation</h3>
+<p>We provide a reference implementation of the DLRMv3 benchmark at</p>
+<p><a href="https://github.com/mlcommons/inference/tree/master/recommendation/dlrm_v3">https://github.com/mlcommons/inference/tree/master/recommendation/dlrm_v3</a>. The reference implementation covers model implementation, synthetic data generation, and performance/accuracy evaluation under the MLPerf Inference rules, as detailed below:</p>
+<p>Model implementation: we provide a PyTorch implementation of the DLRMv3 HSTU-based ranking model, including a large embedding table consistent with the 1B-hash and 512-dimension configuration, a HSTU sequential encoder stack with the DLRMv3 design choices, and customized Triton kernels for HSTU operations.</p>
+<p>Synthetic data pipeline: we provide the synthetic data generation script as well as a streaming data loader that constructs per-request model inputs (user interaction history + candidate set) and labels, matching the benchmark specification.</p>
+<p>Reference benchmark: the reference benchmark contains three main runtime components:</p>
+<ol class="wp-block-list">
+<li>Data producer: this part takes in sample/request ID and performs batching and outputs item IDs of batched samples. This part is executed on the CPU, and the reference implementation supports both single- and multi-threading in Python.<br/></li>
+<li>Sparse forward: this part takes in item ID lists and outputs embedding lookup outputs. This part is executed on the CPU, as datacenter systems typically contain large CPU memory to store the 1TB embedding table. The reference implementation uses PyTorch’s default embedding lookup operation without any quantization (in the float16 datatype). The implementation serves as a baseline for future improvements, e.g. distributed embedding lookup, GPU lookup, etc.<br/></li>
+<li>Dense forward: this part takes in batched embeddings and runs the HSTU encoder forward in the bfloat16 datatype to generate predictions. The implementation employs data parallelism across GPUs on a single host by distributing input batches to eight GPUs using Python multi-processing. On each GPU, the implementation uses customized Triton kernels to improve efficiency. This implementation serves as a baseline for future improvements, including more efficient kernels and low-precision quantization.</li>
+</ol>
+<p>To illustrate the performance of the DLRMv3 reference implementation, we report end-to-end results for different numbers of NVIDIA H100 GPUs on a single host with batch size equal to 10. In each configuration, we increase QPS until the system approaches saturation while still maintaining reasonable latency.</p>
+<figure class="wp-block-table is-style-tight" style="margin-top:0;margin-right:var(--wp--preset--spacing--5);margin-bottom:0;margin-left:var(--wp--preset--spacing--5)"><table class="has-fixed-layout"><tbody><tr><td>#GPUs</td><td>QPS</td><td>Avg query time</td><td>P50</td><td>P80</td><td>P90</td><td>P99</td></tr><tr><td>1</td><td>300</td><td>78ms</td><td>74ms</td><td>86ms</td><td>99ms</td><td>130ms</td></tr><tr><td>2</td><td>500</td><td>86ms</td><td>75ms</td><td>85ms</td><td>101ms</td><td>285ms</td></tr><tr><td>4</td><td>800</td><td>70ms</td><td>69ms</td><td>79ms</td><td>85ms</td><td>100ms</td></tr><tr><td>8</td><td>1000</td><td>60ms</td><td>60ms</td><td>64ms</td><td>67ms</td><td>82ms</td></tr></tbody></table></figure>
+<p>A breakdown of query time at 8 GPUs highlights where time is spent in the baseline:</p>
+<figure class="wp-block-table" style="margin-right:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)"><table class="has-fixed-layout"><tbody><tr><td rowspan="2">Query time</td><td rowspan="2">Batch queueing time</td><td rowspan="2">Batching time</td><td colspan="2">Sparse time</td><td colspan="2">Dense time</td></tr><tr><td>CPU embedding lookup</td><td>H2D</td><td>GPU time</td><td>CPU overhead</td></tr><tr><td>60ms</td><td>11ms (18%)</td><td>2ms (3%)</td><td>3ms (5%)</td><td>15ms (25%)</td><td>26ms (43%)</td><td>3ms (5%)</td></tr></tbody></table></figure>
+<p>The results show sub-linear scaling in throughput (QPS) with up to eight GPU devices: going from one to eight GPUs increases QPS by 3.3X (300 to 1000), while average latency drops from 78 ms to 60 ms. At eight GPUs, the end-to-end P99 remains slightly above 80 ms due to batching, data movement, and Python/CPU-side overheads. This outcome is expected and consistent with the goals of the reference implementation. The current code is a Python-based baseline, not an aggressively optimized C++/production server, and it is explicitly not targeting the best possible performance. The numbers therefore demonstrate substantial headroom for submitters to optimize request scheduling, embedding placement, kernel optimization, and inference-server integration to satisfy the P99 latency constraint.</p>
+<h3 class="wp-block-heading">Optimization opportunities</h3>
+<p>DLRMv3 is intentionally designed to expose multiple layers of optimization opportunities across the inference stack–from the serving framework to dense and sparse kernels to KV-cache-aware scheduling. The reference implementation provides a clear but unoptimized baseline in several of these dimensions, leaving room for submitters to explore system and kernel improvements while preserving accuracy.</p>
+<p><strong>Inference server library</strong>. The current reference pipeline is implemented in Python with a simple CPU/GPU orchestration model. In production, ranking models of this scale are typically deployed behind high-performance inference serving frameworks. There is significant room to improve request batching, thread and stream management, and SUT-side scheduling by integrating with an optimized inference server library. </p>
+<p><strong>KV cache integration</strong>. DLRMv3’s sequential HSTU architecture naturally supports KV caching, and there are two main dimensions where caching can yield meaningful gains:</p>
+<ol class="wp-block-list">
+<li>In-request cache (M‑FALCON-style microbatching). As discussed in the HSTU paper [5], when serving large candidate sets (e.g., &gt;1K candidates), M‑FALCON applies microbatching over the candidates while reusing the KV cache for the shared user interaction history. This strategy does not change the model’s FLOP count requirements or accuracy, but it can materially improve performance by amortizing candidate processing and overlapping CPU and GPU work within a single request. In a DLRMv3 setting, this arrangement can reduce per-request latency without altering the underlying model.</li>
+</ol>
+<ol class="wp-block-list" start="2">
+<li>Across-request cache. For users who appear in multiple timestamps (as in the DLRMv3 streaming setup), the KV cache corresponding to their user interaction history can be reused across requests. This avoids recomputing the UIH encoding for each timestamp, reducing redundant FLOP by around 90% and improving both throughput and latency. Careful cache management and invalidation policies are needed to ensure correctness under streaming semantics.<br/></li>
+</ol>
+<p>Together, in-request KV microbatching (M‑FALCON style) and across-request KV caching offer complementary optimization levers: the former amortizes compute over large candidate sets and enables finer-grained CPU/GPU overlap within a request, while the latter reduces repeated UIH compute across consecutive requests from the same user. The reference implementation does not yet exploit these techniques, leaving them as explicit optimization opportunities for submitters targeting high-performance DLRMv3 deployments.</p>
+<p><strong>Dense optimization</strong>. The dense path in the reference implementation (HSTU encoder + top MLP) already uses Triton kernels and bf16, but there is still substantial room to improve. Further optimizations could include:<br/></p>
+<ul class="wp-block-list">
+<li>more efficient attention and feed-forward kernels tailored to DLRMv3’s sequence lengths and dimensions;</li>
+<li>better utilization of vendor-specific libraries and exploration of lower-precision formats (e.g., FP8, INT8) under acceptable accuracy loss.</li>
+<li>optimized multi-GPU scaling within a node via improved load balancing, overlapping of data transfers with compute, and more sophisticated pipeline parallelism.</li>
+</ul>
+<p><strong>Sparse optimization</strong>. The sparse forward stage currently uses TorchRec embeddings on the CPU, with bf16 and no quantization, to support 1TB size in a simple, portable way. This is a natural baseline, but production systems often employ a combination of GPU-based embedding lookup, distributed sharding, hierarchical caching (e.g., HBM + DRAM), and quantization/compression. Submitters can explore moving embedding tables to accelerators, applying different types of quantization, or introducing model-parallel embeddings, as long as DLRMv3 accuracy targets are met. Improving the embedding pipeline can reduce end-to-end latency and CPU bottlenecks for large-scale deployments.</p>
+<h3 class="wp-block-heading">Conclusion</h3>
+<p>DLRMv3 extends the MLPerf Inference recommendation suite into the regime of large-scale sequential models, matching the size, structure, and serving patterns of the state-of-the-art production systems. By combining an HSTU-based ranking architecture, a billion-item synthetic streaming dataset, and a reference implementation that cleanly separates sparse and dense computation, DLRMv3 exposes the challenges of modern recommender inference: long user histories, attention-heavy sequence modeling, massive embeddings, and tight tail-latency targets under streaming workloads.</p>
+<p>Notably, DLRMv3 increases the model memory footprint by 20X (from 50GB to 1TB) and the per-candidate compute by 6500X (from 40 MFLOP to 260 GFLOP) compared to DLRMv2, reflecting the rapid evolution of recommendation models over just three years. This dramatic scaling in compute and memory enables richer representations and more expressive models, ultimately delivering greater capability and accuracy to the community. By benchmarking these advances, DLRMv3 highlights how performance optimization is driving the frontier of recommender systems.</p>
+<p>The benchmark is intentionally designed to leave room for innovation across hardware and software stacks–from inference servers and kernel optimizations to embedding pipelines and KV-cache-aware scheduling, while providing clear accuracy and performance baselines. We hope DLRMv3 will serve as a foundation for the community to evaluate, compare, and advance systems for next-generation recommendation workloads.</p>
+<h3 class="wp-block-heading">Contributors</h3>
+<p>Lucy Liao (Meta), Yu He (Stanford), Ze Yang (Meta), Zhao Zhu (Meta), Chunxing Yin (Meta), Rafay Khurram (Meta), Yuanjun Yao (Meta), Han Li (Meta), Daisy Shi He (Meta), Shilin Ding (Meta)</p>
+<h3 class="wp-block-heading">References</h3>
+<p>[1] Scaling Laws for Neural Language Models. <a href="https://arxiv.org/abs/2001.08361">https://arxiv.org/abs/2001.08361</a>.</p>
+<p>[2] Scaling Vision Transformers. <a href="https://arxiv.org/abs/2106.04560">https://arxiv.org/abs/2106.04560</a>. </p>
+<p>[3] Scaling Law for Recommendation Models: Towards General-purpose User Representations.  <a href="https://arxiv.org/abs/2111.11294">https://arxiv.org/abs/2111.11294</a> </p>
+<p>[4] Understanding Scaling Laws for Recommendation Models. <a href="https://arxiv.org/abs/2208.08489">https://arxiv.org/abs/2208.08489</a> </p>
+<p>[5] Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations. <a href="https://arxiv.org/abs/2402.17152v2">https://arxiv.org/abs/2402.17152v2</a></p>
+<p>[6] Recommender system is the single largest software engine on the planet — Jensen Huang. Q4’23 earning report. <a href="https://www.youtube.com/watch?v=txOv_pi-_R4&amp;t=2020s">https://www.youtube.com/watch?v=txOv_pi-_R4&amp;t=2020s</a> </p>
+<p>[7] LONGER: Scaling Up Long Sequence Modeling in Industrial Recommenders. <a href="https://arxiv.org/abs/2505.04421">https://arxiv.org/abs/2505.04421</a> </p>
+<p>[8] Towards Large-scale Generative Ranking. <a href="https://arxiv.org/abs/2505.04180">https://arxiv.org/abs/2505.04180</a> </p>
+<p>[9] MTGR: Industrial-Scale Generative Recommendation Framework in Meituan. <a href="https://arxiv.org/abs/2505.18654">https://arxiv.org/abs/2505.18654</a> </p>
+<p>[10] From Features to Transformers: Redefining Ranking for Scalable Impact. <a href="https://arxiv.org/abs/2502.03417">https://arxiv.org/abs/2502.03417</a> </p>
+<p>[11] Hi-Gen: Generative Retrieval For Large-Scale Personalized E-commerce Search. <a href="https://arxiv.org/abs/2404.15675">https://arxiv.org/abs/2404.15675</a> </p>
+<p>[12] HLLM: Enhancing Sequential Recommendations via Hierarchical Large Language Models for Item and User Modeling. <a href="https://arxiv.org/abs/2409.12740">https://arxiv.org/abs/2409.12740</a> </p>
+<p>[13] Recommender Systems with Generative Retrieval. <a href="https://arxiv.org/abs/2305.05065">https://arxiv.org/abs/2305.05065</a> </p>
+<p>[14] <a href="https://github.com/mlcommons/inference/blob/master/recommendation/dlrm_v2/pytorch/README.md">https://github.com/mlcommons/inference/blob/master/recommendation/dlrm_v2/pytorch/README.md</a> </p>
+<p>[15] Deep Neural Networks for YouTube Recommendations, <a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45530.pdf">https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45530.pdf</a> </p>
+<p>[16] Deep Learning Based Recommender System: A Survey and New Perspectives, <a href="https://arxiv.org/abs/1707.07435">https://arxiv.org/abs/1707.07435</a> </p>
+<p>[17] Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations, <a href="https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/">https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/</a> </p>
+<p>[18] Recommending What Video to Watch Next: A Multitask Ranking System, <a href="https://daiwk.github.io/assets/youtube-multitask.pdf">https://daiwk.github.io/assets/youtube-multitask.pdf</a> </p>
+<p>[19] Scalable realistic recommendation datasets through fractal expansions, <a href="https://arxiv.org/pdf/1901.08910">https://arxiv.org/pdf/1901.08910</a> </p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<a class="tag tag--pill" href="/category/news/">News</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Linjian Ma (Taskforce Chair, Meta), Hiwot Kassa (Meta), Yejin Lee (Meta), Chloe Liu (Meta), Zihao Kong (NVIDIA), Zhihan Jiang (NVIDIA), Poovaiah Palangappa (AMD), Rita Brugarolas (AMD), Xuan Cao (Meta), Miro Hodak (AMD), Carole-Jean Wu (Meta), Xing Liu (Meta), Jiaqi Zhai (Meta)</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+DLRMv3%3A+Generative+recommendation+benchmark+in+MLPerf+Inference&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fdlrmv3-inference-meta%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fdlrmv3-inference-meta%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fdlrmv3-inference-meta%2F&amp;title=DLRMv3%3A+Generative+recommendation+benchmark+in+MLPerf+Inference" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=DLRMv3%3A+Generative+recommendation+benchmark+in+MLPerf+Inference&amp;url=https%3A%2F%2Fmlcommons.org%2F2026%2F02%2Fdlrmv3-inference-meta%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/airr-map/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/relmapclad.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/airr-map/">
+        AI Reliability Map: Rules and Circumstances       </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 22, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/continuous-prompt-stewardship/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/freshreliableairr.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/continuous-prompt-stewardship/">
+        Fresh Benchmarks, Reliable Scores: Introducing Continuous Prompt Stewardship for AI Risk Evaluation      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 20, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-client-v1-6/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/client16blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-client-v1-6/">
+        MLCommons Releases MLPerf Client v1.6 with Performance Optimizations and Enhanced User Experience      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 6, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

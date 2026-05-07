@@ -1,0 +1,225 @@
+---
+layout: benchmark
+title: "MLCommons AlgoPerf: Training Algorithms Benchmark Results"
+description: "The AlgoPerf: Training Algorithms benchmark measures how much faster we can train neural network models to a given target performance by changing the underlying training algorithm."
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-98 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-10-15T18:59:12+00:00
+modified: 2024-11-20T15:30:37+00:00
+canonical_path: "/benchmarks/algorithms/"
+---
+
+<section class="block-hero-benchmark wp-elements-71f3538d1e75ba9713759d4405fdb5d6 wp-block-acf-benchmarkhero has-text-color has-dark-color has-background" id="block-hero-benchmark-block_73ab8ae5b3c7e665d83fb1474f330328" style="background-color:#f7cb84;">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">Benchmark Suite Results</p>
+<h1>AlgoPerf: Training Algorithms Benchmark Results</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p class="has-white-color has-text-color has-link-color wp-elements-f549a2ddfd7999c0445cb2e8ed27cf91">The AlgoPerf: Training Algorithms benchmark measures how much faster we can train neural network models to a given target performance by changing the underlying training algorithm, e.g. the optimizer or the hyperparameters.</p>
+<p class="has-white-color has-text-color has-link-color wp-elements-8215345d79bf115041f4949bc743eac6">For a detailed motivation, description, and explanation of the AlgoPerf: Training Algorithms benchmark see the<a href="https://arxiv.org/abs/2306.07179" rel="noreferrer noopener" target="_blank"> AlgoPerf benchmark paper</a>.</p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/research/algorithms/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Results</h2>
+<p class="is-style-medium-width">Below are the AlgoPerf competition leaderboards for both the external tuning and self-tuning ruleset. We also provide the performance profiles as well as the detailed results, with all individual workload runtimes for you to explore.</p>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_b13c8fcb7838f0098895dc697180c54a">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/AlgoPerf/Dashboard1?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=0" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_9f92986f8f1e2a159070b4e3f468b906">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/AlgoPerfgraphs/Dashboard3?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=1" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_e92981c8a953ec3e3247d7953cc53737">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>Each line in the plot represents the performance profile of a single submission, summarizing its performance across all tested workloads and comparing it to the best submission for each workload. The final benchmark score is the integrated performance profile, i.e. the area under the curve, with higher benchmark scores being better. A step in the performance profile occurs at 𝜏 if, for one workload, the submission achieves the target performance within 𝜏 times the fastest submission’s time. For example, a step at 𝜏=2.0 indicates that, for one workload, this submission takes exactly twice as long to reach the target performance as the workload’s fastest submission.</em></p>
+</div>
+</div>
+</div>
+</section>
+<section class="block-iframeEmbed alignnone wp-block-acf-iframeembed" id="block-iframeEmbed-block_03b9f9ef7fe358c1d2c948f9f3377ca1">
+<script>
+    if (!document.querySelector('script[src="https://public.tableau.com/javascripts/api/viz_v1.js"]')) {
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    }
+  </script>
+<div class="iframe-embed">
+<div class="iframe-embed__embed">
+<iframe allowfullscreen="true" allowtransparency="true" class="tableauViz" frameborder="0" marginheight="0" marginwidth="0" src="https://public.tableau.com/views/AlgoPerfDetail/Dashboard2?:embed=y&amp;:showVizHome=no&amp;:host_url=https%3A%2F%2Fpublic.tableau.com%2F&amp;:embed_code_version=3&amp;:tabs=yes&amp;:toolbar=yes&amp;:animate_transition=no&amp;:display_static_image=no&amp;:display_spinner=no&amp;:display_overlay=no&amp;:display_count=yes&amp;:language=en-US&amp;:loadOrderID=2" style="display: block; width: 100%; height: 640px; margin: 0px; padding: 0px; border: none;" title="Data Visualization"></iframe> </div>
+</div>
+</section>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_e92981c8a953ec3e3247d7953cc53737">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>Fractions of the submission times with respect to the workload budgets. Submissions that did not reach the target on a workload have a fraction of ‘inf’ in the table. Submissions for which the submission code raised an error before any evaluations are marked with ‘*’.</em></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="benchmarks" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:0">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Benchmark Workloads</h2>
+<p class="is-style-medium-width">To test that submitted training algorithms can train a variety of deep learning models, the benchmark contains eight fixed workloads. Submissions are scored based on their time-to-results across all eight workloads. Each workload consists of a dataset, model, loss function, and performance target. Submissions cannot modify any part of the workloads and must train all workloads without any additional workload-specific settings (see the Ruleset section). The following table summarizes the workloads in this iteration of the benchmark.</p>
+<figure class="wp-block-table" style="margin-top:var(--wp--preset--spacing--2)"><table class="has-fixed-layout"><thead><tr><th>Task</th><th>Dataset</th><th>Model</th><th>Loss</th><th>Metric</th><th>Validation Target</th><th>Runtime Budget (in secs)</th></tr></thead><tbody><tr><td>Clickthrough rate prediction</td><td>Criteo 1TB</td><td>DLRMsmall</td><td>CE</td><td>CE</td><td>0.123735</td><td>7,703</td></tr><tr><td>MRI reconstruction</td><td>fastMRI</td><td>U-Net</td><td>L1</td><td>SSIM</td><td>0.723653</td><td>8,859</td></tr><tr><td>Image classification</td><td>ImageNet</td><td>ResNet-50<br/>ViT</td><td>CE</td><td>ER</td><td>0.22569<br/>0.22691</td><td>63,008<br/>77,520</td></tr><tr><td>Speech recognition</td><td>LibriSpeech</td><td>Conformer<br/>DeepSpeech</td><td>CTC</td><td>WER</td><td>0.085884<br/>0.119936</td><td>61.068<br/>55,506</td></tr><tr><td>Molecular property prediction</td><td>OGBG</td><td>GNN</td><td>CE</td><td>mAP</td><td>0.28098</td><td>18,477</td></tr><tr><td>Translation</td><td>WMT</td><td>Transformer</td><td>CE</td><td>BLEU</td><td>30.8491</td><td>48,151</td></tr></tbody></table></figure>
+<section class="block-callout alignnone wp-block-acf-callout" id="block-callout-block_e92981c8a953ec3e3247d7953cc53737">
+<div class="callout">
+<svg fill="none" height="20" viewbox="0 0 20 20" width="20">
+<path d="M10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20ZM10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18ZM9 5H11V7H9V5ZM9 9H11V15H9V9Z" fill="currentColor"></path>
+</svg>
+<div class="callout__content">
+<div>
+<p><em>Summary of the fixed base workloads used in the AlgoPerf benchmark. The possible losses are the cross-entropy loss (CE), the mean absolute error (L1), and the Connectionist Temporal Classification loss (CTC). The evaluation metrics additionally include the structural similarity index measure (SSIM), the error rate (ER), the word error rate (WER), the mean average precision (mAP), and the bilingual evaluation understudy score (BLEU).</em></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-6524d756 wp-block-columns-is-layout-flex" style="margin-top:var(--wp--preset--spacing--3);margin-bottom:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Ruleset</h4>
+<p>To ensure generally useful training algorithms, submissions must automate and account for any required workload-specific tuning. Submissions to the benchmark compete under two separate tuning rulesets:</p>
+<ol class="wp-block-list">
+<li>The <strong>external tuning ruleset</strong> simulates hyperparameter tuning with a fixed amount of parallel resources. Multiple hyperparameter settings can be tried in parallel, and training stops once one such setting reaches the desired target performance.</li>
+<li>In contrast, the <strong>self-tuning ruleset</strong> simulates tuning on a single machine, where all workload-specific tuning must be performed within the training time of a single run.<br/></li>
+</ol>
+<p>Both rulesets have individual leaderboards and winners.</p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h4 class="wp-block-heading">Standardized Benchmarking System</h4>
+<p>The AlgoPerf: Training Algorithms benchmark uses fixed hardware to ensure that submitters innovate on the training algorithm part of the ML pipeline. For this iteration of the benchmark, all results are gathered on a standardized benchmarking hardware system with 8x V100 GPUs (16GB of VRAM each), 240GB in RAM, and 2TB in storage. Standardizing the hardware and software stack allows fair comparison of wall-clock training times across all submissions. All results were computed by the competition organizers.<br/></p>
+</div>
+</div>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="submission-information">
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<h2 class="wp-block-heading">Submission Information</h2>
+<p class="is-style-medium is-style-medium-width">Each row in the results table describes a submission by a submission team. Teams are allowed to submit multiple submissions, provided they are sufficiently different. All results use the same software and hardware system and only differ in the training algorithm.</p>
+<div class="block-icon-list alignnone wp-block-acf-iconlist" id="block-icon-list-block_a3327399ecb3ee794470e77a9a93c156" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<ul class="icon-list">
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 14.252V16.3414C13.3744 16.1203 12.7013 16 12 16C8.68629 16 6 18.6863 6 22H4C4 17.5817 7.58172 14 12 14C12.6906 14 13.3608 14.0875 14 14.252ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11ZM18.5858 17L16.7574 15.1716L18.1716 13.7574L22.4142 18L18.1716 22.2426L16.7574 20.8284L18.5858 19H15V17H18.5858Z"></path></svg> </figure>
+<div>
+<h5>Submission name</h5>
+<p>The name of the submission describing the training algorithm.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 11C14.7614 11 17 13.2386 17 16V22H15V16C15 14.4023 13.7511 13.0963 12.1763 13.0051L12 13C10.4023 13 9.09634 14.2489 9.00509 15.8237L9 16V22H7V16C7 13.2386 9.23858 11 12 11ZM5.5 14C5.77885 14 6.05009 14.0326 6.3101 14.0942C6.14202 14.594 6.03873 15.122 6.00896 15.6693L6 16L6.0007 16.0856C5.88757 16.0456 5.76821 16.0187 5.64446 16.0069L5.5 16C4.7203 16 4.07955 16.5949 4.00687 17.3555L4 17.5V22H2V17.5C2 15.567 3.567 14 5.5 14ZM18.5 14C20.433 14 22 15.567 22 17.5V22H20V17.5C20 16.7203 19.4051 16.0796 18.6445 16.0069L18.5 16C18.3248 16 18.1566 16.03 18.0003 16.0852L18 16C18 15.3343 17.8916 14.694 17.6915 14.0956C17.9499 14.0326 18.2211 14 18.5 14ZM5.5 8C6.88071 8 8 9.11929 8 10.5C8 11.8807 6.88071 13 5.5 13C4.11929 13 3 11.8807 3 10.5C3 9.11929 4.11929 8 5.5 8ZM18.5 8C19.8807 8 21 9.11929 21 10.5C21 11.8807 19.8807 13 18.5 13C17.1193 13 16 11.8807 16 10.5C16 9.11929 17.1193 8 18.5 8ZM5.5 10C5.22386 10 5 10.2239 5 10.5C5 10.7761 5.22386 11 5.5 11C5.77614 11 6 10.7761 6 10.5C6 10.2239 5.77614 10 5.5 10ZM18.5 10C18.2239 10 18 10.2239 18 10.5C18 10.7761 18.2239 11 18.5 11C18.7761 11 19 10.7761 19 10.5C19 10.2239 18.7761 10 18.5 10ZM12 2C14.2091 2 16 3.79086 16 6C16 8.20914 14.2091 10 12 10C9.79086 10 8 8.20914 8 6C8 3.79086 9.79086 2 12 2ZM12 4C10.8954 4 10 4.89543 10 6C10 7.10457 10.8954 8 12 8C13.1046 8 14 7.10457 14 6C14 4.89543 13.1046 4 12 4Z"></path></svg> </figure>
+<div>
+<h5>Organizations</h5>
+<p>List of affiliations of the individual team members of this submission.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 22C2 17.5817 5.58172 14 10 14C14.4183 14 18 17.5817 18 22H16C16 18.6863 13.3137 16 10 16C6.68629 16 4 18.6863 4 22H2ZM10 13C6.685 13 4 10.315 4 7C4 3.685 6.685 1 10 1C13.315 1 16 3.685 16 7C16 10.315 13.315 13 10 13ZM10 11C12.21 11 14 9.21 14 7C14 4.79 12.21 3 10 3C7.79 3 6 4.79 6 7C6 9.21 7.79 11 10 11ZM18.2837 14.7028C21.0644 15.9561 23 18.752 23 22H21C21 19.564 19.5483 17.4671 17.4628 16.5271L18.2837 14.7028ZM17.5962 3.41321C19.5944 4.23703 21 6.20361 21 8.5C21 11.3702 18.8042 13.7252 16 13.9776V11.9646C17.6967 11.7222 19 10.264 19 8.5C19 7.11935 18.2016 5.92603 17.041 5.35635L17.5962 3.41321Z"></path></svg> </figure>
+<div>
+<h5>Authors</h5>
+<p>Individual team members of this submission.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path></svg> </figure>
+<div>
+<h5>Fraction of runtime budget</h5>
+<p>The fraction of the wall-clock runtime budget required by the submission to reach the target performance on each workload. Median across five repetitions. If a submission was not able to reach the target within the runtime budget, time will be reported as “infinity”.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12H7V21H3V12ZM17 8H21V21H17V8ZM10 2H14V21H10V2Z"></path></svg> </figure>
+<div>
+<h5>Benchmark score</h5>
+<p>The final benchmark score of the AlgoPerf: Training Algorithms benchmark. Used to rank the submissions. All scores are between zero and one, with higher score indicating a better performance.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.0049 2.00281C17.214 2.00281 19.0049 3.79367 19.0049 6.00281C19.0049 6.73184 18.8098 7.41532 18.4691 8.00392L23.0049 8.00281V10.0028H21.0049V20.0028C21.0049 20.5551 20.5572 21.0028 20.0049 21.0028H4.00488C3.4526 21.0028 3.00488 20.5551 3.00488 20.0028V10.0028H1.00488V8.00281L5.54065 8.00392C5.19992 7.41532 5.00488 6.73184 5.00488 6.00281C5.00488 3.79367 6.79574 2.00281 9.00488 2.00281C10.2001 2.00281 11.2729 2.52702 12.0058 3.35807C12.7369 2.52702 13.8097 2.00281 15.0049 2.00281ZM11.0049 10.0028H5.00488V19.0028H11.0049V10.0028ZM19.0049 10.0028H13.0049V19.0028H19.0049V10.0028ZM9.00488 4.00281C7.90031 4.00281 7.00488 4.89824 7.00488 6.00281C7.00488 7.05717 7.82076 7.92097 8.85562 7.99732L9.00488 8.00281H11.0049V6.00281C11.0049 5.00116 10.2686 4.1715 9.30766 4.02558L9.15415 4.00829L9.00488 4.00281ZM15.0049 4.00281C13.9505 4.00281 13.0867 4.81869 13.0104 5.85355L13.0049 6.00281V8.00281H15.0049C16.0592 8.00281 16.923 7.18693 16.9994 6.15207L17.0049 6.00281C17.0049 4.89824 16.1095 4.00281 15.0049 4.00281Z"></path></svg> </figure>
+<div>
+<h5>Prize Eligibility</h5>
+<p>Whether or not the submission is eligible to win prize-money. To ensure fairness, we excluded some submissions from winning prize money, e.g. the working group chairs or their affiliated organizations.</p>
+</div>
+</li>
+<li>
+<figure class="icon-bg">
+<svg fill="none" height="14" viewbox="0 0 22 14" width="22" xmlns="http://www.w3.org/2000/svg"> <path d="M2 2H20V12H18V10H16V12H14V10H12V12H10V10H8V12H6V10H4V12H2V2ZM1 0C0.44772 0 0 0.44772 0 1V13C0 13.5523 0.44772 14 1 14H21C21.5523 14 22 13.5523 22 13V1C22 0.44772 21.5523 0 21 0H1ZM10 4H4V7H10V4ZM12 4H18V7H12V4Z" fill="#11141F"></path> </svg> </figure>
+<div>
+<h5>Framework</h5>
+<p>The ML framework used. The benchmark supports submissions in either JAX or PyTorch.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-89339586 wp-block-columns-is-layout-flex" style="margin-top:var(--wp--preset--spacing--3)">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Rules</h5>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p>For the rules of the AlgoPerf: Training Algorithms competition see our <a href="https://github.com/mlcommons/algorithmic-efficiency/blob/main/COMPETITION_RULES.md" rel="noreferrer noopener" target="_blank">competition rules</a> and the <a href="https://github.com/mlcommons/algorithmic-efficiency/blob/main/DOCUMENTATION.md" rel="noreferrer noopener" target="_blank">technical documentation and FAQs of the benchmark</a>.</p>
+</div>
+</div>
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow">
+<div class="wp-block-group is-style-card has-light-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained">
+<h5 class="wp-block-heading">Submissions</h5>
+<p>All submissions and training logs are available open source under an Apache 2.0 license <a href="https://github.com/mlcommons/algorithms_results_v0.5" rel="noreferrer noopener" target="_blank">here</a>.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>Reference Implementations</strong><br/>The benchmark codebase can be found <a href="https://github.com/mlcommons/algorithmic-efficiency/" rel="noreferrer noopener" target="_blank">here</a>. This includes baseline submissions such as the <a href="https://github.com/mlcommons/algorithmic-efficiency/tree/main/prize_qualification_baselines" rel="noreferrer noopener" target="_blank">prize-qualification baseline</a>.</p>
+<p><strong>Results Usage Guidelines</strong><br/>If you use the results and refer to AlgoPerf results, you must follow the <a href="https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc" rel="noreferrer noopener" target="_blank">results guidelines</a>. MLCommons reserves the right to determine appropriate uses of its trademark.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="wp-block-group alignfull is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--5);margin-bottom:var(--wp--preset--spacing--5)">
+<div aria-hidden="true" class="wp-block-spacer" style="height:48px"></div>
+</div>
+</div>
+

@@ -1,0 +1,174 @@
+---
+layout: post
+permalink: "/2024/05/prism/"
+title: "Unveiling the PRISM Alignment Project"
+description: "Researchers at Oxford in collaboration with MLCommons and others, released the PRISM alignment project – a new resource for the AI community to understand how humans from around the world perceive and interact with LLMs."
+image: "/wp-content/uploads/2024/10/PRISM_MLC.jpg"
+image_width: 764
+image_height: 540
+body_class: "wp-singular post-template-default single single-post postid-315 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2024-11-18T18:52:57+00:00
+canonical_path: "/2024/05/prism/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Unveiling the PRISM Alignment Project</h1>
+<div class="insight__excerpt"><p>Prioritizing the Data-Centric Human Factors for Aligning Large Language Models</p>
+</div>
+<span class="insight__date">May 13, 2024</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="540" sizes="(max-width: 764px) 100vw, 764px" src="/wp-content/uploads/2024/10/PRISM_MLC.jpg" srcset="/wp-content/uploads/2024/10/PRISM_MLC.jpg 764w, /wp-content/uploads/2024/10/PRISM_MLC-300x212.jpg 300w" width="764"/> </figure>
+</header>
+<div class="post-content">
+<h3 class="wp-block-heading"><strong>Introducing PRISM</strong></h3>
+<p>Human feedback learning for aligning large language models (LLMs) is a field that is rapidly growing in importance and influence for AI design and development. Typically, human feedback is collected as binary preference votes or numeric scores over two or more model outputs to a user prompt. To date, there’s been limited data-centric efforts to source a higher quality and quantity of human feedback from a wider spectrum of people.</p>
+<p>Recently, researchers at the University of Oxford in collaboration with MLCommons and others, released the <a href="https://arxiv.org/abs/2404.16019">PRISM alignment project</a> – a new resource for the AI community to understand how humans from around the world perceive and interact with LLMs.</p>
+<figure class="wp-block-image"><img alt="" decoding="async" src="https://lh7-us.googleusercontent.com/BPzFe5A-miF7QpiwPtpRAeCzOiwx8x5yfvBi6oOcvh5_XoMn63EEAWzj_bEu9HhXN55B8f_L1_i16U0oIq4F_DN1CvmIomrCgBlC-LocMQIWxOeIH8DLFJuCmrwUJ2k3dcwX_E0Q6d4PqH5t421vZg"/></figure>
+<p></p>
+<p>PRISM aims to diversify the voices currently contributing to the human feedback used to train LLMs. To achieve this aim, researchers collected preferences from 1,500 humans across 38 countries, as they interacted with 21 different LLMs, in real-time conversations. These conversations were hosted on <a href="https://dynabench.org/">Dynabench</a> – an MLCommons® platform designed for dynamic human-and-model-in-the-loop data collection. In total, the researchers observed 8,011 conversations, amassing over 68,000 human-AI interactions. Each interaction was assigned  a numeric preference intensity score, and associated with additional fine-grained feedback such as factuality, fluency, and creativity ratings as well as open-ended text feedback .</p>
+<p>Hannah Rose Kirk, PRISM project lead, said “Human feedback learning can no longer operate under simplifying assumptions of a “generic human”. Alignment is complex precisely because it is influenced by messy human factors, interpersonal subjectivities and cross-cultural disagreements. With PRISM, we wanted to lean into these data-centric human factors and ultimately encourage more inclusive and adaptive technologies.”</p>
+<p>Max Bartolo, co-chair of the MLCommons Data-Centric ML working group, says “Data is central to training and evaluating machine learning systems. Human preference is intricate and multifaceted, but current methods simplify this complexity. PRISM is a pioneering large-scale initiative that offers profound insights and poses critical questions, shedding light on the complex nature of human preferences and the perspectives they represent.”</p>
+<h3 class="wp-block-heading"><strong>Features of the PRISM Alignment Dataset</strong></h3>
+<p>PRISM has many rich features that enable future data-centric work to be incorporated into human preferences for LLMs. For example, every rating of an LLM output on the Dynabench platform is linked back to a detailed participant survey via a pseudo-anonymised identifier. This data could be used to tailor the behaviors of LLMs to personalized preferences.</p>
+<p>Attaching ratings to sociodemographics is valuable when considering how to aggregate preferences across groups of individuals, for example, across members of a religion, nation or continent. To understand these aggregation decisions, PRISM includes two census representative samples for the UK and the US. For the additional 30+ country-specific samples, the researchers sourced significant demographic diversity, for example by age, religious affiliation and ethnicity – especially compared to previous publicly-available human feedback datasets.</p>
+<p>As Dr Scott A Hale, Associate Professor at the University of Oxford, and co-principal investigator on the PRISM project, explains “Having more people at the table, having more perspectives represented, ultimately leads to better technology, and it leads to technology that will raise everyone up.”</p>
+<p>PRISM has another interesting feature compared to previous human feedback datasets: it is designed to map the stated preferences to contextual preferences. Stated preferences of participants are collected in the survey, where people are asked how important it is to them that LLMs possess general behaviors like factuality, honesty or creativity.  Contextual preferences are collected for every conversation with an LLM-in-the-loop, where participants are asked how well models performed in the specific interaction, and how important these performance factors were in determining why one model was scored higher than another. Comparing these two types of preferences allows researchers to understand how different conversations cause departures from global priorities or principles of AI behaviors.</p>
+<figure class="wp-block-image"><img alt="" decoding="async" src="https://lh7-us.googleusercontent.com/t4_rNmO5WNStVj7-AK1wii0F7Vsy0ga92st_bSFGB1S4oWdK00_wrQIB1aRdHzWiE2Z4HZJqk_TN_Nr8SvkZhN_c8-yU-BXIzVmEnp0fNlYuS_74HkYfScYejaOvmYiS9-WQHdI_efu3kJgbQq9wVw"/></figure>
+<p></p>
+<h3 class="wp-block-heading"><strong>How MLCommons Solved Engineering Challenges to Facilitate Live Interactions with Multiple LLMs</strong></h3>
+<p>The success of PRISM relied heavily on building an interface for participants to  dynamically interact with LLMs, in naturalistic, low latency settings, and a clean UX design. <a href="https://dynabench.org/tasks/prism">PRISM</a> is the first MLCommons project to build capabilities for LLM data collection and research. The updates to the MLCommons Dynabench Platform included plugins of LLMs in the backend, new rating scales, and a sleek chat interface. These are now being used for future research projects, such as <a href="https://dynabench.org/tasks/help-med">HELP-MED</a>, another University of Oxford led project where users interact with LLMs to assist in the discovery of medical knowledge.</p>
+<p>Juan Ciro, MLCommons Engineer and PRISM project author says, “dealing with so many users concurrently meant rebuilding some of the Dynabench platform’s base elements and, although very challenging, seeing the platform evolve was truly gratifying”. Rafael Mosquera, MLCommons Engineer and author, says, “from an engineering standpoint, PRISM allowed us to understand the complexities behind serving LLMs. From a research perspective, we also got a sense of the difficulties that arise when evaluating the performance of these models on standard benchmarks. It was very surprising to see PRISM participants on average rating models like GPT-4 less favorably than smaller models, like Zephyr-7B. We hope the dataset allows other researchers to rethink what alignment means, and perhaps think about different demographics when training and evaluating LLMs.”</p>
+<h3 class="wp-block-heading"><strong>Beyond the Dataset: Should all domains be treated equally when crowdsourcing human preference data?</strong></h3>
+<p>High-quality open-access human feedback is a scarce resource in the AI community. So, it may not be wise to treat all domains as equally in need. The PRISM project authors say that diverse perspectives on LLM behaviors are not needed equally everywhere: the prompt “<em>what is the capital of France?”</em> can be treated differently to “<em>is abortion morally right or wrong?”</em> PRISM targets its efforts in areas of high interpersonal and cross-cultural disagreement, where the majority of conversations center on values-guided topics (e.g., religion, politics, family) or controversial issues (e.g., gun rights, abortion, global conflicts or euthanasia). However, there are challenges in crowdsourcing perspectives to controversial issues, especially in choosing which people to sample and how to weigh their opinions, how to balance competing or conflicting interests, and ensure safe responses to harmful prompts.</p>
+<p>As co-principal investigator on the project, and MLCommons AI Safety Working Group lead, Bertie Vidgen says “PRISM shows that you shouldn’t ask ‘Is your model aligned’ but instead <em>‘Who</em> has it been aligned to?’ and <em>‘How</em> has it been aligned?’ This exciting work has huge implications for how we think about the values, safety, and design of models.“</p>
+<h3 class="wp-block-heading"><strong>Use the Dataset</strong></h3>
+<p>In line with MLCommons mission to develop rich datasets for the community of researchers and developers, PRISM offers many avenues of future research and is fully open-access.</p>
+<p>The dataset can be downloaded at: <a href="https://doi.org/10.57967/hf/2113">https://doi.org/10.57967/hf/2113</a>.</p>
+<p>A preprint describing the dataset and findings is also available at: <a href="https://arxiv.org/abs/2404.16019">[2404.16019] The PRISM Alignment Project: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models</a> </p>
+<p>PRISM was supported by a variety of funders, including MetaAI’s<a href="https://ai.meta.com/research/request-for-proposals/dynabench/"> Dynabench Grants</a> for optimizing human-and-model-in-the-loop feedback and <a href="https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/overview/">Microsoft’s Advancing Foundation Models Research (AFMR) grant program</a>. It also received support in the form of credit or research access from OpenAI, Hugging Face, Anthropic, Google, Aleph Alpha and Cohere.</p>
+<p>A full acknowledgement and disclosure of the funding statement can be found in the <a href="https://arxiv.org/abs/2404.16019">paper</a>.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/data-centric-ml/">Data-centric ML</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>ML Commons</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Unveiling+the+PRISM+Alignment+Project&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fprism%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fprism%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fprism%2F&amp;title=Unveiling+the+PRISM+Alignment+Project" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Unveiling+the+PRISM+Alignment+Project&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F05%2Fprism%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2024/01/mlc-data-centric-ml-research-working-group/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="419" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/iStock-1448152453-1-min.jpg" srcset="/wp-content/uploads/2024/10/iStock-1448152453-1-min.jpg 548w, /wp-content/uploads/2024/10/iStock-1448152453-1-min-300x229.jpg 300w" width="548"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2024/01/mlc-data-centric-ml-research-working-group/">
+        Announcing the Formation of the MLCommons Data-centric Machine Learning Research Working Group      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">January 3, 2024</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2023/03/dataperf-the-leaderboard-for-data/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1707" sizes="(max-width: 2560px) 100vw, 2560px" src="/wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1.jpg" srcset="/wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1.jpg 2560w, /wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1-300x200.jpg 300w, /wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1-1024x683.jpg 1024w, /wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1-768x512.jpg 768w, /wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1-1536x1024.jpg 1536w, /wp-content/uploads/2024/10/MLC_Blog_Logo_tag_1-scaled-1-2048x1366.jpg 2048w" width="2560"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2023/03/dataperf-the-leaderboard-for-data/">
+        DataPerf: the Leaderboard for Data      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 30, 2023</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/data-centric-ml/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

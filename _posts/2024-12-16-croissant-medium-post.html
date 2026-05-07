@@ -1,0 +1,237 @@
+---
+layout: post
+permalink: "/2024/12/croissant-medium-post/"
+title: "Bringing Open Source Principles to AI Data through Croissant"
+description: "Thomas Carey Wilson‘s recent Medium post “Bringing Open Source Principles to AI Data through Croissant“, shares why Croissant is a decisive step toward an open-source AI future where transparency and collective advancement are the norms."
+image: "/wp-content/uploads/2024/12/croissant-image.webp"
+image_width: 1200
+image_height: 490
+body_class: "wp-singular post-template-default single single-post postid-1966 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-02-25T16:52:34+00:00
+canonical_path: "/2024/12/croissant-medium-post/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Bringing Open Source Principles to AI Data through Croissant</h1>
+<div class="insight__excerpt"><p>Republished from the ODI research team Medium (“Canvas”) post, authored by Thomas Carey Wilson, November 27, 2024.</p>
+</div>
+<span class="insight__date">December 16, 2024</span>
+<figure class="insight__media">
+<img alt="MLC Croissant" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="490" sizes="(max-width: 1200px) 100vw, 1200px" src="/wp-content/uploads/2024/12/croissant-image.webp" srcset="/wp-content/uploads/2024/12/croissant-image.webp 1200w, /wp-content/uploads/2024/12/croissant-image-300x123.webp 300w, /wp-content/uploads/2024/12/croissant-image-1024x418.webp 1024w, /wp-content/uploads/2024/12/croissant-image-768x314.webp 768w" width="1200"/> </figure>
+</header>
+<div class="post-content">
+<p>The Croissant metadata format to help standardize machine learning (ML) datasets has gained significant popularity within the open-source AI community by offering a powerful tool for standardizing and enhancing the accessibility of ML datasets. Developed by the MLCommons Croissant working group, it serves as a community-driven metadata standard that simplifies how data sets are used, making them more understandable and shareable. This surge in adoption underscores a growing awareness of the critical role transparency and collaboration play in advancing AI development.</p>
+<p>By adhering to the Open Source AI Definition, Croissant guarantees that datasets are FAIR (findable, accessible, interoperable, and reusable) and advocates for responsible data management practices. As an increasing number of organizations and individuals embrace Croissant, cultivating innovation and collaboration across platforms becomes essential.</p>
+<p><a href="https://medium.com/@thomas.careywilson">Thomas Carey Wilson</a>‘s recent Medium post “<a href="https://medium.com/odi-research/bringing-open-source-principles-to-ai-data-through-croissant-6192f02661da">Bringing Open Source Principles to AI Data through Croissant</a>“, shares why embracing Croissant is a decisive step toward an open-source AI future where transparency and collective advancement are the norms. We are republishing the Medium post here for the community. To get involved in the Croissant working group join it <a href="/working-groups/data/croissant/">here</a>.</p>
+<p><strong>Republished from the ODI research team Medium account (“<a href="https://medium.com/odi-research" rel="noreferrer noopener" target="_blank">Canvas</a>“), November 27, 2024, authored by Thomas Carey Wilson</strong>.</p>
+<h2 class="wp-block-heading">Bringing Open Source Principles to AI Data through Croissant</h2>
+<h3 class="wp-block-heading">Introduction</h3>
+<p>Artificial Intelligence (AI) is progressively influencing various sectors, including industries and governmental operations. Despite <a href="https://arxiv.org/html/2405.08597v1">some risks</a>, its potential can be unlocked by <a href="https://spectrum.ieee.org/open-source-ai-good">greater, more responsible, openness</a> – enabling freedom, transparency, and collaboration. The Open Source Initiative’s (OSI) <a href="https://opensource.org/ai/open-source-ai-definition">Open Source AI Definition</a> seeks to bring these core principles to AI systems. To our delight, central to this mission is the availability and standardisation of AI data, in addition to models and weights. This is where MLCommons’ <a href="https://docs.mlcommons.org/croissant/docs/croissant-spec.html">Croissant</a> comes into play. Croissant is a community-driven metadata standard that simplifies how datasets are used in machine learning (ML), making them more accessible, understandable, and shareable. </p>
+<h3 class="wp-block-heading">Understanding the Open Source AI Definition</h3>
+<p>The Open Source AI Definition extends the foundational freedoms of open source software to AI systems. It outlines four essential freedoms:</p>
+<ul class="wp-block-list">
+<li><strong>Use</strong>: the right to use the AI system for any purpose without seeking permission.</li>
+<li><strong>Study</strong>: examining the system’s workings by accessing its components.</li>
+<li><strong>Modify</strong>: the freedom to alter the system to change its outputs or behaviour.</li>
+<li><strong>Share</strong>: the right to distribute the system to others, with or without modifications, for any purpose.</li>
+</ul>
+<p>These freedoms apply not only to complete AI systems but also to their components, such as models, data, and parameters. The OSI explains that a critical enabler of these freedoms is ensuring access to the “preferred form to make modifications,”- the essential resources required for others to understand and alter certain aspects of the AI system.</p>
+<p>This includes providing detailed information about the data used to train the system (“data information”), the complete source code for training and running the system (“code”), and the model parameters like weights or configuration settings (“parameters”). Among these, data information is particularly crucial because it empowers users to study and modify AI systems by understanding the data foundation upon which they are built- a core area where Croissant makes a significant contribution.</p>
+<p>We value the focus on data transparency but suggest, as highlighted in our <a href="https://theodi.org/news-and-events/blog/a-data-for-ai-taxonomy/">data for AI taxonomy</a>, specifying what measures enabling transparency could look like for different data types in AI systems. This can support more equitable access, informed debate, and the implementation of responsible practices across the AI ecosystem.</p>
+<h3 class="wp-block-heading">Croissant’s alignment with the Open Source AI Definition</h3>
+<p>Croissant, as an open-source tool, ensures that ML datasets are <a href="https://www.nature.com/articles/sdata201618">FAIR</a> (findable, accessible, interoperable, and reusable), aligning with open science and open data practices. It embodies the principles of the Open Source AI Definition by providing a standardized, machine-readable format for ML dataset metadata. Here’s how Croissant supports each of the core freedoms and data information requirements:</p>
+<h3 class="wp-block-heading">Use</h3>
+<p>To be useful, core Croissant metadata should be openly available for all AI datasets, even if the datasets themselves cannot be made public. For an open-source AI model based on open data, Croissant can enable free use of AI datasets by providing detailed metadata that makes datasets easier to find and utilize. Once the required dataset(s) are located, it allows practitioners to quickly understand data collection methods, structures, and processing steps by standardizing how datasets are described. This ease of access and clarity empowers users to employ datasets for any purpose without needing permission or facing unnecessary barriers.</p>
+<p>Moreover, Croissant’s design ensures interoperability by leveraging its attributes and ensuring tools understand what those attributes mean. The use of widely recognized vocabularies like <a href="https://schema.org/">schema.org</a> allows integration with existing data and metadata management tools, such as data crawlers, search engines, data catalogues, and metadata assurance systems. This aligns with the Open Source AI Definition’s emphasis on freedom of use by enabling <a href="/2024/03/croissant_metadata_announce/">seamless integration</a> across various ML frameworks like PyTorch, TensorFlow, and JAX.</p>
+<h3 class="wp-block-heading">Study</h3>
+<p>Studying an AI system requires access to detailed information about its components. Croissant facilitates this by offering rich metadata that supports a range of responsible AI use cases, including the structured discovery of datasets, representation of human contributions, and analysis of data diversity and bias. Specifically, it provides:</p>
+<ul class="wp-block-list">
+<li><strong>Dataset-level information</strong>: Includes descriptions, licenses, creators, and versioning.</li>
+<li><strong>Resources</strong>: Details about files and file sets within the dataset.</li>
+<li><strong>RecordSets</strong>: Structures that describe how data is organized, including fields and data types.</li>
+</ul>
+<p>For example, Croissant enables researchers to analyze the demographic characteristics of annotators and contributors to assess dataset diversity or potential biases. For this purpose and others, the inclusion of data types, hierarchical record sets, and fields supports machine \interoperability, allowing tools to interpret and integrate datasets effectively.</p>
+<h3 class="wp-block-heading">Modify</h3>
+<p>Croissant’s open and extensible format encourages modification and adaptation. Users can:</p>
+<ul class="wp-block-list">
+<li><strong>Extend metadata</strong>: Croissant is designed to be modular, allowing for extensions like the <a href="https://www.earthdata.nasa.gov/news/blog/introducing-croissant-format-machine-learning-datasets">Geo-Croissant extension</a>, which captures information specific to geospatial data.</li>
+<li><strong>Adapt datasets</strong>: the standardization of metadata means that datasets can be modified more easily, whether by adding new data, altering existing records, or adjusting data structures.</li>
+<li><strong>Integrate with tools</strong>: Croissant metadata can be edited through a <a href="https://huggingface.co/spaces/MLCommons/croissant-editor">visual editor</a> or a <a href="https://pypi.org/project/mlcroissant/">Python library</a>, making it accessible for developers to modify datasets programmatically.</li>
+<li><strong>Enable interoperability across repositories</strong>: Croissant acts as a glue between platforms like Kaggle and Hugging Face, providing adapters that enable seamless dataset interchange while retaining provenance and versioning information for compatibility across frameworks.</li>
+</ul>
+<p>For example, if a practitioner wants to add new fields to a dataset or alter the way data is processed, Croissant’s standardized format makes these modifications straightforward. The ability to represent complex data types and transformations within the metadata ensures that changes are accurately captured and can be shared with others.</p>
+<h3 class="wp-block-heading">Share</h3>
+<p>Sharing is at the heart of open source, and Croissant facilitates this by making datasets and their metadata easily distributable. The use of <a href="https://json-ld.org/">JSON-LD</a> and alignment with schema.org means that metadata can be embedded in web pages, <a href="https://research.google/blog/croissant-a-metadata-format-for-ml-ready-datasets/">enabling search engines</a> to index and discover datasets. Croissant also supports:</p>
+<ul class="wp-block-list">
+<li><strong>Portability</strong>: Croissant datasets can be seamlessly loaded into different ML frameworks, promoting sharing across platforms.</li>
+<li><strong>Collaboration</strong>: Croissant fosters collaboration among practitioners, researchers, and organizations by providing a common language for dataset metadata.</li>
+</ul>
+<p>An illustrative example is how Croissant enables dataset repositories to infer metadata from existing documentation like <a href="https://dl.acm.org/doi/fullHtml/10.1145/3531146.3533231">data cards</a>, making it easier to publish and share datasets with metadata attached.</p>
+<h3 class="wp-block-heading">Data information compliance</h3>
+<p>As for the practical requirements which enable these freedoms, the Open Source AI Definition places significant emphasis on data information, requiring:</p>
+<ol class="wp-block-list">
+<li><strong>A complete description of all data used for training</strong>: Croissant provides a detailed schema for dataset-level information, including descriptions, licenses, creators, and data versions. It also specifies how to represent resources like files and file sets, ensuring that all data used in training is thoroughly documented.</li>
+<li><strong>Listing of publicly available training data</strong>: through the distribution property and detailed resource descriptions, Croissant makes it clear where data is stored and how it can be accessed. The use of URLs and content descriptions aligns with the requirement to list publicly available data and where to obtain it.</li>
+<li><strong>Listing of training data obtainable from third parties</strong>: Croissant’s metadata can include references to external data sources, including third-party datasets. Specifying licenses and access URLs ensures that users know how to obtain additional data, even if it requires a fee.</li>
+</ol>
+<p>Moreover, Croissant’s support for <a href="https://www.techtarget.com/searchsoftwarequality/definition/versioning#:~:text=Versioning%20is%20the%20creation%20and,are%20improved%2C%20upgraded%20or%20customized.">versioning</a> and <a href="https://www.techtarget.com/searchsecurity/definition/checksum#:~:text=A%20checksum%20is%20a%20value,running%20a%20cryptographic%20hash%20function.">checksums</a> addresses the need for transparency in data changes over time. Croissant ensures that users can verify the integrity of data and understand its provenance by documenting dataset versions and providing file checksums.</p>
+<h3 class="wp-block-heading">Conclusion</h3>
+<p>Croissant epitomizes the core principles of the Open Source AI Definition by supporting AI datasets to be fully open, accessible, and adaptable. Through its standardized format, Croissant empowers everyone to use, study, modify, and share AI data freely- driving innovation, fostering collaboration, and building trust in AI systems. While details on how the Open Source AI Definition will work in practice <a href="https://www.itpro.com/software/open-source/new-definition-of-open-source-ai-is-flawed-experts-say#:~:text=A%20new%20definition%20for%20'Open,must%20be%20shared%20and%20disclosed.">are still emerging</a>, embracing Croissant is a decisive step toward an open-source AI future where transparency and collective advancement are the norms.</p>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/croissant/">Croissant</a>
+<a class="tag tag--pill" href="/category/datasets/">Datasets</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>MLCommons, republished from Thomas Carey Wilson Medium post</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Bringing+Open+Source+Principles+to+AI+Data+through+Croissant&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2024%2F12%2Fcroissant-medium-post%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2024%2F12%2Fcroissant-medium-post%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F12%2Fcroissant-medium-post%2F&amp;title=Bringing+Open+Source+Principles+to+AI+Data+through+Croissant" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Bringing+Open+Source+Principles+to+AI+Data+through+Croissant&amp;url=https%3A%2F%2Fmlcommons.org%2F2024%2F12%2Fcroissant-medium-post%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/02/croissant-1-1-standard/">
+<img alt="Croissant 1.1 adds machine-actionable provenance, vocabulary interoperability, and automated governance to the ML dataset standard—making 700K+ datasets agent-ready." class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/02/2.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/02/croissant-1-1-standard/">
+        What’s New in Croissant 1.1: Extensible, Agent-Ready ML Dataset Standard      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">February 12, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/12/medperf-adds-webui-capabilities/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1080" sizes="(max-width: 1080px) 100vw, 1080px" src="/wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px.png" srcset="/wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px.png 1080w, /wp-content/uploads/2025/12/agenticshot-400-x-300-px-1080-x-1080-px-768x768.png 768w" width="1080"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/12/medperf-adds-webui-capabilities/">
+        MedPerf adds WebUI capabilities to make federated benchmarking more user-friendly      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">December 9, 2025</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/10/croissant-mcp/">
+<img alt="croissant logo" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="736" sizes="(max-width: 1231px) 100vw, 1231px" src="/wp-content/uploads/2025/02/croissantqablog.png" srcset="/wp-content/uploads/2025/02/croissantqablog.png 1231w, /wp-content/uploads/2025/02/croissantqablog-300x179.png 300w, /wp-content/uploads/2025/02/croissantqablog-1024x612.png 1024w, /wp-content/uploads/2025/02/croissantqablog-768x459.png 768w" width="1231"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/10/croissant-mcp/">
+        Metadata, Meet Datasets: Croissant and MCP in Action      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">October 1, 2025</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2025/06/aaai2025/">
+<img alt="AAAI 2025: Datasets, evaluators and reducing AI Risk" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="768" sizes="(max-width: 1024px) 100vw, 1024px" src="/wp-content/uploads/2025/06/Croissant-Gains-Momentum-within-the-Data-Community-Presentation-43.png" srcset="/wp-content/uploads/2025/06/Croissant-Gains-Momentum-within-the-Data-Community-Presentation-43.png 1024w, /wp-content/uploads/2025/06/Croissant-Gains-Momentum-within-the-Data-Community-Presentation-43-768x576.png 768w" width="1024"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2025/06/aaai2025/">
+        Emerging themes from AAAI 2025: standardisation, evaluation &amp; collaboration in AI safety      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">June 3, 2025</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/croissant/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

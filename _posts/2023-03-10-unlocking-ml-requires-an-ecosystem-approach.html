@@ -1,0 +1,312 @@
+---
+layout: post
+permalink: "/2023/03/unlocking-ml-requires-an-ecosystem-approach/"
+title: "Perspective: Unlocking ML requires an ecosystem approach"
+description: "Considerable innovation is taking place across the ML research-to-production life cycle, it often occurs organically and in silos, resulting in uneven impact and a low transfer of innovation across industry verticals. A handful of technology companies are experiencing benefits from deploying cutting-edge ML at scale, while others are still learning to operationalize it. MLCommons is leading an ecosystem approach."
+image: "/wp-content/uploads/2024/10/Unlocking-ML-Blog-Post.png"
+image_width: 814
+image_height: 448
+body_class: "wp-singular post-template-default single single-post postid-223 single-format-standard wp-embed-responsive wp-theme-mlcommons no-sidebar"
+modified: 2025-03-13T00:49:44+00:00
+canonical_path: "/2023/03/unlocking-ml-requires-an-ecosystem-approach/"
+---
+
+<div class="insight-banner">
+<div class="wrapper">
+<p class="h5">Insights</p>
+</div>
+</div>
+<article class="insight">
+<div class="insight__content">
+<header class="insight__hd">
+<h1 class="h2">Perspective: Unlocking ML requires an ecosystem approach</h1>
+<div class="insight__excerpt"><p>Factories need good roads to deliver value</p>
+</div>
+<span class="insight__date">March 10, 2023</span>
+<figure class="insight__media">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="448" sizes="(max-width: 814px) 100vw, 814px" src="/wp-content/uploads/2024/10/Unlocking-ML-Blog-Post.png" srcset="/wp-content/uploads/2024/10/Unlocking-ML-Blog-Post.png 814w, /wp-content/uploads/2024/10/Unlocking-ML-Blog-Post-300x165.png 300w, /wp-content/uploads/2024/10/Unlocking-ML-Blog-Post-768x423.png 768w" width="814"/> </figure>
+</header>
+<div class="post-content">
+<p>Over the past 10 years, machine learning (ML) has grown exponentially, from a small research field to a broad community spanning universities, technology platforms, industries, nonprofits, and governments. The global funding (PE/VC) in AI companies increased by 390% from $16 billion in 2015 to $79 billion in 2022.<sup>[1]</sup> Recent advances in ML have made it possible for machines to not only consume but also create content to a level that approaches what humans can do. This capability is sometimes called Generative AI<sup>[2]</sup>. This is primarily enabled by foundation models<sup>[3]</sup> – large, pre-trained models trained on copious amounts of diverse data through self-supervised learning that can be adapted to a wide array of downstream tasks. The disruptive potential of foundation models lies in their ability to achieve state-of-the-art performance on tasks with little or no task-specific training required (though such “fine-tuning” further improves capabilities).</p>
+<p>While considerable innovation is taking place across the ML research-to-production life cycle, it often occurs organically and in silos, resulting in uneven impact and a low transfer of innovation across industry verticals. A handful of technology companies are experiencing benefits from deploying cutting-edge ML at scale, while others are still learning to operationalize it: to quote one study, nearly 80 percent of AI solutions are abandoned because companies struggle to scale them.<sup>[4]</sup> Even in companies with advanced ML capabilities, there is considerable friction and uncertainty within the ML development cycle. Reasons for this include:</p>
+<ul class="wp-block-list">
+<li>ML has a fundamentally different programming paradigm than traditional software. In traditional software engineering, a programmer writes explicit instructions for the computer to execute, while in machine learning—especially for deep neural networks—the programmer provides a data set and specifies a model architecture and other training code from which the program learns the desired behavior. While this is an incredibly powerful programming tool, it creates an inherent unpredictability that must be accounted for throughout the ML development life cycle.</li>
+<li>The ML programming paradigm requires a very different development cycle. The best practice for traditional software development uses a collaborative, flexible, agile methodology and the scrum framework, whereby teams make rapid, incremental advancements toward well-defined goals. ML development, by contrast, is relatively opaque and unpredictable; in effect, data is the new code, and the quality and quantity of data determine the ML’s functionality—though this connection is still poorly understood. Teams continuously revisit data sets and retrain models as they move ML innovations from research into production – a process we term the “ML development flywheel” (Exhibit 1).</li>
+<li>ML lacks a mature <em>ecosystem</em> – a set of shared tools, resources, standards, and best practices – to support this development cycle. Traditional computer programming has had decades to develop an ecosystem that has become so prevalent that nearly 80 percent of all sites on the internet today rely on a common software stack<sup>[5]</sup>. ML development, however, is still considered an art as much as a science, often requiring a custom solution for each new problem and highly experienced engineers who can try various techniques gained through experience to arrive at the desired model behavior and convergence.</li>
+</ul>
+<p></p>
+<h3 class="wp-block-heading" id="exhibit-1-ml-development-flywheel">Exhibit 1: ML Development Flywheel</h3>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-168" decoding="async" src="/wp-content/uploads/2024/10/image-5-1024x576.png"/></figure>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-218" decoding="async" src="/wp-content/uploads/2024/10/image-12.png"/></figure>
+<p></p>
+<p>The result is that the ML field today resembles the internet of the late 1990s. It has high potential but uneven impact, knowledge is spread across myriad organizations and individuals, and programming requires a collection of custom, often vertically integrated tech stacks.</p>
+<p>Motivated by the challenge of increasing ML’s impact in society, the MLCommons Association collaborated with several partners on a high-level analysis of how to develop a healthier ML ecosystem (Exhibit 2). We wanted to answer two key questions—where are the opportunities for unlocking ML’s greatest impact on society, and what are the best ways to address them—with the goal of providing a perspective on how various ML ecosystem players, including enterprises and technology hyperscalers,<sup>[6]</sup> can contribute to driving greater ML adoption.</p>
+<p></p>
+<h3 class="wp-block-heading" id="exhibit-2-types-of-ml-ecosystem-players">Exhibit 2: Types of ML Ecosystem players</h3>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-169" decoding="async" src="/wp-content/uploads/2024/10/image-6-1024x576.png"/></figure>
+<p>We interviewed 32 experts across these ML ecosystem players<sup>[7]</sup>—including engineers and product managers from leading tech companies, business leaders, the heads of industry and civil-society groups, and academics—to explore the challenges they face in developing ML and attempt to prioritize solutions for addressing them.</p>
+<p></p>
+<h2 class="wp-block-heading" id="opportunities-to-improve-ml">Opportunities to improve ML</h2>
+<h3 class="wp-block-heading" id="exhibit-3-opportunities-to-improve-ml-fall-into-three-broad-categories">Exhibit 3: Opportunities to improve ML fall into three broad categories</h3>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<figure class="wp-block-image size-large is-resized"><img alt="" class="wp-image-170" decoding="async" src="/wp-content/uploads/2024/10/image-7-1024x536.png" style="width:702px;height:367px"/></figure>
+</div>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-171" decoding="async" src="/wp-content/uploads/2024/10/image-8-1024x536.png"/></figure>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-172" decoding="async" src="/wp-content/uploads/2024/10/image-9-1024x536.png"/></figure>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-173" decoding="async" src="/wp-content/uploads/2024/10/image-10-1024x536.png"/></figure>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-174" decoding="async" src="/wp-content/uploads/2024/10/image-11-1024x536.png"/></figure>
+</div>
+</div>
+</div>
+<p>Opportunities to unlock the full impact of ML at scale fall into three categories: increasing the capabilities of ML technology, broadening access to and adoption of ML, and ensuring that the results of ML benefit society (Exhibit 3). All ecosystem players have a role to play for ML to reach its full potential, and contributions can be in the form of tools, data, funding, education, training, benchmarks, best practices, partnerships and coalitions, and governance and policy.</p>
+<h2 class="wp-block-heading" id="deep-dives-on-critical-ecosystem-areas-to-improve">Deep dives on critical ecosystem areas to improve</h2>
+<p>In this section, we discuss three key opportunities that emerged in our discussions with business leaders and ML practitioners: data discoverability, access, and quality; operational scaling and hardening; and ethical applied ML.</p>
+<h3 class="wp-block-heading" id="data-discoverability-access-and-quality-ml-developer-productivity-is-data-limited-but-public-data-is-primitive-and-data-tools-are-poor">Data discoverability, access, and quality: ML developer productivity is data-limited, but public data is primitive and data tools are poor</h3>
+<p>ML developers face two broad categories of data challenges:</p>
+<ul class="wp-block-list">
+<li><strong>Finding, accessing, and labeling data.</strong> Developers need to locate relevant data, gain access to it—which can be especially difficult if it’s held by multiple organizations—format it for consistency, and sometimes efficiently and correctly label it.</li>
+<li><strong>Making data useful.</strong> Collected data can be incomplete, incorrect, biased, or misleading in numerous ways, problems which are hard to detect prior to deployment.</li>
+</ul>
+<p>These challenges are exacerbated by the relatively low investment companies are making in public ML data (compared with the substantial investment in model development), the nonexistent to primitive nature of metrics and standards for ML data sets, and the lack of a widely used tool stack for working with data. Opportunities for improving the ML data ecosystem include:</p>
+<ul class="wp-block-list">
+<li><strong>Improving public data sets.</strong> There is opportunity for a network of partners to work together to create open data sets that support multiple contributors and continuous quality improvements. Datasets such as the Pile<sup>[8]</sup> and LAION<sup>[9]</sup> are early, promising examples of the potential of this approach, though other issues such as licensing still need to be addressed. One estimate states that the boost to the economy from adoption of open-data ecosystems in finance could range from about 1 to 1.5 percent of GDP in 2030 in the European Union, the United Kingdom, and the United States, to as much as 4 to 5 percent in India.<sup>[10]</sup> There is a particularly strong need for open datasets that define community consensus on usable public data, serve as tests and benchmarks for different approaches, or address societal issues without commercial interest.</li>
+<li><strong>Increasing data sharing.</strong> Public data sets should be populated by standardizing best practices for anonymizing and releasing data or finding innovative ways to leverage private data without releasing it. For example, MedPerf is an open framework for benchmarking machine learning in the medical domain that securely evaluates medical AI models on distributed healthcare data sets while keeping the data private.<sup>[11]</sup></li>
+<li><strong>Agreeing on common data metrics and standards.</strong> First, metrics, such as DataPerf, should be created that quantify data quality (DataPerf is a benchmark suite for ML datasets and data-centric algorithms<sup>[12]</sup>). Second, data formats and metadata content should be standardized; Google model cards, IBM fact sheets, datasheets for datasets, and the Data Nutrition Project all provide examples of how to do this.<sup>[13]</sup> Third, best practices for ethical data sourcing and consistent licensing should be developed.</li>
+<li><strong>Improving interoperable data-centric tools.</strong> These metrics and standards should be leveraged to improve data quality and reduce costs through a data-development stack of interoperable tools akin to those widely used for code.</li>
+</ul>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-219" decoding="async" src="/wp-content/uploads/2024/10/image-13.png"/></figure>
+<h3 class="wp-block-heading" id="operational-scaling-and-hardening-deploying-models-from-research-into-production-too-often-relies-on-costly-and-fragile-bespoke-solutions">Operational scaling and hardening: deploying models from research into production too often relies on costly and fragile bespoke solutions</h3>
+<p>Delivering stellar results using a prototype model trained on an experimental data set is a significant accomplishment, but putting the model into production to deliver business value brings new challenges that generally fall into two categories:</p>
+<ul class="wp-block-list">
+<li><strong>Building the ML data platform.</strong> Experimental data is often hand-curated or has different characteristics from the actual, production data at a company. As a result, teams need to invest in building persistent pipelines to access and transform production data and design features to approximate those used for the experimental model. Often the new model does not match the evaluation performance of the experimental one and additional work is needed to bring it up to par. An abrupt handoff between the research and production teams can increase the challenge of this work if the team responsible for operationalizing the model into a product is unaware of the context and datasets used in model development. Finally, live data needs to be collected as the model is put through dark launches, live experiments, and full launch, all while monitoring the model output to ensure the query and training distribution match, and it isn’t producing unintended outcomes. Building this end-to-end data story, with an ability to track artifact provenance, requires significant up-front investment before any business impact is realized.</li>
+<li><strong>Navigating infrastructure fragmentation.</strong> Much of the open-source infrastructure used to write ML models and compile them down to hardware-native code was created by researchers for their own specific, fast-changing needs. This has resulted in an ecosystem of toolchains that is highly siloed or patched together using custom bridges, which creates a host of interoperability problems—for example, trying to port a server-side model written in Pytorch to a mobile back-end using TFLite can be a challenging process—and means teams often have to throw out their existing model code and pipelines and start from scratch as their business needs evolve, significantly slowing down development velocity.</li>
+</ul>
+<p>ML tooling innovation is addressing some of these challenges, in the process attracting high levels of VC funding and some of the best talent in the industry. An ecosystem perspective suggests new solutions are needed to accelerate ML adoption:</p>
+<ul class="wp-block-list">
+<li><strong>Data-platform standards and best practices.</strong> Best practices for building robust data platforms could enable a smooth transition from prototyping to live monitoring. While it is common for different companies to use different tools for each stage of the pipeline, data sharing and security standards would ensure these tools work seamlessly together.</li>
+<li><strong>Standard interchange formats.</strong> Decoupling higher and lower parts of the core ML stack could drive interoperability and reduce fragmentation. Developers should be able to design the toolchain (for example, PyTorch framework with XLA compiler) that best meets their needs and works across hardware back-ends. Defining a standard set of operators at various levels of the stack would make ML development much more scalable and make it easier for hardware and software vendors to focus on their strengths rather than on needing to support multiple independent code paths.</li>
+<li><strong>Include people and organizations.</strong> Promising ML applications often fail to gain traction for nontechnical reasons such as a lack of stakeholder involvement during development and skepticism by front-line users during early iterations. Organizations as a whole, not just ML engineering teams, need to be aligned around the ML development flywheel.</li>
+</ul>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-221" decoding="async" src="/wp-content/uploads/2024/10/image-15.png"/></figure>
+<h3 class="wp-block-heading" id="ethical-applied-ml-developers-lack-universally-accepted-standards-technologies-and-benchmarks-to-build-responsible-ml-applications">Ethical applied ML: developers lack universally accepted standards, technologies and benchmarks to build responsible ML applications</h3>
+<p>ML has driven phenomenal advances in many areas, from autonomous vehicles and drug discovery to financial fraud-detection and retail-product recommendations. However, it has also had negative effects, including perpetuating systemic biases<sup>[15]</sup>, making many companies cautious about adopting it. Building a trust-based AI architecture will expand the scope of industries and use cases where ML can be applied and will require work <a href="https://www.mckinsey.com/featured-insights/in-the-balance/from-principles-to-practice-putting-ai-ethics-into-action">across several dimensions</a> – bias and fairness, explainability and transparency, human oversight and accountability, privacy and data ethics, performance and safety, security and sustainability<sup>[16]</sup>. These can be addressed through several approaches:</p>
+<ul class="wp-block-list">
+<li><strong>Privacy-enhancing technologies.</strong> Many tech hyperscalers and open-source communities provide privacy-enhancing technology solutions, such as federated learning and homomorphic encryption, but these solutions lack standardization, which can lead to reinventing the wheel in silos rather than alignment among ecosystem players. A common set of community backed standards can help ensure these technologies are more widely adopted, benefiting everyone.</li>
+<li><strong>Best practices.</strong> There is a need for universally accepted best practices so that organizations with hundreds of models can carry out the full gamut of fairness checks and evaluate data risks. <a href="https://www.mckinsey.com/featured-insights/in-the-balance/from-principles-to-practice-putting-ai-ethics-into-action">Instituting best practices</a> while the technology is still young can minimize problems caused by proprietary systems not “talking” to one another later, help standardize models, and contribute to curbing bias. Early development of such practices can help avoid what occurred with electronic health records; the promise was that they would help patients and providers easily access relevant information, but the reality is that records remain fragmented across platforms, often causing frustration for stakeholders at every level.</li>
+<li><strong>Policy and governance.</strong> Global standards for AI regulation are still being developed and governments, technology companies, and civil society groups can help shape legislation to focus on key principles like transparency, human centricity, contestability, data protection, and fairness. For regulations already in place, there remains an opportunity to provide tools and certifications to help companies implement these guidelines.</li>
+<li><strong>Tools and benchmarks.</strong> There is a need for comprehensive benchmarks tailored to the needs of specific industries for identifying and addressing bias. An example of this is the Monk Skin Tone Scale<sup>[17]</sup> developed and released by Google that can be leveraged to evaluate computer vision datasets and models for skin tone representation. There is also a need for better documentation and artifact tracking at each stage of the ML lifecycle.<sup>[18]</sup></li>
+<li><strong>Education and training.</strong> To accelerate the adoption of tools, benchmarks, and best practices, training resources should be customized to the needs and roles of each of the players involved in each step of ML development flywheel. One example of such a resource is provided by EDM Council, a global association focused on industry-validated trainings and certifications and other practitioner resources.</li>
+</ul>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-222" decoding="async" src="/wp-content/uploads/2024/10/image-16.png"/></figure>
+<p><a href="https://www.theregister.com/2023/01/06/chatgpt_cybercriminals_malicious_code/?utm_source=daily&amp;utm_medium=newsletter&amp;utm_content=article"></a><a href="https://www.csoonline.com/article/3685488/how-ai-chatbot-chatgpt-changes-the-phishing-game.html#:~:text=ChatGPT%20is%20also%20polyglot%20and,and%20increase%20exponentially%20phishing%20attacks.&amp;text=ChatGPT%2C%20OpenAI's%20free%20chatbot%20based,user%20knows%20how%20to%20ask."></a><a href="https://fortune.com/2023/01/24/chatgpt-open-ai-online-propaganda/"></a><a href="https://www.npr.org/2023/01/09/1147549845/gptzero-ai-chatgpt-edward-tian-plagiarism"></a></p>
+<h2 class="wp-block-heading" id="concluding-thoughts">Concluding thoughts</h2>
+<p>The ML field is still nascent—barely 10 years old—and significant work is needed to transform it into an established discipline that achieves its full potential of social and economic impact. Mainstream ML adopters and tech hyperscalers will be key to this endeavor.</p>
+<h3 class="wp-block-heading" id="key-takeaways-for-enterprise-adopters-of-ml">Key takeaways for Enterprise adopters of ML</h3>
+<p>In recent years, the momentum of R&amp;D in AI has been exponential; more than 30 times as many patents were filed in the field in 2021 than in 2015.<sup>[19]</sup> Given this momentum, as well as other factors such as increased investment, AI is not only performing better but also becoming more affordable, leading to increased adoption across industries. According to McKinsey &amp; Company’s Global Survey on the state of AI<sup>[20]</sup> 2022, 50 percent of respondents reported their organizations had adopted AI in at least one function in 2021, compared with 20 percent in 2017. While AI adoption has grown 2.5 times since 2017, it has more recently plateaued. While the consensus is that AI will be a mainstream technology at their companies, a 2020 survey found that only 76 percent of organizations were close to breaking even on their AI investments when considering the costs and not just the benefits.<sup>[21]</sup> To address these challenges and realize the full potential of AI for themselves and other ecosystem players, enterprise adopters could adopt the following strategies:</p>
+<ul class="wp-block-list">
+<li><strong>Reassess the path to ML production.</strong> The path to performance observability and model conformance lies as much in the data that is fueling the infrastructure as it does in the design of the infrastructure itself. Thus, enterprise ML adopters should be as metrics-driven on evaluating data quality as they are on enabling high-performance hardware. This would enable the next level of scale and impact for enterprises. Enterprise adopters could work to prevent bias and drift by building in time for iterative, unpredictable developments and bringing in all relevant organizational stakeholders, including legal and ethics leads, early in the ML development flywheel. This would help organizations identify regulatory requirements up-front, mitigate bias, and communicate clearly about privacy and governance laws.</li>
+<li><strong>Support emerging standards and best practices,</strong> and tailor them to current and future challenges. Many current ML development tools are either domain-specific or don’t scale well when moving from research prototyping to deploying ML at scale. Adopting open-source frameworks and best practices and eschewing one-off solutions can ensure an organization does not get stuck on a tech island as it matures but continues to learn and adapt as tooling solutions, policies, and innovations in the ecosystem evolve and scale.</li>
+<li><strong>Invest in people.</strong> Today’s AI heroes are often just those who write model code. However, enterprises need to ensure that everyone involved in the ML Development Flywheel, such as those who enable the data flow, provide tooling solutions, assure unbiased outcomes, and monitor live operations are also rewarded and upskilled.</li>
+</ul>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-223" decoding="async" src="/wp-content/uploads/2024/10/image-17.png"/></figure>
+<p><sup><a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fn22"></a></sup></p>
+<h3 class="wp-block-heading" id="key-takeaways-for-tech-hyperscalers">Key takeaways for tech hyperscalers</h3>
+<p>As some of the largest investors in ML research, infrastructure, and applications, tech hyperscalers such as Google and Meta are critical to advancing the ML ecosystem. In addition to the significant contributions they already make through university collaborations and open-source projects, we would encourage them to invest in the following:</p>
+<ul class="wp-block-list">
+<li><strong>Support the development of public resources,</strong> especially data sets and tooling, to allow researchers to continue to innovate and communicate as ML technology advances.</li>
+<li><strong>Contribute to legal and business best practices</strong> that help all companies use ML effectively and responsibly. This can be achieved by partnering with mainstream ML adopters to share best practices on translating business problems into ML solutions and providing a solid technical foundation for emerging regulatory frameworks.</li>
+<li><strong>Work cross-organizationally or with industry groups to drive interoperability</strong> in open-source frameworks and tooling. This could enable more companies to participate in ML collaboratively and flexibly, growing overall adoption.</li>
+<li><strong>Encourage efforts to raise public understanding and awareness of AI’s potential for positive societal impact,</strong> such as through research into AI applications for social good and efforts to reduce bias and increase inclusion.</li>
+<li><strong>Be transparent</strong> about the limitations and risks of ML-based solutions.</li>
+</ul>
+<figure class="wp-block-image size-full"><img alt="" class="wp-image-224" decoding="async" src="/wp-content/uploads/2024/10/image-18.png"/></figure>
+<h2 class="wp-block-heading" id="authors">Authors</h2>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p><strong>Peter Mattson</strong> is a Senior Staff Engineer at Google. He co-founded and is President of MLCommons®, and co-founded and was General Chair of the MLPerf™ consortium that preceded it.</p>
+<p><strong>Aarush Selvan</strong> is a Product Manager at Google where he works on Natural Language Processing for the Google Assistant.</p>
+<p><strong>David Kanter</strong> is a co-founder and the Executive Director of MLCommons, where he helps lead the MLPerf benchmarks and other initiatives.</p>
+<p><strong>Vijay Janapa Reddi</strong> is an Associate Professor at Harvard University. His research interests include computer architecture and runtime systems, specifically in the context of autonomous machines and mobile and edge computing system.</p>
+<p><strong>Roger Roberts</strong> is a Partner at McKinsey &amp; Company’s Bay Area office and advises clients in a broad range of industries as they address their toughest technology challenges especially in retail and consumer industries</p>
+<p><strong>Jacomo Corbo</strong> is Founder and co-CEO of PhysicsX, a company building AI generative models for physics and engineering; previously Chief Scientist and Founder of QuantumBlack and a Partner at McKinsey &amp; Company</p>
+<p>Authors would like to thank Bryan Richardson, Chaitanya Adabala Viswa, Chris Anagnostopoulos, Christopher McGrillen, Daniel Herde, David Harvey, Kasia Tokarska, Liz Grennan, Martin Harrysson, Medha Bankhwal, Michael Chui, Michael Rudow, Rasmus Kastoft-Christensen, Rory Walsh, Pablo Illanes, Saurabh Sanghvi, Stephen Xu, Tinashe Handina, Tom Taylor-Vigrass, Yetunde Dada, and Douwe Kiela as well as Adam Yala from University of California, Berkeley, Kasia Chmielinski from Data Nutrition Project and contributors from Google, Harvard University, Hugging Face, Meta AI, and Partnership on AI for their contributions to this article.</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<ol class="wp-block-list">
+<li>Pitchbook <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref1">↩︎</a></li>
+<li><a href="https://www.mckinsey.com/featured-insights/mckinsey-explainers/what-is-generative-ai">https://www.mckinsey.com/featured-insights/mckinsey-explainers/what-is-generative-ai</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref2">↩︎</a></li>
+<li>Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., Bernstein, M. S., Bohg, J., Bosselut, A., Brunskill, E., Brynjolfsson, E., Buch, S., Card, D., Castellon, R., Chatterji, N., Chen, A., Creel, K., Davis, J. Q., Demszky, D., … Liang, P. (2022, July 12). On the opportunities and risks of Foundation models. arXiv.org. Retrieved January 20, 2023, from <a href="https://arxiv.org/abs/2108.07258">https://arxiv.org/abs/2108.07258</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref3">↩︎</a></li>
+<li>“How to operationalize machine learning for maximum business impact: Frameworks for machine learning operationalisation are key,” Wired, in partnership with QuantumBlack, June 12, 2021, <a href="https://www.wired.co.uk/bc/article/mckinsey-machine-learning">https://www.wired.co.uk/bc/article/mckinsey-machine-learning</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref4">↩︎</a></li>
+<li>“Usage statistics of PHP for websites,” W3 Techs, n.d., <a href="https://w3techs.com/technologies/details/pl-php">https://w3techs.com/technologies/details/pl-php</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref5">↩︎</a></li>
+<li>Tech hyperscalers comprises technology companies like Google, Microsoft, and Amazon that are making efforts to scale in software products and services but also expand to numerous industry verticals <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref6">↩︎</a></li>
+<li>Data Nutrition Project, Google, Harvard University, Hugging Face, Meta AI, Partnership on AI, and the University of California, Berkeley <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref7">↩︎</a></li>
+<li><a href="https://pile.eleuther.ai/">https://pile.eleuther.ai/</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref8">↩︎</a></li>
+<li><a href="https://laion.ai/blog/laion-400-open-dataset/">https://laion.ai/blog/laion-400-open-dataset/</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref9">↩︎</a></li>
+<li>White, Olivia, Anu Madgavkar, Zac Townsend, James Manyika, Tunde Olanrewaju, Tawanda Sibanda, and Scott Kaufman. “Financial Data Unbound: The Value of Open Data for Individuals and Institutions.” McKinsey &amp; Company June 29, 2021. <a href="https://www.mckinsey.com/industries/financial-services/our-insights/financial-data-unbound-the-value-of-open-data-for-individuals-and-institutions">https://www.mckinsey.com/industries/financial-services/our-insights/financial-data-unbound-the-value-of-open-data-for-individuals-and-institutions</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref10">↩︎</a></li>
+<li>Alexandros Karargyris et al., “MedPerf: Open benchmarking platform or medical artificial intelligence using federated evaluation,” n.d., <a href="https://arxiv.org/ftp/arxiv/papers/2110/2110.01406.pdf">https://arxiv.org/ftp/arxiv/papers/2110/2110.01406.pdf</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref11">↩︎</a></li>
+<li><a href="https://dataperf.org/">https://dataperf.org/</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref12">↩︎</a></li>
+<li>“The value of a shared understanding of AI models,” n.d., <a href="https://modelcards.withgoogle.com/about">https://modelcards.withgoogle.com/about</a>; Michael Hind, “IBM FactSheets further advances trust in AI,” July 9, 2020, <a href="https://www.ibm.com/blogs/research/2020/07/aifactsheets/">https://www.ibm.com/blogs/research/2020/07/aifactsheets/</a>; Timnet Gebru et al., “Datasheets for datasets,” Cornell University, March 23, 2018, <a href="https://arxiv.org/abs/1803.09010">https://arxiv.org/abs/1803.09010</a>; “The Data Nutrition Project,” n.d., <a href="https://datanutrition.org/">https://datanutrition.org/</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref13">↩︎</a></li>
+<li><a href="https://openai.com/pricing">https://openai.com/pricing</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref14">↩︎</a></li>
+<li>Silberg, Jake, and James Manyika. “Tackling Bias in Artificial Intelligence (and in Humans).” McKinsey &amp; Company, July 22, 2020. <a href="https://www.mckinsey.com/featured-insights/artificial-intelligence/tackling-bias-in-artificial-intelligence-and-in-humans">https://www.mckinsey.com/featured-insights/artificial-intelligence/tackling-bias-in-artificial-intelligence-and-in-humans</a>. <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref15">↩︎</a></li>
+<li><a href="https://www.mckinsey.com/featured-insights/in-the-balance/from-principles-to-practice-putting-ai-ethics-into-action">https://www.mckinsey.com/featured-insights/in-the-balance/from-principles-to-practice-putting-ai-ethics-into-action</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref16">↩︎</a></li>
+<li><a href="https://skintone.google/">https://skintone.google/</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref17">↩︎</a></li>
+<li>“Machine learning life cycle,” Partnership on AI, n.d., <a href="https://docs.google.com/presentation/d/1fh4AGTeXRN0hInvoZsYMz7Bb3mgzfZktdGZtKvBRED8/edit#slide=id.gdf40b9b06b_2_491">https://docs.google.com/presentation/d/1fh4AGTeXRN0hInvoZsYMz7Bb3mgzfZktdGZtKvBRED8/edit#slide=id.gdf40b9b06b_2_491</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref18">↩︎</a></li>
+<li>Daniel Zhang et al., “Artificial Intelligence Index Report 2022,” Stanford Institute for Human-Centered AI, Stanford University, March 2022, <a href="https://aiindex.stanford.edu/wp-content/uploads/2022/03/2022-AI-Index-Report_Master.pdf">https://aiindex.stanford.edu/wp-content/uploads/2022/03/2022-AI-Index-Report_Master.pdf</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref19">↩︎</a></li>
+<li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2022-and-a-half-decade-in-review">https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-in-2022-and-a-half-decade-in-review</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref20">↩︎</a></li>
+<li>“2021 AI Predictions: No uncertainty here,” PwC, October 2020, <a href="https://www.pwc.com/mt/en/publications/technology/ai-predictions-2021/ai-predictions-2021-no-uncertainty-here.html">https://www.pwc.com/mt/en/publications/technology/ai-predictions-2021/ai-predictions-2021-no-uncertainty-here.html</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref21">↩︎</a></li>
+<li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/generative-ai-is-here-how-tools-like-chatgpt-could-change-your-business">https://www.mckinsey.com/capabilities/quantumblack/our-insights/generative-ai-is-here-how-tools-like-chatgpt-could-change-your-business</a> <a href="/2023/03/unlocking-ml-requires-an-ecosystem-approach/#fnref22">↩︎</a></li>
+</ol>
+</div>
+</div>
+<div class="insight__sidebar">
+<p class="subheading">Category</p>
+<a class="tag tag--pill" href="/category/mlperf-inference/">MLPerf Inference</a>
+<a class="tag tag--pill" href="/category/mlperf-training/">MLPerf Training</a>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insight__authors">
+<p class="subheading mb-2">Authors</p>
+<p>Peter Mattson, Aarush Selvan, David Kanter, Vijay Janapa Reddi, Roger Roberts and Jacomo Corbo</p>
+</div>
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<div class="insights-share">
+<p class="subheading mb-2">Share</p>
+<ul class="social-list">
+<li>
+<a href="?subject=Check+out+this+post+from+MLCommons%3A+Perspective%3A+Unlocking+ML+requires+an+ecosystem+approach&body=Read+the+article+on+mlcommons.org+here%3A+https%3A%2F%2Fmlcommons.org%2F2023%2F03%2Funlocking-ml-requires-an-ecosystem-approach%2F" target="_blank">
+<span class="sr-only">Share via email</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM20 7.23792L12.0718 14.338L4 7.21594V19H20V7.23792ZM4.51146 5L12.0619 11.662L19.501 5H4.51146Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmlcommons.org%2F2023%2F03%2Funlocking-ml-requires-an-ecosystem-approach%2F" target="_blank">
+<span class="sr-only">Share on facebook</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fmlcommons.org%2F2023%2F03%2Funlocking-ml-requires-an-ecosystem-approach%2F&amp;title=Perspective%3A+Unlocking+ML+requires+an+ecosystem+approach" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share LinkedIn</span>
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.94146 4.99993C6.94109 5.81424 6.44706 6.54702 5.69232 6.85273C4.93758 7.15845 4.07285 6.97605 3.50588 6.39155C2.93891 5.80704 2.78293 4.93715 3.11148 4.19207C3.44004 3.44699 4.18752 2.9755 5.00146 2.99993C6.08253 3.03238 6.94195 3.91837 6.94146 4.99993ZM7.00146 8.47993H3.00146V20.9999H7.00146V8.47993ZM13.3215 8.47993H9.34146V20.9999H13.2815V14.4299C13.2815 10.7699 18.0515 10.4299 18.0515 14.4299V20.9999H22.0015V13.0699C22.0015 6.89993 14.9415 7.12993 13.2815 10.1599L13.3215 8.47993Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a href="https://twitter.com/intent/tweet?text=Perspective%3A+Unlocking+ML+requires+an+ecosystem+approach&amp;url=https%3A%2F%2Fmlcommons.org%2F2023%2F03%2Funlocking-ml-requires-an-ecosystem-approach%2F" rel="noopener noreferrer" target="_blank">
+<span class="sr-only">Share on X</span>
+<svg fill="none" height="22" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z" fill="#11141F"></path>
+</svg>
+</a>
+</li>
+<li>
+<a class="js-copy-text" href="" target="_blank">
+<span class="sr-only">Copy link</span>
+<svg class="copy-text__copy" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.3643 15.5356L16.9501 14.1214L18.3643 12.7072C20.3169 10.7546 20.3169 7.58872 18.3643 5.6361C16.4117 3.68347 13.2458 3.68347 11.2932 5.6361L9.87898 7.05031L8.46477 5.6361L9.87898 4.22188C12.6127 1.48821 17.0448 1.48821 19.7785 4.22188C22.5122 6.95555 22.5122 11.3877 19.7785 14.1214L18.3643 15.5356ZM15.5358 18.3641L14.1216 19.7783C11.388 22.5119 6.9558 22.5119 4.22213 19.7783C1.48846 17.0446 1.48846 12.6124 4.22213 9.87874L5.63634 8.46452L7.05056 9.87874L5.63634 11.293C3.68372 13.2456 3.68372 16.4114 5.63634 18.3641C7.58896 20.3167 10.7548 20.3167 12.7074 18.3641L14.1216 16.9498L15.5358 18.3641ZM14.8287 7.75742L16.243 9.17163L9.17188 16.2427L7.75766 14.8285L14.8287 7.75742Z" fill="#11141F"></path>
+</svg>
+<svg class="copy-text__check" fill="currentColor" viewbox="0 0 24 24"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg>
+</a>
+</li>
+</ul>
+<script>
+        document.querySelector('.js-copy-text').addEventListener('click', function(event) {
+          event.preventDefault();
+          const postUrl = window.location.href;
+          navigator.clipboard.writeText(postUrl).then(() => {
+            $('.js-copy-text').addClass('success');
+            setTimeout(function(){
+              $('.js-copy-text').removeClass('success');
+            }, 3000);
+          }).catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+        });
+
+      </script>
+</div>
+</div>
+</article>
+<aside class="wrapper insights-related">
+<hr class="wp-block-separator has-alpha-channel-opacity alignfull"/>
+<h4>Related Insights</h4>
+<div class="related-insights-list">
+<article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/05/againmoe.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/05/deepseek-v3-training-v6-0/">
+        DeepSeek-V3: A Large-Scale MoE Pretraining Benchmark for MLPerf Training v6.0      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">May 5, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/04/INF6BLOGHERO.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/04/mlperf-inference-v6-0-results/">
+        MLCommons Releases New MLPerf Inference v6.0 Benchmark Results      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">Blog</span>
+<span class="dot"></span>
+<span class="insight-preview__date">April 1, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/sazzzz.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-inference-gpt-oss/">
+        A new GPT-OSS benchmark and DeepSeek R1 updates for latency-optimized reasoning      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 24, 2026</span>
+</div>
+</div>
+</article> <article class="insight-preview insight-preview--stacked">
+<figure>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" src="/wp-content/uploads/2026/03/Endpoints-Blog.svg"/> </a>
+</figure>
+<div>
+<h3>
+<a href="/2026/03/mlperf-endpoints-gen-ai-benchmarking/">
+        Standardizing Generative AI Service Evaluation: An API-Centric Benchmarking Approach      </a>
+</h3>
+<div class="insight-preview__meta">
+<span class="insight-preview__cat">News</span>
+<span class="dot"></span>
+<span class="insight-preview__date">March 19, 2026</span>
+</div>
+</div>
+</article> </div>
+<div class="mt-4">
+<a class="btn btn--black-outline" href="/category/mlperf-inference/">
+<span>View All</span>
+</a>
+</div>
+</aside>
+

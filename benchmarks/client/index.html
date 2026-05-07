@@ -1,0 +1,227 @@
+---
+layout: benchmark
+title: "MLPerf Client Benchmark"
+description: "MLPerf Client is a new benchmark developed valuate the performance of large language models (LLMs) and other AI workloads on personal computers–from laptops and desktops to workstations."
+image: "/wp-content/uploads/2024/12/image-7.png"
+image_width: 1093
+image_height: 544
+body_class: "wp-singular benchmarks-template-default single single-benchmarks postid-1891 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-12-11T15:55:00+00:00
+modified: 2026-04-21T16:09:33+00:00
+canonical_path: "/benchmarks/client/"
+---
+
+<section class="block-hero-benchmark wp-elements-c8dd3f53a70069dc38f5457d9dc8764a wp-block-acf-benchmarkhero has-text-color has-white-color has-background has-ml-blue-background-color" id="block-hero-benchmark-block_c2b71b417b1370638d8e8a880df988a6">
+<div class="hero-benchmark">
+<div class="hero-benchmark__inner">
+<div class="hero-benchmark__title" data-animate="fade">
+<div>
+<p class="subheading">AI benchmark for personal computers</p>
+<h1>MLPerf Client</h1>
+</div>
+</div>
+<div class="hero-benchmark__content">
+<div data-animate="fade">
+<p>MLPerf Client is a benchmark developed collaboratively at MLCommons to evaluate the performance of large language models (LLMs) and other AI workloads on personal computers–from laptops and desktops to workstations. By simulating real-world AI tasks it provides clear metrics for understanding how well systems handle generative AI workloads. The MLPerf Client working group intends for this benchmark to drive innovation and foster competition, ensuring that PCs can meet the challenges of the AI-powered future.</p>
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-white-outline"><a class="wp-block-button__link wp-element-button" href="/working-groups/benchmarks/client/">Join the Working Group</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<h2 class="wp-block-heading">The large language model tests</h2>
+<p>The LLM tests in MLPerf Client make use of several different language models. Large language models are one of the most exciting forms of generative AI available today. LLMs are capable of performing a wide range of tasks based on natural-language interactions. The working group chose to focus its efforts on LLMs because there are many promising use cases for running LLMs locally on client systems, from chat interactions to AI agents, personal information management, and more.</p>
+<p>The benchmark includes multiple tasks that vary the lengths of the input prompts and output responses to simulate different types of language model use.</p>
+<figure class="wp-block-table is-style-tight has-small-font-size" style="padding-right:var(--wp--preset--spacing--2);padding-left:var(--wp--preset--spacing--2)"><table class="has-fixed-layout"><tbody><tr><td><strong>Tasks</strong></td><td><strong>Model</strong></td><td><strong>Datasets</strong></td><td><strong>Mode</strong></td><td><strong>Quality</strong></td></tr><tr><td>Code analysis<br/>Content generation<br/>Creative writing<br/>Summarization, light<br/>Summarization, moderate<br/>Summarization, intermediate*<br/>Summarization, substantial*<br/></td><td>Llama 3.1 8B Instruct<br/>Phi 3.5 Mini Instruct<br/>Llama 2 7B Chat*<br/>Phi 4 Reasoning 14B*</td><td>OpenOrca,<br/>GovReport,<br/>MLPerf Client source code</td><td>Single stream</td><td>MMLU score</td></tr></tbody></table><figcaption class="wp-element-caption"><em>* Extended components</em></figcaption></figure>
+<p>The tasks and models marked as extended or experimental are not part of the base benchmark. They are included as optional extras that can stress a system in different ways, and they may not be fully optimized on all target systems. Users may run these components in order to see how systems handle these workloads. Please note that these AI LLM workloads tend to require a relatively large amount of available memory, so the tests–and the experimental ones in particular–may not run successfully on all client-class systems.</p>
+<p>For more information on how the benchmark works, please see the Q&amp;A section below.</p>
+<h2 class="wp-block-heading">System requirements and acceleration support</h2>
+<p><strong>Supported hardware</strong></p>
+<ul class="wp-block-list">
+<li>AMD Radeon RX 7000 or 9000 series GPUs with 8GB or more VRAM (16GB for extended prompts)</li>
+<li>AMD Ryzen AI 9 series processors:
+<ul class="wp-block-list">
+<li>16GB or more system memory for NPU- or GPU-only configs</li>
+<li>32GB or more system memory recommended for hybrid configs</li>
+</ul>
+</li>
+<li>Intel Arc B-Series GPUs with 10GB or more VRAM</li>
+<li>Intel Core Ultra Series 2 (Lunar Lake, Arrow Lake) or Series 3 (Panther Lake) processors with 16GB or more system memory (32GB for extended workloads)</li>
+<li>NVIDIA GeForce RTX 2000 series or newer GPUs with 8GB or more VRAM (16GB for extended prompts)</li>
+<li>Qualcomm Snapdragon X Elite and X2 Elite platforms with 32GB or more system memory</li>
+<li>Apple iPads with M2-series or newer processors and 16GB of RAM</li>
+<li>Apple Macs with M-series processors and 16GB or more system memory</li>
+</ul>
+<p><strong>Other requirements</strong></p>
+<ul class="wp-block-list">
+<li>Windows 11 x86-64 or Arm, macOS Tahoe 26, iPadOS 26, Ubuntu Linux 24.04 – latest updates recommended</li>
+<li>On Windows systems, the <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version">Microsoft Visual C++ Redistributable</a> must be installed</li>
+<li>200GB free space required on the drive from which benchmark will run</li>
+<li>400GB free space recommended for running all models</li>
+<li>We recommend installing the latest drivers for your system
+<ul class="wp-block-list">
+<li>For AMD NPUs, please use NPU driver version 32.0.203.280 or newer</li>
+<li>For AMD GPUs, please use GPU driver version 32.0.21025.10016 or newer from <a href="https://www.amd.com/en/support/download/drivers.html">here</a></li>
+<li>For Intel NPUs, please use NPU driver version 32.0.100.4621 or newer from <a href="https://www.intel.com/content/www/us/en/download/794734/intel-npu-driver-windows.html">here</a></li>
+<li>For Intel GPUs, please use GPU driver version 32.0.101.8531 or newer from <a href="https://www.intel.com/content/www/us/en/search.html#sort=relevancy&amp;f:@tabfilter=[Downloads]&amp;f:@stm_10385_en=[Graphics]">here</a></li>
+<li>For NVIDIA GPUs, please use driver version 591.86 or newer from <a href="https://www.nvidia.com/en-us/drivers/">here</a></li>
+<li>For Qualcomm SnapDragon X Elite platforms, please use NPU driver version 30.0.143.0 or newer from <a href="https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_HND/Windows/ARM64/1.0.0.11/Qualcomm_Hexagon_NPU_Driver-v1.0.0.11.zip">here</a></li>
+<li>For Qualcomm SnapDragon X2 Elite platforms, please use NPU driver version 30.0.219.1000 or newer from <a href="https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_HND/Windows/ARM64/1.0.0.11/Qualcomm_Hexagon_NPU_Driver-v1.0.0.11.zip">here</a></li>
+</ul>
+</li>
+</ul>
+<h2 class="wp-block-heading">What’s new in MLPerf Client v1.6</h2>
+<p>This release of MLPerf Client has the following new features and capabilities:</p>
+<ul class="wp-block-list">
+<li>Acceleration updates
+<ul class="wp-block-list">
+<li>Updates to key components, including:
+<ul class="wp-block-list">
+<li>Windows ML and the related ONNX Runtime and ORT GenAI components</li>
+<li>Llama.cpp</li>
+</ul>
+</li>
+<li>Runtime updates from IHVs on Windows and Linux</li>
+<li>Runtime updates to MLX+Metal and Llama.cpp+Metal on macOS and iPad<br/></li>
+</ul>
+</li>
+<li>CLI updates
+<ul class="wp-block-list">
+<li>Added a CSV export feature like the one in the GUI application</li>
+</ul>
+</li>
+</ul>
+<ul class="wp-block-list">
+<li>GUI updates
+<ul class="wp-block-list">
+<li>Optimizations to reduce start-up times.</li>
+<li>Added a progress bar indicator at application start.</li>
+<li>Re-architected the application to improve stability.</li>
+<li>Added an option to disable download confirmation prompts when benchmarking starts so subsequent test batches can be dispatched with a single click.</li>
+<li>Introduced new capabilities for tracking and computing memory utilization during execution.</li>
+<li></li>
+</ul>
+</li>
+<li>Support for Phi-4 Reasoning 14B model on Windows ARM</li>
+</ul>
+<h2 class="wp-block-heading">Downloading the benchmark</h2>
+<p>The latest release of MLPerf Client <a href="https://github.com/mlcommons/mlperf_client/releases/tag/v1.6.1">can be downloaded from the GitHub release page</a>. The end-user license agreed is included in the download archive file.</p>
+<p>The iPad version is available for download via <a href="https://apps.apple.com/us/app/mlperf-client/id6747366479">Apple’s App Store</a>.</p>
+<p>The <a href="https://github.com/mlcommons/mlperf_client/">public GitHub repository</a> also contains the source code for MLPerf Client for those who might wish to inspect or modify it. </p>
+<p>More information about how to run the benchmark is provided in the Q&amp;A section below.</p>
+<p></p>
+<h2 class="wp-block-heading">Known issues</h2>
+<ul class="wp-block-list">
+<li>In systems with more than one GPU, like an integrated GPU and a discrete GPU, the GPU-accelerated Windows ML configs may fail to execute properly. The recommended workaround is to disable the GPU you do not wish to test in order to allow proper test execution on the other GPU.</li>
+</ul>
+<ul class="wp-block-list">
+<li>On systems with Qualcomm Snapdragon X Elite processors, the Qualcomm QNN NPU configs will not execute properly. This is expected behavior. The QNN NPU configs are only supported on Qualcomm Snapdragon X2 Elite SoCs.</li>
+</ul>
+<ul class="wp-block-list">
+<li>On some systems with AMD Radeon GPUs, ORT GenAI DML GPU configs may produce memory-related errors when run with extended prompts.</li>
+</ul>
+<p></p>
+<h2 class="wp-block-heading">Where to go for support</h2>
+<p>For help with problems, to request a feature, or simply to ask a question, please <a href="https://github.com/mlcommons/mlperf_client/issues/new/choose">fill out this form</a>. The working group will review and respond as needed.</p>
+<p></p>
+<h2 class="wp-block-heading">Common questions and answers</h2>
+<p><strong>Which elements of the benchmark comprise the official set of tests?</strong></p>
+<p>Here is an overview of the prompts and models in this release of MLPerf Client.</p>
+<p style="margin-right:var(--wp--preset--spacing--5);margin-left:var(--wp--preset--spacing--5)">Models include:</p>
+<figure class="wp-block-table is-style-tight" style="padding-right:var(--wp--preset--spacing--4);padding-left:var(--wp--preset--spacing--4)"><table class="has-fixed-layout"><tbody><tr><td><strong>Model</strong></td><td><strong>Type</strong></td></tr><tr><td>Llama 3.1 8B Instruct</td><td>Base</td></tr><tr><td>Phi 3.5 Mini Instruct</td><td>Base</td></tr><tr><td>Phi 4 Reasoning 14B</td><td>Extended</td></tr><tr><td>Llama 2 7B Chat</td><td>Extended</td></tr></tbody></table></figure>
+<p></p>
+<p>Prompt categories:</p>
+<figure class="wp-block-table is-style-tight" style="padding-right:var(--wp--preset--spacing--2);padding-left:var(--wp--preset--spacing--2)"><table class="has-fixed-layout"><tbody><tr><td><strong>Prompt category</strong></td><td><strong>Type</strong></td><td><strong>Contributes to overall score?</strong></td></tr><tr><td>Code analysis</td><td>Base</td><td>Yes</td></tr><tr><td>Content generation</td><td>Base</td><td>Yes</td></tr><tr><td>Creative writing</td><td>Base</td><td>Yes</td></tr><tr><td>Summarization, light</td><td>Base</td><td>Yes</td></tr><tr><td>Summarization, moderate</td><td>Base</td><td>Yes</td></tr><tr><td>Summarization, intermediate</td><td>Extended</td><td>No</td></tr><tr><td>Summarization, substantial</td><td>Extended</td><td>No</td></tr></tbody></table></figure>
+<p></p>
+<p><strong>Why are some portions of the benchmark marked as “extended” or “experimental?”</strong></p>
+<p>MLPerf Client benchmark typically components fall into one of three categories:</p>
+<p><strong>Base </strong>– These elements form the core of the benchmark. They are a required part of the benchmark and are the only components that can contribute to an official, “tested by MLCommons” MLPerf Client benchmark score. Base components will run on the majority of client systems.</p>
+<p><strong>Extended </strong>–Oftentimes, extended components–like long prompts or large models–may not run on all client class systems due to memory or compute capacity requirements. Having these components available allows MLPerf Client to push the limits of even more capable systems. Extended acceleration paths and models are subject to the same accuracy requirements as base components.</p>
+<p><strong>Experimental </strong>– Including experimental elements in MLPerf Client allows us to incorporate new and potentially interesting developments in AI sooner than we could otherwise. They ship with the benchmark, but the working group has not yet decided to incorporate them into the base or extended set of tests and configs, typically due to limited support or because they were a late addition during development.</p>
+<p>Any results from extended or experimental components will be clearly marked as such when the benchmark outputs them. We would ask end users to note the extended or experimental nature of any of these results they share or publish.</p>
+<p><strong>Which parts of MLPerf Client are extended components?</strong></p>
+<p>The following elements of MLPerf Client v1.5 are considered extended components:</p>
+<ul class="wp-block-list">
+<li><strong>Longer 4K and 8K prompts</strong> – Some configs are included that request the summarization of longer passages of text, with maximum prompt sizes of about 4K and 8K characters. These configs may surpass the limits of some client systems, but those with capable enough hardware can use these prompts to see how their computers handle them.<br/></li>
+<li><strong>The Phi 4 Reasoning 14B-parameter model </strong>– Phi 4 Reasoning 14B is a relatively new model with reasoning capabilities, and it’s almost double the size by parameter count of the other language models in this version of MLPerf Client. Like the long-context prompts, this model may not run on some systems due to its steep memory and computational requirements.<br/></li>
+<li><strong>The Llama 2 7B Chat model </strong>– Because it’s an older model, Llama 2 7B Chat has moved out of the base set of tests into the extended category but remains available for those who wish to test and compare to prior versions of MLPerf Client.</li>
+</ul>
+<p>Because extended components are not part of the base benchmark, they are limited in some ways in how they contribute to reported scores. For instance, 4K and 8K prompts are reported separately and do not contribute to the overall score calculated across prompt categories for each model.</p>
+<p><strong>Which parts of MLPerf Client are experimental?</strong></p>
+<p>The following elements of MLPerf Client are considered extended components:</p>
+<ul class="wp-block-list">
+<li><strong>The Linux version of the benchmark</strong> – The CLI-only Linux version of MLPerf Client.<br/></li>
+<li><strong>The power efficiency testing tools</strong> – These new, CLI-based tools work in conjunction with MLPerf Power to allow users to characterize the energy efficiency of various systems while running the MLPerf Client workloads. </li>
+</ul>
+<p>We welcome feedback on these brand-new capabilities in MLPerf Client and look forward to refining them going forward.</p>
+<p><strong>What do the performance metrics mean?</strong></p>
+<p>The LLM tests produce results in terms of two key metrics. Both metrics characterize important aspects of the user experience. </p>
+<p><strong>Time to first token (TTFT):</strong> This the wait time in seconds before the system produces the first token in response to each prompt. In LLM interactions, the wait for the first output token is typically the longest one in the ensuing response. Following widespread industry practice, we have chosen to report this result separately. For TTFT, lower numbers–and thus lower wait times–are better.</p>
+<p><strong>Tokens per second (TPS):</strong> This is the average rate to produce all of the rest of the tokens in the response, excluding the first one. For TPS, higher output rates are better.</p>
+<p>In a chat-style LLM usage, TTFT is the time you wait until the first character of the response appears, and tokens/s is the rate at which the rest of the response appears. The latency for a complete response is TTFT + TPS * (# of tokens in the response). </p>
+<p><strong>What are the different task categories in the benchmark?</strong></p>
+<p>Here’s a look at the token lengths for the various categories of work included in the benchmark:</p>
+<figure class="wp-block-table is-style-tight" style="padding-right:var(--wp--preset--spacing--3);padding-left:var(--wp--preset--spacing--3)"><table class="has-fixed-layout"><tbody><tr><td><strong>Category</strong></td><td><strong>Approximate</strong><strong><br/></strong><strong>input tokens</strong></td><td><strong>Approximate expected</strong><strong><br/></strong><strong>output tokens</strong></td></tr><tr><td>Content generation</td><td>128</td><td>256</td></tr><tr><td>Creative writing</td><td>512</td><td>512</td></tr><tr><td>Summarization, light</td><td>1024</td><td>128</td></tr><tr><td>Summarization, moderate</td><td>1566</td><td>256</td></tr><tr><td>Code analysis</td><td>2059</td><td>128</td></tr><tr><td>Summarization, intermediate* (~4K)</td><td>3906</td><td>128</td></tr><tr><td>Summarization, substantial* (~8K)</td><td>7631</td><td>128</td></tr></tbody></table><figcaption class="wp-element-caption"><em>* Extended prompts</em></figcaption></figure>
+<p>You may find that hardware and software solutions vary in their performance across the categories, with larger context lengths being more computationally expensive.</p>
+<p>All of the input prompts used in the base categories come from the <a href="https://huggingface.co/datasets/Open-Orca/OpenOrca">OpenOrca data set</a> with the exception of the code-analysis prompt set, which we created from our own open-source code repository. The extended categories contain prompts from the <a href="https://gov-report-data.github.io/">Government Report data set</a>.</p>
+<p><strong>What is a token?</strong></p>
+<p>The fundamental unit of length for inputs and outputs in an LLM is a <em>token</em>. A token is a component part of language that the machine-learning model uses to understand syntax. Tokens can be words, parts of words, or punctuation marks. For instance, complex words like “everyone” could be made up of two tokens, one for “every” and another for “one.”</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="An example of tokenization. Each colored region represents a token." class="wp-image-3913" decoding="async" fetchpriority="high" height="544" sizes="(max-width: 1093px) 100vw, 1093px" src="/wp-content/uploads/2024/12/image-7.png" srcset="/wp-content/uploads/2024/12/image-7.png 1093w, /wp-content/uploads/2024/12/image-7-768x382.png 768w" style="aspect-ratio:2.009258621085763;width:788px;height:auto" width="1093"/></figure>
+<p class="has-text-align-center"><em>An example of tokenization. Each colored region represents a token.</em></p>
+<p>As a rule of thumb, 100 tokens would typically translate into about 75 English words. <a href="https://belladoreai.github.io/llama-tokenizer-js/example-demo/build/">This tokenizer tool</a> will give you a sense of how words and phrases are broken down into tokens. Note that tokenization methods and token counts can vary slightly from one model to the next.</p>
+<p><strong>How is the benchmark optimized for client systems, and how do you ensure quality results?</strong></p>
+<p>Many generative AI models are too large to run in their native form on client systems, so developers often modify them to make them fit in the memory and computational footprints required. This footprint reduction is typically achieved through model <em>quantization</em>–by changing the datatype used for model weights from the original 16- or 32-bit floating-point format (fp16 or fp32) to something more compact. For LLMs in client systems, the 4-bit integer format (int4) is a popular choice.<strong> </strong>Thus, in MLPerf Client, the weights in the  language models have been quantized to the int4 format. This change allows the models to fit and function well on a broad range of client devices, from laptops to desktops and workstations. </p>
+<p>That said, reducing the precision of the weights can also come with a drawback: a reduction in the quality of the AI model’s outputs. Other model optimizations can also impact quality. To ensure that a model’s functionality hasn’t been too compromised by optimization, the MLPerf Client working group chose to impose an accuracy test requirement based on the <a href="https://paperswithcode.com/dataset/mmlu">MMLU dataset</a>. Each accelerated execution path and model included in the benchmark must achieve a passing score on an accuracy test composed of the<em> </em>prompts in the MMLU corpus.</p>
+<p>The accuracy thresholds are as follows:</p>
+<figure class="wp-block-table is-style-regular has-small-font-size" style="padding-right:var(--wp--preset--spacing--5);padding-left:var(--wp--preset--spacing--5)"><table><thead><tr><th>Model</th><th>MMLU accuracy threshold</th></tr></thead><tbody><tr><td>Llama 2 7B Chat</td><td>43</td></tr><tr><td>Llama 3.1 8B Instruct</td><td>52</td></tr><tr><td>Phi 3.5 Mini Instruct</td><td>59</td></tr><tr><td>Phi 4 Reasoning 14B</td><td>70</td></tr></tbody></table></figure>
+<p>The accuracy test is not part of the standard MLPerf Client performance benchmark run because accuracy testing can take quite some time. Instead, the accuracy test is run offline by working group participants in order for an acceleration path to qualify for inclusion in the benchmark release. All of the supported frameworks and models have been verified by MLC to achieve the required accuracy levels.</p>
+<p><strong>How does one run the CLI version of benchmark?</strong></p>
+<p>On Windows 11, the benchmark requires the installation of the Microsoft Visual C++ Redistributable, which is <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version">available for download here</a>. Please install this package before attempting to run MLPerf Client.</p>
+<p>The MLPerf Client benchmark is distributed as a Zip file. Once you’ve downloaded the Zip archive, extract it to a folder on your local drive. Inside the folder you should see a few files, including the MLPerf Client executable and several directories containing JSON config files for specific brands of hardware.</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3584" decoding="async" height="313" sizes="(max-width: 1085px) 100vw, 1085px" src="/wp-content/uploads/2024/12/image-2.png" srcset="/wp-content/uploads/2024/12/image-2.png 1085w, /wp-content/uploads/2024/12/image-2-768x222.png 768w" style="width:1000px" width="1085"/></figure>
+<p>To run MLPerf Client, open a command line instance in the directory where you’ve unzipped the files. In Windows 11 Explorer, if you are viewing the unzipped files, you can right-click in the Explorer window and choose “Open in Terminal” to start a PowerShell session in the appropriate folder.</p>
+<p>The JSON config files specify the acceleration paths and configuration options recommended by each of the participating hardware vendors.</p>
+<p>To run the benchmark, you need to call the benchmark executable while using the -c flag and specify</p>
+<p>ing which config file to use.</p>
+<p>The commands in question are:</p>
+<p><strong>mlperf-windows.exe -c </strong><em>&lt;\path\to\config-filename&gt;</em><strong>.json</strong></p>
+<p>So, for instance, you could run Llama 3.1 8B Instruct via the NVIDIA ONNX Runtime DirectML path by typing:</p>
+<p><strong>mlperf-windows.exe -c .\Llama3.1\NVIDIA_ORTGenAI-DML_GPU.json</strong></p>
+<p>Here’s how that interaction should look:</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3586" decoding="async" height="789" sizes="(max-width: 1600px) 100vw, 1600px" src="/wp-content/uploads/2024/12/image-4.png" srcset="/wp-content/uploads/2024/12/image-4.png 1600w, /wp-content/uploads/2024/12/image-4-768x379.png 768w, /wp-content/uploads/2024/12/image-4-1536x757.png 1536w" style="width:1200px" width="1600"/></figure>
+<p>Once you’ve kicked off the test run, the benchmark should begin downloading the files it needs to run. Those files may take a while to download. For instance, for the ONNX Runtime GenAI path, the downloaded files will total just over 7GB.</p>
+<p>After the downloads are complete, the test begins automatically. While running, there is a progress bar indicating the stage of the benchmark. When complete, the results are displayed as below.</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3587" decoding="async" height="721" sizes="(max-width: 1600px) 100vw, 1600px" src="/wp-content/uploads/2024/12/image-5.png" srcset="/wp-content/uploads/2024/12/image-5.png 1600w, /wp-content/uploads/2024/12/image-5-768x346.png 768w, /wp-content/uploads/2024/12/image-5-1536x692.png 1536w" style="width:1200px" width="1600"/></figure>
+<p><strong>What are these “configuration tested” notifications?</strong></p>
+<p>The MLPerf Client benchmark was conceived as more than just a static test. It offers extensive control and configurability over how it runs, and the MLPerf Client working group encourages its use for experimentation and testing beyond the included configurations. </p>
+<p>However, scores generated with modified executables, libraries, or configuration files are not to be considered comparable to the fully tested and approved configurations shipped with the benchmark application. </p>
+<p>When the benchmark begins to run with one of the standard config files, you should see a notification in the output that looks like this:</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3583" decoding="async" height="78" sizes="(max-width: 992px) 100vw, 992px" src="/wp-content/uploads/2024/12/image-1.png" srcset="/wp-content/uploads/2024/12/image-1.png 992w, /wp-content/uploads/2024/12/image-1-768x60.png 768w" style="width:800px" width="992"/></figure>
+<p>This “Configuration tested by MLCommons” note means that both the executable program and the JSON config file you are using have been tested and approved by the MLPerf Client working group ahead of the release of the benchmark application. This testing process involves peer review among the organizations participating in the development of the MLPerf Client benchmark. It also includes MMLU-based accuracy testing. <strong>Only scores generated with this “configuration tested” notice shall be considered valid MLPerf Client scores.</strong> </p>
+<p><strong>Does the benchmark require an Internet connection to run?</strong></p>
+<p>Only for the first run with a given acceleration path. After that, the downloaded files will be stored locally, so they won’t have to be downloaded again on subsequent runs.</p>
+<p><strong>Do I need to run the test multiple times to ensure accurate performance results?</strong></p>
+<p>Although it’s not visible from the CLI, the benchmark actually runs each test four times internally in the default configuration files. There’s one warm-up run and three performance runs. The application then reports the averages of the results of the three performance runs.</p>
+<p><strong>My system has multiple GPUs. On which GPU will the test run? Can I specify which GPU it should use?</strong></p>
+<p>By default, the GPU-focused configs in MLPerf Client do not specify a particular device on which to run, so the benchmark will run on all available GPUs, one at a time, and report results for each.</p>
+<p>In the CLI, to see a list of the GPUs available to run a particular config, use the <strong>-e</strong> switch on the command line while specifying the config as usual with <strong>-c &lt;config name&gt;</strong>.</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3588" decoding="async" height="285" sizes="(max-width: 1600px) 100vw, 1600px" src="/wp-content/uploads/2024/12/image-6.png" srcset="/wp-content/uploads/2024/12/image-6.png 1600w, /wp-content/uploads/2024/12/image-6-768x137.png 768w, /wp-content/uploads/2024/12/image-6-1536x274.png 1536w" style="width:1200px" width="1600"/></figure>
+<p>Once you have a list of devices, you can use the <strong>-i </strong>switch to specify on which device the benchmark should run, like so:</p>
+<figure class="wp-block-image aligncenter size-full is-resized"><img alt="" class="wp-image-3585" decoding="async" height="164" sizes="(max-width: 1600px) 100vw, 1600px" src="/wp-content/uploads/2024/12/image-3.png" srcset="/wp-content/uploads/2024/12/image-3.png 1600w, /wp-content/uploads/2024/12/image-3-768x79.png 768w, /wp-content/uploads/2024/12/image-3-1536x157.png 1536w" style="width:1200px" width="1600"/></figure>
+<p>The benchmark should then run only on the specified device.</p>
+<p><strong>My system has an integrated GPU from one company and a discrete GPU from another. How should I run the benchmark?</strong></p>
+<p>The preferred path for each vendor is using its own config file. So, for example, we recommend using the Nvidia ORT GenAI config file to run on the discrete GeForce GPU while using the AMD ORT GenAI GPU config file to run on the integrated AMD GPU.</p>
+<p>See above for instructions on how to specify which GPU the benchmark should use with each config.</p>
+<p><strong>The benchmark doesn’t perform as well as expected on my system’s discrete GPU. Any ideas why?</strong></p>
+<p>See the questions above about the benchmark running on multiple devices. Make sure the benchmark results you are seeing come from your system’s discrete GPU, not from an integrated graphics processor. If needed, specify the device as described above to ensure you’re testing the right GPU.</p>
+<p><strong>How can I contribute to the ongoing development of MLPerf Client?</strong></p>
+<p>For details on becoming a MLCommons member and joining the MLPerf Client working group, please contact <a href="mailto:participation@mlcommons.org">participation@mlcommons.org</a>.</p>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" id="results" style="margin-top:var(--wp--preset--spacing--4);margin-bottom:var(--wp--preset--spacing--4)">
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+</div>
+</div>
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained"></div>
+

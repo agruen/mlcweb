@@ -1,0 +1,306 @@
+---
+layout: page
+title: "Working Groups, Experts in Data | MLCommons"
+description: "MLCommons working group include experts who define, develop, and conduct the MLPerf benchmarks at MLCommons, advancing AI technologies."
+image: "/wp-content/uploads/2024/10/guys-at-laptop.jpg.webp"
+image_width: 2000
+image_height: 1258
+body_class: "wp-singular page-template-default page page-id-17 wp-embed-responsive wp-theme-mlcommons no-sidebar"
+date: 2024-10-15T01:37:55+00:00
+modified: 2024-12-04T15:58:54+00:00
+canonical_path: "/working-groups/"
+---
+
+<section class="block-hero is-style-short wp-elements-a32d49ceffb857b6fbd22ab4b0aaadd5 wp-block-acf-hero has-text-color has-white-color has-background has-dark-blue-background-color" id="block-hero-block_b4b908095ba159641a0029f69e3fe1b5">
+<div class="hero" data-animate="fade">
+<div class="hero__inner wrapper">
+<div class="hero__content" data-animate="fade">
+<div>
+<h1 class="wp-block-heading has-large-font-size">Working Groups</h1>
+<p class="has-large-font-size">MLCommons working groups are collaborative groups of experts who define, develop, and conduct the MLPerf benchmarks and research projects. </p>
+</div>
+</div>
+</div>
+<figure class="hero__media" data-animate="fade">
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" fetchpriority="high" height="1258" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/guys-at-laptop.jpg.webp" srcset="/wp-content/uploads/2024/10/guys-at-laptop.jpg.webp 2000w, /wp-content/uploads/2024/10/guys-at-laptop.jpg-300x189.webp 300w, /wp-content/uploads/2024/10/guys-at-laptop.jpg-1024x644.webp 1024w, /wp-content/uploads/2024/10/guys-at-laptop.jpg-768x483.webp 768w, /wp-content/uploads/2024/10/guys-at-laptop.jpg-1536x966.webp 1536w" width="2000"/> </figure>
+</div>
+</section>
+<section class="block-subnav wp-block-acf-workinggroupnav" id="block-subnav-block_108c8e3465feb0ce243fcda949a1c65c">
+<nav class="sub-nav">
+<div class="wrapper">
+<div class="sub-nav-mask js-subnavtoggle">
+<span>Working Groups</span>
+</div>
+<div class="sub-nav-mask-arrow js-subnavtoggle">
+<svg fill="currentColor" viewbox="0 0 24 24"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>
+</div>
+<ul class="sub-nav-list">
+</ul>
+</div>
+</nav>
+<script>
+    var $ = jQuery;
+    var subNav = $('.sub-nav');
+    var subNavList = $('.sub-nav-list');
+    var curPage = $('.sub-nav li.current-menu-item').last().children('a').text();
+    //$('#sub-nav-mask-cur').html(curPage);
+
+
+    $('.js-subnavtoggle').click(function(){
+      if( subNav.hasClass('is-open') ){
+        subNav.removeClass('is-open');
+        subNavList.slideUp(400);
+      } else {
+        subNav.addClass('is-open');
+        subNavList.slideDown(400);
+      }
+    });
+
+    $('.js-subnavtoggle li').click(function(){
+      $('.sub-nav').removeClass('is-open');
+      $('.sub-nav-list').slideUp(400);
+    });
+
+    $('body').on('keyup', function (e) {
+      switch (e.which) {
+        case 27:
+          subNav.removeClass('is-open');
+          if ( $(window).width() < 782 ) {
+            subNavList.slideUp(400);
+          }
+          break;
+      }
+    });
+
+    $(document).ready(function() {
+      $('.block-working-group-list').each(function() {
+        var blockID = $(this).attr('id');
+        var headingText = $(this).find('h2').text();
+
+        if(blockID) {
+          var listItem = '<li><a href="#' + blockID + '" data-scroll-to="' + blockID + '">' + headingText + '</a></li>';
+          $('.sub-nav-list').append(listItem);
+        }
+      });
+
+      if ($('.sub-nav-list').children().length === 0) {
+        $('.block-subnav').remove();
+        console.log('empty, remove it');
+      }
+    });
+  </script>
+</section>
+<section class="block-working-group-list alignnone wp-block-acf-workinggrouplist" id="benchmarks" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<div>
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-full"/>
+<h2 class="wp-block-heading">Benchmarks</h2>
+</div>
+<ul class="working-group-list">
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/infra/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai.jpg.webp" srcset="/wp-content/uploads/2024/10/ai.jpg.webp 2000w, /wp-content/uploads/2024/10/ai.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Infra</h4>
+<p>The Infra working group makes machine learning more reproducible and easier to manage for the broader community by building logging tools and recommending approaches for tracking and operating machine learning systems.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/automotive/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1334" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/automotive.jpg.webp" srcset="/wp-content/uploads/2024/10/automotive.jpg.webp 2000w, /wp-content/uploads/2024/10/automotive.jpg-300x200.webp 300w, /wp-content/uploads/2024/10/automotive.jpg-1024x683.webp 1024w, /wp-content/uploads/2024/10/automotive.jpg-768x512.webp 768w, /wp-content/uploads/2024/10/automotive.jpg-1536x1025.webp 1536w" width="2000"/> </figure>
+<h4>MLPerf Automotive</h4>
+<p>The MLPerf Automotive working group defines and develops an industry standard ML benchmark suite for automotive.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/client/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="708" sizes="(max-width: 1038px) 100vw, 1038px" src="/wp-content/uploads/2024/10/mlperf-client-wg.jpg" srcset="/wp-content/uploads/2024/10/mlperf-client-wg.jpg 1038w, /wp-content/uploads/2024/10/mlperf-client-wg-300x205.jpg 300w, /wp-content/uploads/2024/10/mlperf-client-wg-1024x698.jpg 1024w, /wp-content/uploads/2024/10/mlperf-client-wg-768x524.jpg 768w" width="1038"/> </figure>
+<h4>MLPerf Client</h4>
+<p>The MLPerf Client working group defines and develops an application that contains a set of fair and representative machine-learning benchmarks for client consumer systems.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/inference/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="419" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/mlperf.png.webp" srcset="/wp-content/uploads/2024/10/mlperf.png.webp 548w, /wp-content/uploads/2024/10/mlperf.png-300x229.webp 300w" width="548"/> </figure>
+<h4>MLPerf Inference</h4>
+<p>The MLPerf Inference working group creates a set of fair and representative inference benchmarks.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/mobile/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="418" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/mobile-1.jpg" srcset="/wp-content/uploads/2024/10/mobile-1.jpg 548w, /wp-content/uploads/2024/10/mobile-1-300x229.jpg 300w" width="548"/> </figure>
+<h4>Mobile</h4>
+<p>The Mobile working group creates a set of fair and representative inference benchmarks for mobile consumer devices such as smartphones, tablets, and notebooks that is representative of the end user experience.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/storage/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="418" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/data.jpg" srcset="/wp-content/uploads/2024/10/data.jpg 548w, /wp-content/uploads/2024/10/data-300x229.jpg 300w" width="548"/> </figure>
+<h4>MLPerf Storage</h4>
+<p>The MLPerf Storage working group defines and develops the MLPerf Storage benchmarks to characterize performance of storage systems that support machine learning workloads.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/training/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="419" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/ai.jpg" srcset="/wp-content/uploads/2024/10/ai.jpg 548w, /wp-content/uploads/2024/10/ai-300x229.jpg 300w" width="548"/> </figure>
+<h4>MLPerf Training</h4>
+<p>The MLPerf Training working group defines, develops, and conducts the MLPerf Training benchmarks.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/tiny/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="419" sizes="(max-width: 547px) 100vw, 547px" src="/wp-content/uploads/2024/10/chip.jpg" srcset="/wp-content/uploads/2024/10/chip.jpg 547w, /wp-content/uploads/2024/10/chip-300x230.jpg 300w" width="547"/> </figure>
+<h4>MLPerf Tiny</h4>
+<p>The MLPerf Tiny working group develops Tiny ML benchmarks to evaluate inference performance on ultra-low-power systems.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/benchmarks/power/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="419" sizes="(max-width: 548px) 100vw, 548px" src="/wp-content/uploads/2024/10/power.jpg" srcset="/wp-content/uploads/2024/10/power.jpg 548w, /wp-content/uploads/2024/10/power-300x229.jpg 300w" width="548"/> </figure>
+<h4>Power</h4>
+<p>The Power working group creates power measurement techniques for various MLPerf benchmarks to enable reporting and energy consumption comparison, performance and power for benchmarks run on submission systems.</p>
+</a>
+</article>
+</li>
+</ul>
+</section>
+<section class="block-working-group-list alignnone wp-block-acf-workinggrouplist" id="ai-risk-reliability" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<div>
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-full"/>
+<h2 class="wp-block-heading">AI Risk &amp; Reliability</h2>
+</div>
+<ul class="working-group-list">
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/ai-risk-reliability/ai-risk-reliability/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai4.jpg.webp" srcset="/wp-content/uploads/2024/10/ai4.jpg.webp 2000w, /wp-content/uploads/2024/10/ai4.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai4.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai4.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai4.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>AI Risk &amp; Reliability</h4>
+<p>The AI Risk &amp; Reliability working group supports community development of safety tests for AI and organizes definition of research- and industry-standard AI safety benchmarks based on those tests.</p>
+</a>
+</article>
+</li>
+</ul>
+</section>
+<section class="block-working-group-list alignnone wp-block-acf-workinggrouplist" id="data" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<div>
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-full"/>
+<h2 class="wp-block-heading">Data</h2>
+</div>
+<ul class="working-group-list">
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/data/croissant/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai5.jpg.webp" srcset="/wp-content/uploads/2024/10/ai5.jpg.webp 2000w, /wp-content/uploads/2024/10/ai5.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai5.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai5.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai5.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Croissant</h4>
+<p>The Croissant working group develops a metadata format to standardize how ML datasets are described.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/data/datasets/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai2.jpg.webp" srcset="/wp-content/uploads/2024/10/ai2.jpg.webp 2000w, /wp-content/uploads/2024/10/ai2.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai2.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai2.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai2.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Datasets</h4>
+<p>The Datasets working group creates new datasets to fuel innovation in machine learning.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/data/medical/">
+<figure>
+<img alt="Medical" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="900" sizes="(max-width: 1600px) 100vw, 1600px" src="/wp-content/uploads/2024/10/medical.jpg.webp" srcset="/wp-content/uploads/2024/10/medical.jpg.webp 1600w, /wp-content/uploads/2024/10/medical.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/medical.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/medical.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/medical.jpg-1536x864.webp 1536w" width="1600"/> </figure>
+<h4>Medical AI</h4>
+<p>The Medical working group develops benchmarks and best practices to help accelerate AI development in healthcare.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/data/mlcube/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai5.jpg.webp" srcset="/wp-content/uploads/2024/10/ai5.jpg.webp 2000w, /wp-content/uploads/2024/10/ai5.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai5.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai5.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai5.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>MLCube</h4>
+<p>The MLCube working group aims to improve AI ease-of-use and to scale AI to more people.</p>
+</a>
+</article>
+</li>
+</ul>
+</section>
+<section class="block-working-group-list alignnone wp-block-acf-workinggrouplist" id="research" style="margin-top:var(--wp--preset--spacing--2);margin-bottom:var(--wp--preset--spacing--2);">
+<div>
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-full"/>
+<h2 class="wp-block-heading">Research</h2>
+</div>
+<ul class="working-group-list">
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/research/algorithms/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai10.jpg.webp" srcset="/wp-content/uploads/2024/10/ai10.jpg.webp 2000w, /wp-content/uploads/2024/10/ai10.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai10.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai10.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai10.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Algorithms</h4>
+<p>The Algorithms working group creates a set of rigorous and relevant benchmarks to measure neural network training speedups due to algorithmic improvements.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/research/chakra/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="2000" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai7.jpg.webp" srcset="/wp-content/uploads/2024/10/ai7.jpg.webp 2000w, /wp-content/uploads/2024/10/ai7.jpg-300x300.webp 300w, /wp-content/uploads/2024/10/ai7.jpg-1024x1024.webp 1024w, /wp-content/uploads/2024/10/ai7.jpg-150x150.webp 150w, /wp-content/uploads/2024/10/ai7.jpg-768x768.webp 768w, /wp-content/uploads/2024/10/ai7.jpg-1536x1536.webp 1536w" width="2000"/> </figure>
+<h4>Chakra</h4>
+<p>The Chakra working group advances performance benchmarking and co-design using standardized execution traces.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/research/dmlr/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai9.jpg.webp" srcset="/wp-content/uploads/2024/10/ai9.jpg.webp 2000w, /wp-content/uploads/2024/10/ai9.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai9.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai9.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai9.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Data-centric ML</h4>
+<p>The DMLR working group accelerates machine innovation and increases scientific rigor in machine learning by defining, developing, and operating benchmarks for datasets and data-centric algorithms, facilitated by a flexible ML benchmarking platform.</p>
+</a>
+</article>
+</li>
+<li>
+<article class="working-group-preview">
+<a href="/working-groups/research/science/">
+<figure>
+<img alt="" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" decoding="async" height="1125" sizes="(max-width: 2000px) 100vw, 2000px" src="/wp-content/uploads/2024/10/ai8.jpg.webp" srcset="/wp-content/uploads/2024/10/ai8.jpg.webp 2000w, /wp-content/uploads/2024/10/ai8.jpg-300x169.webp 300w, /wp-content/uploads/2024/10/ai8.jpg-1024x576.webp 1024w, /wp-content/uploads/2024/10/ai8.jpg-768x432.webp 768w, /wp-content/uploads/2024/10/ai8.jpg-1536x864.webp 1536w" width="2000"/> </figure>
+<h4>Science</h4>
+<p>The Science working group evaluates, organizes, curates, and integrates artifacts around applications, models/algorithms, infrastructure, benchmarks, and datasets.</p>
+</a>
+</article>
+</li>
+</ul>
+</section>
+<div aria-hidden="true" class="wp-block-spacer" style="height:128px"></div>
+
