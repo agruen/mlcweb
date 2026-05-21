@@ -1,0 +1,233 @@
+% =====================================================================
+%  Curriculum Vitae -- Peter Mattson
+%  Prepared in support of candidacy for Chair, ISO/IEC JTC 1/SC 42
+%  (Artificial Intelligence)
+%
+%  Compile with pdfLaTeX (e.g. `pdflatex peter-mattson-iso-sc42-cv.tex`)
+%  or paste into Overleaf. Uses only standard, widely-available packages.
+% =====================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+% ---------- Colours ----------
+\definecolor{accent}{HTML}{1F3A5F}   % deep blue
+\definecolor{rule}{HTML}{1F3A5F}
+\definecolor{soft}{HTML}{555555}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={Peter Mattson -- Curriculum Vitae},
+  pdfauthor={Peter Mattson}
+}
+
+% ---------- Section formatting ----------
+\titleformat{\section}
+  {\color{accent}\large\bfseries\scshape}
+  {}{0em}{}[\vspace{2pt}{\color{rule}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% ---------- Helpers ----------
+\setlength{\parindent}{0pt}
+\newcommand{\headerrule}{\vspace{2pt}\hrule height 0.4pt\vspace{6pt}}
+
+% Experience entry: {role}{org}{dates}{location}
+\newcommand{\role}[4]{%
+  \vspace{2pt}%
+  \noindent\begin{tabular*}{\textwidth}{@{}p{0.74\textwidth}@{\extracolsep{\fill}}r@{}}
+    \textbf{#1}, #2 & \textbf{#3} \\[-1pt]
+  \end{tabular*}\par
+  {\color{soft}\itshape #4}\par\vspace{1pt}%
+}
+
+% Tight bullet list
+\newenvironment{tbullets}
+  {\begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,topsep=2pt,parsep=0pt]}
+  {\end{itemize}}
+
+% Education entry
+\newcommand{\edu}[3]{%
+  \noindent\begin{tabular*}{\textwidth}{@{}p{0.78\textwidth}@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \textbf{#3} \\
+  \end{tabular*}\par
+  {\color{soft}#2}\par\vspace{3pt}%
+}
+
+% =====================================================================
+\begin{document}
+
+% ---------------- Header ----------------
+{\Huge\bfseries\color{accent} Peter Mattson}\\[4pt]
+{\large Founder \& President, MLCommons \quad\textbar\quad Senior Staff Engineer, Google}\\[6pt]
+{\color{soft}
+Zürich, Switzerland \;\textbullet\;
+\href{https://www.linkedin.com/in/peter-mattson-33b8863/}{LinkedIn} \;\textbullet\;
+\href{https://scholar.google.com/citations?user=kkR3UOkAAAAJ}{Google Scholar} \;\textbullet\;
+[email address] \;\textbullet\; [phone]
+}
+\headerrule
+
+% ---------------- Summary ----------------
+\section*{Profile}
+\vspace{-2pt}
+Founder and president of MLCommons, the world's leading open AI engineering
+consortium, and creator of the field's de~facto measurement standards for both
+machine-learning \emph{performance} (MLPerf) and AI \emph{risk and reliability}
+(AILuminate). Over two decades I have built neutral, rigorous, consensus-based
+technical frameworks by convening competing industry leaders and academic
+institutions around a shared goal. My work sits squarely within the mandate of
+ISO/IEC JTC~1/SC~42: trustworthy AI, testing and evaluation, risk management,
+and data quality. I bring proven experience chairing a large multi-stakeholder
+standards-style organization, a track record of shipping consensus deliverables
+on schedule, and the technical depth to keep AI standards both credible and
+implementable.
+
+% ---------------- Relevance to SC 42 ----------------
+\section*{Relevance to ISO/IEC JTC 1/SC 42}
+\vspace{-2pt}
+\begin{tbullets}
+  \item \textbf{Trustworthiness \& risk (WG\,3 scope):} Founded the MLCommons AI
+        Risk \& Reliability working group and led delivery of \textbf{AILuminate},
+        the first comprehensive industry-standard benchmark for AI product risk
+        and reliability, including a 12-category hazard taxonomy and standardized
+        response-evaluation criteria.
+  \item \textbf{Testing \& evaluation:} Created \textbf{MLPerf}, the globally
+        adopted reference benchmark suite for AI system performance --- a working
+        model of how to define reproducible, audited, vendor-neutral conformance
+        results across an entire industry.
+  \item \textbf{Data quality \& foundational standards:} Drove \textbf{Croissant},
+        a community metadata standard for ML-ready datasets now adopted by major
+        dataset repositories, and \textbf{DataPerf}, benchmarks for data-centric AI.
+  \item \textbf{Multi-stakeholder consensus:} Chaired the formation and governance
+        of a consortium spanning 125+ companies, startups, and universities across
+        North America, Europe, and Asia.
+  \item \textbf{Policy \& measurement engagement:} Designed MLCommons benchmarks
+        explicitly to support standards bodies and policymakers, with direct
+        engagement on AI safety measurement (e.g.\ contributions to NIST AI
+        safety/evaluation consultations).
+  \item \textbf{International \& multilingual:} Led localization of AILuminate
+        across multiple languages and jurisdictions (e.g.\ English and French
+        datasets), reflecting the global, multilingual remit of an ISO/IEC committee.
+\end{tbullets}
+
+% ---------------- Experience ----------------
+\section*{Professional Experience}
+
+\role{Senior Staff Engineer (Core ML / Google Brain)}{Google}{2014 -- Present}{Research on understanding ML models and data through quantitative metrics and analysis}
+\begin{tbullets}
+  \item Originated and coordinate Google's participation in cross-industry AI
+        measurement; co-creator of MLPerf, DataPerf, and Croissant.
+  \item Focus on accelerating and understanding the behavior of AI systems through
+        novel benchmarks, metrics, and analysis tools.
+\end{tbullets}
+
+\role{Founder \& President (Board Member)}{MLCommons}{2020 -- Present}{Open AI engineering consortium; 125+ member organizations across industry and academia}
+\begin{tbullets}
+  \item Founded and lead the consortium that develops AI benchmarks, public
+        datasets, and best practices to improve accuracy, safety, speed, and
+        efficiency of AI for the public good.
+  \item Set strategy and built the governance, working-group structure, and
+        neutral process that lets competitors collaborate on shared standards.
+  \item Launched flagship programs in AI safety/risk (AILuminate), performance
+        (MLPerf), and data (Croissant, DataPerf, public datasets such as
+        People's Speech and Multilingual Spoken Words).
+\end{tbullets}
+
+\role{Founder \& General Chair}{MLPerf Consortium}{2018 -- 2020}{Precursor effort to MLCommons}
+\begin{tbullets}
+  \item Convened Google, NVIDIA, Intel, Baidu, Harvard, Stanford, UC Berkeley and
+        others to create the industry-standard ML performance benchmark suite
+        (training and inference), now the global reference adopted across the
+        hardware and software industry.
+\end{tbullets}
+
+\role{Founder, Programming Systems \& Applications Group}{NVIDIA Research}{}{Compilers, programming systems, and applications for high-performance processors}
+
+\role{VP of Software Infrastructure}{Stream Processors, Inc.\ (SPI)}{}{Software stack for stream-processor architectures}
+
+\role{Managing Engineer}{Reservoir Labs}{}{High-performance compilers and systems}
+
+% ---------------- Education ----------------
+\section*{Education}
+\edu{Ph.D., Electrical Engineering --- Stanford University}{Dissertation: \emph{A Programming System for the Imagine Media Processor} (advisor: Prof.\ William J.\ Dally)}{2002}
+\edu{M.S., Electrical Engineering --- Stanford University}{Computer architecture, compilers, and high-performance processors}{}
+\edu{B.S. --- University of Washington}{}{}
+
+% ---------------- Publications ----------------
+\section*{Selected Publications}
+\vspace{-2pt}
+{\color{soft}8{,}400+ citations; h-index 32; i10-index 44 (Google Scholar, 2026).
+Author or lead author of foundational works defining AI benchmarking and evaluation:}
+\vspace{4pt}
+\begin{tbullets}
+  \item S.~Ghosh, \dots, \textbf{P.~Mattson} et al. ``AILuminate: Introducing v1.0
+        of the AI Risk and Reliability Benchmark from MLCommons.'' arXiv:2503.05731, 2025.
+  \item B.~Vidgen, \dots, \textbf{P.~Mattson} et al. ``Introducing v0.5 of the AI
+        Safety Benchmark from MLCommons.'' 2024.
+  \item ``Croissant: A Metadata Format for ML-Ready Datasets.''
+        \emph{NeurIPS Datasets \& Benchmarks}, 2024.
+        (\textbf{P.~Mattson} among authors.)
+  \item L.~Maier-Hein, A.~Reinke, \dots, \textbf{P.~Mattson} et al.
+        ``Metrics Reloaded: Recommendations for Image Analysis Validation.''
+        \emph{Nature Methods}, 2024.
+  \item M.~Mazumder, \dots, \textbf{P.~Mattson} et al. ``DataPerf: Benchmarks for
+        Data-Centric AI Development.'' \emph{ICML}, 2023.
+  \item \textbf{P.~Mattson}, C.~Cheng, \dots, D.~Patterson et al.
+        ``MLPerf Training Benchmark.'' \emph{Proc.\ Machine Learning and Systems
+        (MLSys)}, 2020.
+  \item V.~J.~Reddi, \dots, \textbf{P.~Mattson} et al. ``MLPerf Inference
+        Benchmark.'' \emph{Proc.\ 47th Int.\ Symp.\ on Computer Architecture
+        (ISCA)}, 2020.
+  \item \textbf{P.~Mattson}, V.~J.~Reddi, \dots\ et al. ``MLPerf: An Industry
+        Standard Benchmark Suite for Machine Learning Performance.''
+        \emph{IEEE Micro}, 40(2), 2020.
+  \item B.~Khailany, W.~J.~Dally, \dots, \textbf{P.~Mattson} et al.
+        ``Imagine: Media Processing with Streams.'' \emph{IEEE Micro}, 21(2), 2001.
+  \item S.~Rixner, W.~J.~Dally, U.~J.~Kapasi, \textbf{P.~Mattson}, J.~D.~Owens.
+        ``Memory Access Scheduling.'' \emph{Proc.\ 27th Int.\ Symp.\ on Computer
+        Architecture (ISCA)}, 2000.
+\end{tbullets}
+
+% ---------------- Talks / Service ----------------
+\section*{Selected Talks, Service \& Recognition}
+\vspace{-2pt}
+\begin{tbullets}
+  \item Frequent keynote speaker on AI benchmarking, safety, and measurement
+        (e.g.\ AILuminate v1.0 launch; O'Reilly AI Conference; AAAI; ICML;
+        NASSCOM; industry and academic venues worldwide).
+  \item Featured guest on leading AI venues including the TWIML AI Podcast on
+        benchmarking machine learning with MLCommons.
+  \item Founder and chair-equivalent leadership across two successive
+        multi-stakeholder consortia (MLPerf, MLCommons), shipping consensus
+        technical deliverables on regular release cadences.
+  \item Contributor to public-sector AI measurement and safety consultations
+        (e.g.\ NIST), connecting benchmark science to standards and policy.
+\end{tbullets}
+
+% ---------------- Expertise ----------------
+\section*{Areas of Expertise}
+\vspace{-2pt}
+AI trustworthiness, risk \& reliability \;\textbullet\; AI testing, evaluation \&
+benchmarking \;\textbullet\; safety measurement \& hazard taxonomies \;\textbullet\;
+data quality \& dataset standards \;\textbullet\; multi-stakeholder consensus \&
+consortium governance \;\textbullet\; technical program leadership \;\textbullet\;
+ML systems, performance \& efficiency \;\textbullet\; compilers \& computer
+architecture.
+
+\vfill
+{\footnotesize\color{soft} Curriculum vitae compiled from public sources;
+contact details and any figures should be confirmed before submission.}
+
+\end{document}
